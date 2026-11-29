@@ -1877,10 +1877,48 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
         if (optionsError) throw optionsError;
         const options = Array.isArray(effectOptions?.options) ? effectOptions.options : [];
         const opponentThreat = getOpponentNextTurnThreat(state, battle.ai_user_id);
-        const activeEffect = [
+        const pendingSourceInstanceId = String(pending?.source_instance_id || "");
+        const availableEffects = [
           ...(Array.isArray(state?.ai_card_effect_activations) ? state.ai_card_effect_activations : []),
           ...(Array.isArray(state?.ai_event_effect_candidates) ? state.ai_event_effect_candidates : []),
-        ].find((entry: any) => String(entry?.effect_id || entry?.definition?.effectId || "") === String(pending.effect_id || ""));
+        ];
+        const effectMatchesPending = (entry: any) =>
+          String(entry?.effect_id || entry?.definition?.effectId || "") === String(pending.effect_id || "");
+        const activeEffect = availableEffects.find((entry: any) =>
+          effectMatchesPending(entry)
+          && (!pendingSourceInstanceId || String(entry?.source_instance_id || "") === pendingSourceInstanceId))
+          || availableEffects.find(effectMatchesPending);
+        const activeEffectSourceId = pendingSourceInstanceId || String(activeEffect?.source_instance_id || "");
+        const activeEffectSourceCard = ownField.find((card: any) =>
+          String(card?.instance_id || "") === activeEffectSourceId)
+          || (String(aiBoard?.partner_mr_card?.instance_id || "") === activeEffectSourceId ? aiBoard.partner_mr_card : null)
+          || (Array.isArray(aiBoard?.partner_non_mr_cards) ? aiBoard.partner_non_mr_cards : [])
+            .find((card: any) => String(card?.instance_id || "") === activeEffectSourceId)
+          || null;
+        const sourceRarity = String(
+          activeEffectSourceCard?.rarity
+          || activeEffectSourceCard?.card_rarity
+          || activeEffectSourceCard?.cardRarity
+          || activeEffectSourceCard?.sourceData?.rarity
+          || activeEffectSourceCard?.source_data?.rarity
+          || activeEffectSourceCard?.card?.rarity
+          || ""
+        ).trim().toUpperCase();
+        const effectSourceIsMrOrMrp = sourceRarity === "MR" || sourceRarity === "MRP";
+        const targetRarity = (option: any) => {
+          const card = option?.card || option;
+          return String(
+            option?.rarity
+            || option?.card_rarity
+            || option?.cardRarity
+            || card?.rarity
+            || card?.card_rarity
+            || card?.cardRarity
+            || card?.sourceData?.rarity
+            || card?.source_data?.rarity
+            || ""
+          ).trim().toUpperCase();
+        };
         const threatSelectionStep = findPendingThreatSelectionStep(activeEffect?.definition, pending);
         const threatSelectionKind = threatSelectionStep
           ? getThreatMitigationKind(activeEffect?.definition, threatSelectionStep) : null;
@@ -2018,6 +2056,40 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             if (apDifference !== 0) return apDifference;
             return cardCost(rightCard) - cardCost(leftCard);
           });
+        }
+
+        // When one of the AI's own MR/MRP cards is the effect source, remove an
+        // opposing MR/MRP before ordinary field characters. Their printed level/AP
+        // makes them much harder to answer with routine effects, so a rested MR/MRP
+        // still outranks an active non-MR target. The server-provided options remain
+        // the source of truth: this only changes priority among legal selections.
+        if (isRemovalSelection && effectSourceIsMrOrMrp) {
+          const opposingMrOptions = targetOptions.filter((option: any) => {
+            const card = option?.card || option;
+            const owner = String(option?.owner_user_id || card?.owner_user_id || "");
+            return owner
+              && owner !== String(battle.ai_user_id)
+              && ["MR", "MRP"].includes(targetRarity(option));
+          });
+          if (opposingMrOptions.length > 0) {
+            targetOptions = [...targetOptions].sort((left: any, right: any) => {
+              const leftCard = left?.card || left;
+              const rightCard = right?.card || right;
+              const leftOwner = String(left?.owner_user_id || leftCard?.owner_user_id || "");
+              const rightOwner = String(right?.owner_user_id || rightCard?.owner_user_id || "");
+              const leftIsOpponentMr = leftOwner !== String(battle.ai_user_id)
+                && ["MR", "MRP"].includes(targetRarity(left));
+              const rightIsOpponentMr = rightOwner !== String(battle.ai_user_id)
+                && ["MR", "MRP"].includes(targetRarity(right));
+              const mrPriority = Number(rightIsOpponentMr) - Number(leftIsOpponentMr);
+              if (mrPriority !== 0) return mrPriority;
+              const activePriority = Number(isActive(rightCard)) - Number(isActive(leftCard));
+              if (activePriority !== 0) return activePriority;
+              const lpDifference = cardLifePoints(rightCard) - cardLifePoints(leftCard);
+              if (lpDifference !== 0) return lpDifference;
+              return cardAp(rightCard) - cardAp(leftCard);
+            });
+          }
         }
 
         const ids = targetOptions.map((option: any) => String(option?.instance_id || option?.card?.instance_id || "")).filter(Boolean);
