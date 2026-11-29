@@ -441,7 +441,11 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
       const needsAiAcknowledgement = Boolean(pendingAction
         && ["culprits_crime_reveal", "deck_remove_reveal", "file_remove_reveal", "hand_reveal", "evidence_remove_reveal"].includes(pendingAction.type)
         && !acknowledgedIds.includes(aiBoard.user_id));
-      const aiMustRespond = Boolean(pendingAction && (
+      const needsAiDeckPeekReturnOrder = Boolean(
+        state.my_deck_peek?.return_order_requested
+        && String(state.my_deck_peek?.source_user_id || "") === String(aiBoard.user_id)
+      );
+      const aiMustRespond = Boolean(needsAiDeckPeekReturnOrder || pendingAction && (
         pendingAction.target_user_id === aiBoard.user_id
         || pendingAction.next_responder_user_id === aiBoard.user_id
         || pendingAction.chooser_user_id === aiBoard.user_id
