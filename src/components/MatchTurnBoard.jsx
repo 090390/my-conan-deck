@@ -1702,12 +1702,12 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
           </div>}
         </div>
 
-        <div className="mock-zone-deck" style={{ display: "grid", gridTemplateRows: "minmax(0,1fr) minmax(0,1fr)", gap: 10, minWidth: 0, minHeight: 0 }}>
+        <div className="mock-zone-deck" style={{ display: "grid", gridTemplateRows: "auto auto", alignContent: "start", alignSelf: "start", gap: 10, minWidth: 0, minHeight: 0 }}>
           <section className="mock-zone-own-deck" style={st.panel}>
             <h2 style={st.zoneTitle}>내 덱</h2>
             <div style={st.faceDown} />
             <div style={{ marginTop: 7, fontSize: 11, textAlign: "center", fontWeight: 850 }}>내 덱 {gameState.my_deck_count ?? "-"}장</div>
-            <p style={{ ...st.muted, textAlign: "center", marginTop: 4 }}>{gameState.deck_peek_waiting_for_ack && !gameState.my_deck_peek ? (activeSharedPeekCards.length > 0 ? "공개된 덱 카드를 확인해 주세요" : "상대가 공개된 카드를 확인할 때까지 대기합니다") : gameState.deck_peek_in_progress && !gameState.my_deck_peek ? "상대가 덱을 살펴보고 있습니다" : "카드 순서는 기본적으로 비공개입니다"}</p>
+            {(gameState.deck_peek_waiting_for_ack && !gameState.my_deck_peek || gameState.deck_peek_in_progress && !gameState.my_deck_peek) && <p style={{ ...st.muted, textAlign: "center", marginTop: 4 }}>{gameState.deck_peek_waiting_for_ack ? (activeSharedPeekCards.length > 0 ? "공개된 덱 카드를 확인해 주세요" : "상대가 공개된 카드를 확인할 때까지 대기합니다") : "상대가 덱을 살펴보고 있습니다"}</p>}
             {canUseDeckActions && <div style={{ display: "grid", gap: 5, marginTop: 8 }}>
               <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || Boolean(gameState.deck_peek_locked)} onClick={() => void runAction("shuffle_deck")}>내 덱 전체 셔플</button>
               <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || n(gameState.my_deck_count) < 1 || Boolean(gameState.deck_peek_locked)} onClick={() => invokeDeckPeek(userId, n(gameState.my_deck_count))}>N장 보기</button>
@@ -1719,7 +1719,7 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
           <section className="mock-zone-opponent-deck" style={st.panel}>
             <h2 style={st.zoneTitle}>상대 덱</h2>
             <div style={{ fontSize: 11, textAlign: "center", fontWeight: 850 }}>상대 덱 {opponentBoard?.deck_count ?? "-"}장</div>
-            <p style={{ ...st.muted, textAlign: "center", marginTop: 4 }}>상대 덱 위에서 공개하거나 리무브할 카드를 지정합니다.</p>
+            
             {canUseDeckActions && <div style={{ display: "grid", gap: 5, marginTop: 8 }}>
               <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || n(opponentBoard?.deck_count) < 1 || Boolean(gameState.deck_peek_locked) || Boolean(pending)} onClick={() => void invokeOpponentDeckPeek()}>N장 보기</button>
               <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || n(opponentBoard?.deck_count) < 1 || Boolean(gameState.deck_peek_locked) || Boolean(pending)} onClick={invokeRemoveOpponentTopDeck}>N장 리무브</button>
@@ -1738,7 +1738,7 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
             const privateEvidenceCards = mine && Array.isArray(board?.evidence_private_cards) ? [...board.evidence_private_cards].reverse() : null;
             const hiddenCount = privateEvidenceCards ? privateEvidenceCards.filter((card) => !Boolean(card.face_up)).length : Math.max(0, n(board?.evidence_count) - publicCards.length);
             return <div key={`evidence-${mine ? "mine" : "opponent"}`} style={{ marginTop: 8, padding: 6, border: "1px solid rgba(255,255,255,.07)", borderRadius: 6, background: "#080d16" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, marginBottom: 7 }}><span style={{ fontSize: 9, color: C.muted, fontWeight: 800 }}>{mine ? "내 증거" : "상대 증거"} · 뒷면 {hiddenCount}장 / 앞면 {publicCards.length}장</span><span style={{ fontSize: 8, color: "#6b7b94" }}>{mine ? "카드를 위에서 아래로 표시합니다." : "공개 카드만 표시됩니다."}</span></div>
+              <div style={{ width: "100%", marginBottom: 7 }}><span style={{ display: "block", width: "100%", fontSize: 9, color: C.muted, fontWeight: 800, textAlign: "center" }}>{mine ? "내 증거" : "상대 증거"} · 뒷면 {hiddenCount}장 / 앞면 {publicCards.length}장</span></div>
               <div style={{ display: "grid", gap: 6, marginTop: 4 }}>
                 {Array.from({ length: privateEvidenceCards ? 0 : Math.min(12, hiddenCount) }, (_, i) => <div key={`hidden-${i}`} style={{ display: "grid", gridTemplateColumns: "68px minmax(0,1fr)", gap: 6, alignItems: "center", padding: "4px 0", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
                   <div style={{ width: 64, height: 48, flex: "0 0 64px" }}><div style={{ ...st.faceDown, width: 64, height: 48, aspectRatio: "auto" }} /></div>
@@ -1769,7 +1769,7 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
           </section>
           <section className="mock-zone-opponent-hand" style={st.panel}>
             <h2 style={st.zoneTitle}>상대 손패</h2>
-            <div style={{fontSize:9,color:C.muted,marginBottom:7}}>상대 손패 {n(opponentBoard?.hand_count)}장</div>
+            <div style={{fontSize:11,textAlign:"center",fontWeight:900,color:"#fff",marginBottom:7}}>상대 손패 {n(opponentBoard?.hand_count)}장</div>
             <button type="button" style={{...st.smallButton,width:"100%"}} disabled={loading||!n(opponentBoard?.hand_count)||Boolean(pending)} onClick={()=>{const count=promptCount("상대 손패에서 확인할 카드 수",1,Math.min(20,n(opponentBoard?.hand_count)));if(count!==null)void runAction("request_opponent_hand",{operation:"view",count,selection_mode:"target"});}}>N장 보기</button>
             <button type="button" style={{...st.smallButton,width:"100%",marginTop:5}} disabled={loading||!n(opponentBoard?.hand_count)||Boolean(pending)} onClick={()=>{const choice=window.prompt("리무브할 카드를 누가 고를까요?\n1: 내가 선택 (상대 손패의 뒷면 카드)\n2: 상대가 선택 (상대가 자기 손패에서 직접 선택)","1");if(choice===null)return;const mode=String(choice).trim()==="1"?"requester":String(choice).trim()==="2"?"target":null;if(!mode){setNotice("1 또는 2를 입력해 주세요.");return;}const count=promptCount("상대 손패에서 리무브할 카드 수",1,Math.min(20,n(opponentBoard?.hand_count)));if(count!==null)void runAction("request_opponent_hand",{operation:"remove",count,selection_mode:mode});}}>N장 리무브</button>
           </section>
