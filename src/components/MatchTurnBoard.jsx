@@ -184,6 +184,7 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
   const [detailCard, setDetailCard] = useState(null);
   const [peekOrderIds, setPeekOrderIds] = useState([]);
   const [selectedPeekInstanceId, setSelectedPeekInstanceId] = useState("");
+  const [ownerPeekOrderIds, setOwnerPeekOrderIds] = useState([]);
   const [dismissedSharedPeekSignature, setDismissedSharedPeekSignature] = useState("");
   const [blockedToast, setBlockedToast] = useState("");
   const [minimizedModal, setMinimizedModal] = useState("");
@@ -285,6 +286,25 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
     if (!myPeekSignature) setPeekOrderIds([]);
     else setPeekOrderIds(myPeekSignature.split(":").slice(1).join(":").split("|").filter(Boolean));
   }, [myPeekSignature]);
+
+  const ownerPeekReturnSignature = useMemo(() => {
+    const request = game?.opponent_deck_peek_order_request;
+    if (!request?.requester_user_id) return "";
+    return JSON.stringify({
+      requester: request.requester_user_id,
+      destination: request.destination,
+      instanceIds: (request.cards || []).map((card) => card.instance_id),
+    });
+  }, [game?.opponent_deck_peek_order_request]);
+
+  useEffect(() => {
+    const request = game?.opponent_deck_peek_order_request;
+    if (!request) {
+      setOwnerPeekOrderIds([]);
+      return;
+    }
+    setOwnerPeekOrderIds((request.cards || []).map((card) => String(card.instance_id || "")).filter(Boolean));
+  }, [ownerPeekReturnSignature]);
 
   useEffect(() => {
     if (!sharedPeekSignature) setDismissedSharedPeekSignature("");
@@ -554,8 +574,12 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
     if (loading) return false;
     setLoading(true); setError(""); setNotice(""); setDiagnosticError(null);
     try {
-      const { data, error: rpcError } = action === "remove_opponent_top_deck"
-        ? await supabase.rpc("remove_private_opponent_top_deck_v1", { p_room_id: roomId, p_count: payload.count })
+      const { data, error: rpcError } = action === "request_deck_peek_return_order"
+        ? await supabase.rpc("request_private_deck_peek_return_order_v1", { p_room_id: roomId, p_destination: payload.destination })
+        : action === "complete_deck_peek_return_order"
+          ? await supabase.rpc("complete_private_deck_peek_return_order_v1", { p_room_id: roomId, p_instance_order: payload.instance_order })
+          : action === "remove_opponent_top_deck"
+            ? await supabase.rpc("remove_private_opponent_top_deck_v1", { p_room_id: roomId, p_count: payload.count })
         : action === "acknowledge_ai_opponent_deck_peek"
           ? await supabase.rpc("acknowledge_ai_opponent_deck_peek_v1", { p_room_id: roomId })
           : action === "request_opponent_hand"
@@ -1321,6 +1345,11 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
   const ownPeek = gameState.my_deck_peek || null;
   const ownPeekCards = Array.isArray(ownPeek?.cards) ? ownPeek.cards : [];
   const allOwnPeekCardsShared = ownPeekCards.length > 0 && ownPeekCards.every((card) => (ownPeek?.shared_instance_ids || []).includes(card.instance_id));
+  const ownerPeekReturnRequest = gameState.opponent_deck_peek_order_request || null;
+  const ownerPeekReturnCards = Array.isArray(ownerPeekReturnRequest?.cards) ? ownerPeekReturnRequest.cards : [];
+  const ownerPeekReturnOrder = ownerPeekOrderIds
+    .map((instanceId) => ownerPeekReturnCards.find((card) => String(card.instance_id) === String(instanceId)))
+    .filter(Boolean);
   const fileRemovalPending = pending?.type === "file_remove_reveal";
   const deckRemovalPending = pending?.type === "deck_remove_reveal" || fileRemovalPending;
   const deckRemovalCards = Array.isArray(pending?.cards) ? pending.cards : [];
@@ -1895,7 +1924,62 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
               </article>;
             })}
           </div>
-          <footer style={{ display: "flex", gap: 7, justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", padding: 12, borderTop: "1px solid rgba(255,255,255,.09)" }}><div style={{ display: "flex", gap: 7, flexWrap: "wrap", justifyContent: "flex-start" }}>{ownPeek.source_user_id === userId && <button type="button" style={{ ...st.button, background: "#263d63" }} disabled={loading || !selectedPeekInstanceId || !ownPeekCards.some((card) => card.instance_id === selectedPeekInstanceId)} onClick={() => void runAction("share_deck_peek_card", { instance_id: selectedPeekInstanceId })}>{(ownPeek.shared_instance_ids || []).includes(selectedPeekInstanceId) ? "선택한 카드 공개 선택 취소" : "선택한 카드 공개"}</button>}</div><div style={{ display: "flex", gap: 7, flexWrap: "wrap", justifyContent: "flex-end" }}><button type="button" style={{ ...st.button, background: "#164e63" }} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "top", instance_order: ownPeek.source_user_id === userId ? peekOrderIds : ownPeekCards.map((card) => card.instance_id) })}>{ownPeek.source_user_id === userId ? "원래 순서로 덱 위에 되돌리기" : "확인 후 상대 덱 위에 되돌리기"}</button>{ownPeek.source_user_id === userId && <button type="button" style={st.button} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "bottom", instance_order: peekOrderIds })}>지정 순서로 덱 아래에 넣기</button>}</div></footer>
+          <footer style={{ display: "flex", gap: 8, justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", padding: 12, borderTop: "1px solid rgba(255,255,255,.09)" }}>
+            {ownPeek.source_user_id === userId ? <>
+              <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
+                <button type="button" style={{ ...st.button, background: "#263d63" }} disabled={loading || !selectedPeekInstanceId || !ownPeekCards.some((card) => card.instance_id === selectedPeekInstanceId)} onClick={() => void runAction("share_deck_peek_card", { instance_id: selectedPeekInstanceId })}>{(ownPeek.shared_instance_ids || []).includes(selectedPeekInstanceId) ? "선택한 카드 공개 선택 취소" : "선택한 카드 공개"}</button>
+              </div>
+              <div style={{ display: "flex", gap: 7, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                <button type="button" style={{ ...st.button, background: "#164e63" }} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "top", instance_order: peekOrderIds })}>지정 순서로 내 덱 위에 되돌리기</button>
+                <button type="button" style={st.button} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "bottom", instance_order: peekOrderIds })}>지정 순서로 내 덱 아래에 넣기</button>
+              </div>
+            </> : ownPeek.return_order_requested ? (
+              <div style={{ width: "100%", color: C.gold, fontSize: 11, lineHeight: 1.6, textAlign: "center" }}>
+                상대가 카드 순서를 정하고 있습니다. 정렬이 끝나면 상대 덱 {ownPeek.return_order_destination === "bottom" ? "밑" : "위"}에 되돌아갑니다.
+              </div>
+            ) : (
+              <div style={{ width: "100%" }}>
+                <p style={{ ...st.muted, margin: "0 0 8px", fontSize: 10, lineHeight: 1.55 }}>
+                  그대로 되돌리면 살펴봤을 때의 순서를 유지합니다. 상대 마음대로 옵션은 덱 주인이 직접 순서를 정한 뒤 되돌립니다.
+                  {!ownPeek.shared_acknowledged && " 덱 주인이 공개 확인을 마치면 상대 마음대로 옵션을 선택할 수 있습니다."}
+                </p>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 7 }}>
+                  <button type="button" style={{ ...st.button, background: "#164e63", minWidth: 0 }} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "top", instance_order: ownPeekCards.map((card) => card.instance_id) })}>그대로 상대 덱 위에</button>
+                  <button type="button" style={{ ...st.button, background: "#263d63", minWidth: 0 }} disabled={loading || !ownPeek.shared_acknowledged} onClick={() => void runAction("request_deck_peek_return_order", { destination: "top" })}>상대 마음대로 상대 덱 위에</button>
+                  <button type="button" style={st.button} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "bottom", instance_order: ownPeekCards.map((card) => card.instance_id) })}>그대로 상대 덱 밑에</button>
+                  <button type="button" style={{ ...st.button, minWidth: 0 }} disabled={loading || !ownPeek.shared_acknowledged} onClick={() => void runAction("request_deck_peek_return_order", { destination: "bottom" })}>상대 마음대로 상대 덱 밑에</button>
+                </div>
+              </div>
+            )}
+          </footer>
+        </section>
+      </div>}
+
+      {ownerPeekReturnRequest && !gameState.game_over && <div style={{ position: "fixed", inset: 0, zIndex: 100017, padding: 12, display: "flex", justifyContent: "center", alignItems: "center", background: "rgba(0,0,0,.9)", backdropFilter: "blur(5px)" }}>
+        <section role="dialog" aria-modal="true" aria-label="내 덱 카드 순서 지정" style={{ width: "min(100%, 900px)", maxHeight: "92dvh", display: "flex", flexDirection: "column", overflow: "hidden", border: "1px solid rgba(147,197,253,.48)", borderRadius: 13, background: "#111a2a", color: C.text, boxShadow: "0 24px 70px rgba(0,0,0,.8)" }}>
+          <header style={{ padding: 14, borderBottom: "1px solid rgba(255,255,255,.1)" }}>
+            <h2 style={{ margin: 0, fontSize: 17 }}>내 덱 카드 순서 지정</h2>
+            <p style={{ ...st.muted, marginTop: 6, fontSize: 11, lineHeight: 1.6 }}>
+              {ownerPeekReturnRequest.requester_display_name || "상대"}님이 내 덱 위 {ownerPeekReturnCards.length}장을 살펴봤습니다.
+              아래 카드를 원하는 순서로 정렬해 주세요. 위에서 아래 순서대로 내 덱 {ownerPeekReturnRequest.destination === "bottom" ? "밑" : "위"}에 되돌립니다.
+            </p>
+          </header>
+          <div style={{ padding: 12, overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(125px,1fr))", gap: 8 }}>
+            {ownerPeekReturnOrder.map((card, index) => <article key={card.instance_id} style={{ minWidth: 0, padding: 7, border: "1px solid rgba(147,197,253,.28)", borderRadius: 8, background: "#080d16" }}>
+              <button type="button" onClick={() => openDetails(card)} style={{ display: "block", width: "100%", padding: 0, border: 0, background: "transparent", color: C.text, textAlign: "left" }}>
+                <CardArt instance={card} />
+                <strong style={{ display: "block", marginTop: 5, fontSize: 9, lineHeight: 1.35, overflowWrap: "anywhere" }}>{index + 1}. {nameOf(card)}</strong>
+              </button>
+              <div style={{ display: "flex", gap: 4, marginTop: 7 }}>
+                <button type="button" style={{ ...st.smallButton, flex: 1 }} disabled={loading || index === 0} onClick={() => setOwnerPeekOrderIds((ids) => { const next = [...ids]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; return next; })}>↑ 위</button>
+                <button type="button" style={{ ...st.smallButton, flex: 1 }} disabled={loading || index === ownerPeekReturnOrder.length - 1} onClick={() => setOwnerPeekOrderIds((ids) => { const next = [...ids]; [next[index], next[index + 1]] = [next[index + 1], next[index]]; return next; })}>↓ 아래</button>
+              </div>
+            </article>)}
+          </div>
+          <footer style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap", padding: 12, borderTop: "1px solid rgba(255,255,255,.1)" }}>
+            <button type="button" style={st.button} disabled={loading} onClick={() => setOwnerPeekOrderIds(ownerPeekReturnCards.map((card) => String(card.instance_id)))}>처음 순서로</button>
+            <button type="button" style={{ ...st.button, background: "#166534", borderColor: "rgba(134,239,172,.45)" }} disabled={loading || ownerPeekReturnOrder.length !== ownerPeekReturnCards.length || ownerPeekReturnCards.length === 0} onClick={() => void runAction("complete_deck_peek_return_order", { instance_order: ownerPeekOrderIds })}>이 순서로 내 덱 {ownerPeekReturnRequest.destination === "bottom" ? "밑" : "위"}에 되돌리기</button>
+          </footer>
         </section>
       </div>}
 
