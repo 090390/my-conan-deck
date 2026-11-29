@@ -554,8 +554,12 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
     if (loading) return false;
     setLoading(true); setError(""); setNotice(""); setDiagnosticError(null);
     try {
-      const { data, error: rpcError } = action === "request_opponent_hand"
-        ? await supabase.rpc("request_opponent_hand_operation_v1", { p_room_id: roomId, p_operation: payload.operation, p_count: payload.count, p_selection_mode: payload.selection_mode || "target" })
+      const { data, error: rpcError } = action === "remove_opponent_top_deck"
+        ? await supabase.rpc("remove_private_opponent_top_deck_v1", { p_room_id: roomId, p_count: payload.count })
+        : action === "acknowledge_ai_opponent_deck_peek"
+          ? await supabase.rpc("acknowledge_ai_opponent_deck_peek_v1", { p_room_id: roomId })
+          : action === "request_opponent_hand"
+            ? await supabase.rpc("request_opponent_hand_operation_v1", { p_room_id: roomId, p_operation: payload.operation, p_count: payload.count, p_selection_mode: payload.selection_mode || "target" })
         : action === "respond_opponent_hand"
           ? await supabase.rpc("respond_opponent_hand_operation_v1", { p_room_id: roomId, p_accept: payload.accept })
           : action === "select_opponent_hand_cards"
@@ -1065,6 +1069,18 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
     const count = promptCount("덱 위에서 살펴볼 카드 수", Math.min(3, n(availableCount)), Math.min(100, n(availableCount)));
     if (count !== null) void runAction("peek_deck", { source_user_id: sourceUserId, count });
   }
+  async function invokeOpponentDeckPeek() {
+    const sourceUserId = opponentBoard?.user_id;
+    const available = n(opponentBoard?.deck_count);
+    if (!sourceUserId || available < 1 || gameState.deck_peek_locked) return;
+    const count = promptCount("상대 덱 위에서 공개해 볼 카드 수", Math.min(3, available), Math.min(100, available));
+    if (count === null) return;
+    const opened = await runAction("peek_deck", { source_user_id: sourceUserId, count });
+    if (!opened) return;
+    const shared = await runAction("share_all_deck_peek_cards");
+    if (!shared) return;
+    if (isAIBattle) await runAction("acknowledge_ai_opponent_deck_peek");
+  }
   function invokeExposeEvidence(targetUserId, availableCount, label) {
     if (!targetUserId || n(availableCount) < 1) return;
     const count = promptCount(`${label}에서 위쪽(최근에 쌓인) 증거 공개`, Math.min(1, n(availableCount)), Math.min(20, n(availableCount)));
@@ -1082,6 +1098,12 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
     if (available < 1) { showBlockedReason("리무브할 덱 카드가 없습니다."); return; }
     const count = promptCount("리무브할 내 덱 위쪽 카드 수", 1, available);
     if (count !== null) void runAction("remove_top_deck", { count });
+  }
+  function invokeRemoveOpponentTopDeck() {
+    const available = n(opponentBoard?.deck_count);
+    if (available < 1) { showBlockedReason("리무브할 상대 덱 카드가 없습니다."); return; }
+    const count = promptCount("리무브할 상대 덱 위쪽 카드 수", 1, available);
+    if (count !== null) void runAction("remove_opponent_top_deck", { count });
   }
   function cardHasDslKeyword(instance, keywordAliases) {
     const turn = n(game?.turn_number, 0);
@@ -1646,19 +1668,30 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
           </div>}
         </div>
 
-        <div className="mock-zone-deck" style={st.panel}>
-          <h2 style={st.zoneTitle}>덱</h2>
-          <div style={st.faceDown} />
-          <div style={{ marginTop: 7, fontSize: 11, textAlign: "center", fontWeight: 850 }}>내 덱 {gameState.my_deck_count ?? "-"}장</div>
-          <div style={{ marginTop: 3, fontSize: 10, textAlign: "center", color: C.muted }}>상대 덱 {opponentBoard?.deck_count ?? "-"}장</div>
-          <p style={{ ...st.muted, textAlign: "center", marginTop: 4 }}>{gameState.deck_peek_waiting_for_ack && !gameState.my_deck_peek ? (activeSharedPeekCards.length > 0 ? "공개된 덱 카드를 확인해 주세요" : "상대가 공개된 카드를 확인할 때까지 대기합니다") : gameState.deck_peek_in_progress && !gameState.my_deck_peek ? "상대가 덱을 살펴보고 있습니다" : "카드 순서는 기본적으로 비공개입니다"}</p>
-          {canUseDeckActions && <div style={{ display: "grid", gap: 5, marginTop: 8 }}>
-            <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || Boolean(gameState.deck_peek_locked)} onClick={() => void runAction("shuffle_deck")}>내 덱 전체 셔플</button>
-            <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || n(gameState.my_deck_count) < 1 || Boolean(gameState.deck_peek_locked)} onClick={() => invokeDeckPeek(userId, n(gameState.my_deck_count))}>N장 보기</button>
-            <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || n(gameState.my_deck_count) < 1 || Boolean(gameState.deck_peek_locked) || Boolean(pending)} onClick={invokeRemoveTopDeck}>N장 리무브</button>
-            <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading} onClick={invokePromptDraw}>N장 드로우</button>
-            {n(gameState.my_deck_count) === 0 && <button type="button" style={{ ...st.smallButton, width: "100%", background: "#263b56", borderColor: "rgba(147,197,253,.48)", color: "#eaf2ff", fontWeight: 900 }} disabled={loading || Boolean(pending) || Boolean(gameState.deck_peek_locked)} onClick={() => void runAction("refresh_deck")}>리프레시</button>}
-          </div>}
+        <div className="mock-zone-deck" style={{ display: "grid", gridTemplateRows: "minmax(0,1fr) minmax(0,1fr)", gap: 10, minWidth: 0, minHeight: 0 }}>
+          <section className="mock-zone-own-deck" style={st.panel}>
+            <h2 style={st.zoneTitle}>내 덱</h2>
+            <div style={st.faceDown} />
+            <div style={{ marginTop: 7, fontSize: 11, textAlign: "center", fontWeight: 850 }}>내 덱 {gameState.my_deck_count ?? "-"}장</div>
+            <p style={{ ...st.muted, textAlign: "center", marginTop: 4 }}>{gameState.deck_peek_waiting_for_ack && !gameState.my_deck_peek ? (activeSharedPeekCards.length > 0 ? "공개된 덱 카드를 확인해 주세요" : "상대가 공개된 카드를 확인할 때까지 대기합니다") : gameState.deck_peek_in_progress && !gameState.my_deck_peek ? "상대가 덱을 살펴보고 있습니다" : "카드 순서는 기본적으로 비공개입니다"}</p>
+            {canUseDeckActions && <div style={{ display: "grid", gap: 5, marginTop: 8 }}>
+              <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || Boolean(gameState.deck_peek_locked)} onClick={() => void runAction("shuffle_deck")}>내 덱 전체 셔플</button>
+              <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || n(gameState.my_deck_count) < 1 || Boolean(gameState.deck_peek_locked)} onClick={() => invokeDeckPeek(userId, n(gameState.my_deck_count))}>N장 보기</button>
+              <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || n(gameState.my_deck_count) < 1 || Boolean(gameState.deck_peek_locked) || Boolean(pending)} onClick={invokeRemoveTopDeck}>N장 리무브</button>
+              <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading} onClick={invokePromptDraw}>N장 드로우</button>
+              {n(gameState.my_deck_count) === 0 && <button type="button" style={{ ...st.smallButton, width: "100%", background: "#263b56", borderColor: "rgba(147,197,253,.48)", color: "#eaf2ff", fontWeight: 900 }} disabled={loading || Boolean(pending) || Boolean(gameState.deck_peek_locked)} onClick={() => void runAction("refresh_deck")}>리프레시</button>}
+            </div>}
+          </section>
+          <section className="mock-zone-opponent-deck" style={st.panel}>
+            <h2 style={st.zoneTitle}>상대 덱</h2>
+            <div style={{ ...st.faceDown, maxWidth: 180, margin: "0 auto" }} />
+            <div style={{ marginTop: 7, fontSize: 11, textAlign: "center", fontWeight: 850 }}>상대 덱 {opponentBoard?.deck_count ?? "-"}장</div>
+            <p style={{ ...st.muted, textAlign: "center", marginTop: 4 }}>상대 덱 위에서 공개하거나 리무브할 카드를 지정합니다.</p>
+            {canUseDeckActions && <div style={{ display: "grid", gap: 5, marginTop: 8 }}>
+              <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || n(opponentBoard?.deck_count) < 1 || Boolean(gameState.deck_peek_locked) || Boolean(pending)} onClick={() => void invokeOpponentDeckPeek()}>N장 보기</button>
+              <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || n(opponentBoard?.deck_count) < 1 || Boolean(gameState.deck_peek_locked) || Boolean(pending)} onClick={invokeRemoveOpponentTopDeck}>N장 리무브</button>
+            </div>}
+          </section>
         </div>
 
         <div className="mock-zone-evidence" style={st.panel}>
@@ -1842,14 +1875,14 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
 
       {ownPeek && minimizedModal !== "peek" && <div style={{ position: "fixed", inset: 0, zIndex: 100010, padding: 12, display: "flex", justifyContent: "center", alignItems: "center", background: "rgba(0,0,0,.82)", backdropFilter: "blur(4px)" }}>
         <section onDoubleClick={(event) => minimizeOnDoubleClick(event, "peek")} role="dialog" aria-modal="true" aria-label="덱 위 카드 살펴보기" style={{ width: "min(100%, 980px)", maxHeight: "92dvh", display: "flex", flexDirection: "column", overflow: "hidden", border: "1px solid rgba(147,197,253,.3)", borderRadius: 12, background: "#111a2a", color: C.text, boxShadow: "0 24px 70px rgba(0,0,0,.7)" }}>
-          <header style={{ padding: 13, borderBottom: "1px solid rgba(255,255,255,.09)" }}><h2 style={{ margin: 0, fontSize: 16 }}>덱 위 카드 살펴보기</h2><p style={{ ...st.muted, marginTop: 5 }}>{ownPeek.source_user_id === userId ? "내 덱" : `${ownPeek.source_display_name || "상대"}의 덱`} 위에서 꺼낸 {ownPeekCards.length}장 · 이 창은 본인에게만 표시됩니다. 위에서 아래 순서가 덱 맨 위부터의 순서입니다.</p></header>
+          <header style={{ padding: 13, borderBottom: "1px solid rgba(255,255,255,.09)" }}><h2 style={{ margin: 0, fontSize: 16 }}>덱 위 카드 살펴보기</h2><p style={{ ...st.muted, marginTop: 5 }}>{ownPeek.source_user_id === userId ? `내 덱 위에서 꺼낸 ${ownPeekCards.length}장 · 이 창은 본인에게만 표시됩니다.` : `${ownPeek.source_display_name || "상대"}의 덱 위에서 꺼낸 ${ownPeekCards.length}장 · 카드 정보가 양쪽 플레이어에게 공개되었습니다.`} 위에서 아래 순서가 덱 맨 위부터의 순서입니다.</p></header>
           <div style={{ padding: 12, overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(115px,1fr))", gap: 8 }}>
             {ownPeekOrder.map((card, index) => {
               const shared = (ownPeek.shared_instance_ids || []).includes(card.instance_id);
               const selected = selectedPeekInstanceId === card.instance_id;
               return <article key={card.instance_id} style={{ padding: 7, border: `1px solid ${selected ? "#60a5fa" : shared ? "rgba(252,211,77,.8)" : "rgba(255,255,255,.12)"}`, boxShadow: selected ? "0 0 0 2px rgba(96,165,250,.16)" : "none", borderRadius: 8, background: "#080d16", minWidth: 0 }}>
                 <button type="button" onClick={() => openDetails(card)} style={{ display: "block", width: "100%", padding: 0, border: 0, background: "transparent", color: C.text }}>{infoFor(card)?.imageUrl ? <img src={infoFor(card).imageUrl} alt={nameOf(card)} style={{ width: "100%", maxHeight: 220, aspectRatio: "3/4", objectFit: "contain" }} /> : <div style={st.faceDown} />}<div style={{ marginTop: 4, textAlign: "left", fontSize: 10, fontWeight: 800, overflowWrap: "anywhere" }}>{index + 1}. {nameOf(card)}</div></button>
-                <div style={{ display: "flex", gap: 4, marginTop: 7 }}><button type="button" style={st.smallButton} disabled={loading || index === 0} onClick={() => setPeekOrderIds((ids) => { const next = [...ids]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; return next; })}>↑ 위</button><button type="button" style={st.smallButton} disabled={loading || index === ownPeekOrder.length - 1} onClick={() => setPeekOrderIds((ids) => { const next = [...ids]; [next[index], next[index + 1]] = [next[index + 1], next[index]]; return next; })}>↓ 아래</button></div>
+                {ownPeek.source_user_id === userId && <div style={{ display: "flex", gap: 4, marginTop: 7 }}><button type="button" style={st.smallButton} disabled={loading || index === 0} onClick={() => setPeekOrderIds((ids) => { const next = [...ids]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; return next; })}>↑ 위</button><button type="button" style={st.smallButton} disabled={loading || index === ownPeekOrder.length - 1} onClick={() => setPeekOrderIds((ids) => { const next = [...ids]; [next[index], next[index + 1]] = [next[index + 1], next[index]]; return next; })}>↓ 아래</button></div>}
                 {ownPeek.source_user_id === userId && <><button type="button" style={{ ...st.smallButton, width: "100%", marginTop: 5, borderColor: shared ? "rgba(252,211,77,.8)" : selected ? "#60a5fa" : "rgba(255,255,255,.13)", color: shared ? "#fde68a" : selected ? "#bfdbfe" : st.smallButton.color }} disabled={loading} onClick={() => {
                   if (shared) {
                     setSelectedPeekInstanceId("");
@@ -1861,7 +1894,7 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
               </article>;
             })}
           </div>
-          <footer style={{ display: "flex", gap: 7, justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", padding: 12, borderTop: "1px solid rgba(255,255,255,.09)" }}><div style={{ display: "flex", gap: 7, flexWrap: "wrap", justifyContent: "flex-start" }}>{ownPeek.source_user_id === userId && <button type="button" style={{ ...st.button, background: "#263d63" }} disabled={loading || !selectedPeekInstanceId || !ownPeekCards.some((card) => card.instance_id === selectedPeekInstanceId)} onClick={() => void runAction("share_deck_peek_card", { instance_id: selectedPeekInstanceId })}>{(ownPeek.shared_instance_ids || []).includes(selectedPeekInstanceId) ? "선택한 카드 공개 선택 취소" : "선택한 카드 공개"}</button>}</div><div style={{ display: "flex", gap: 7, flexWrap: "wrap", justifyContent: "flex-end" }}><button type="button" style={{ ...st.button, background: "#164e63" }} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "top", instance_order: peekOrderIds })}>원래 순서로 덱 위에 되돌리기</button><button type="button" style={st.button} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "bottom", instance_order: peekOrderIds })}>지정 순서로 덱 아래에 넣기</button></div></footer>
+          <footer style={{ display: "flex", gap: 7, justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", padding: 12, borderTop: "1px solid rgba(255,255,255,.09)" }}><div style={{ display: "flex", gap: 7, flexWrap: "wrap", justifyContent: "flex-start" }}>{ownPeek.source_user_id === userId && <button type="button" style={{ ...st.button, background: "#263d63" }} disabled={loading || !selectedPeekInstanceId || !ownPeekCards.some((card) => card.instance_id === selectedPeekInstanceId)} onClick={() => void runAction("share_deck_peek_card", { instance_id: selectedPeekInstanceId })}>{(ownPeek.shared_instance_ids || []).includes(selectedPeekInstanceId) ? "선택한 카드 공개 선택 취소" : "선택한 카드 공개"}</button>}</div><div style={{ display: "flex", gap: 7, flexWrap: "wrap", justifyContent: "flex-end" }}><button type="button" style={{ ...st.button, background: "#164e63" }} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "top", instance_order: ownPeek.source_user_id === userId ? peekOrderIds : ownPeekCards.map((card) => card.instance_id) })}>{ownPeek.source_user_id === userId ? "원래 순서로 덱 위에 되돌리기" : "확인 후 상대 덱 위에 되돌리기"}</button>{ownPeek.source_user_id === userId && <button type="button" style={st.button} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "bottom", instance_order: peekOrderIds })}>지정 순서로 덱 아래에 넣기</button>}</div></footer>
         </section>
       </div>}
 
