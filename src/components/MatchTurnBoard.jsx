@@ -1945,9 +1945,9 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
                 </p>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 7 }}>
                   <button type="button" style={{ ...st.button, background: "#164e63", minWidth: 0 }} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "top", instance_order: ownPeekCards.map((card) => card.instance_id) })}>그대로 상대 덱 위에</button>
-                  <button type="button" style={{ ...st.button, background: "#263d63", minWidth: 0 }} disabled={loading || !ownPeek.shared_acknowledged} onClick={() => void runAction("request_deck_peek_return_order", { destination: "top" })}>상대 마음대로 상대 덱 위에</button>
-                  <button type="button" style={st.button} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "bottom", instance_order: ownPeekCards.map((card) => card.instance_id) })}>그대로 상대 덱 밑에</button>
-                  <button type="button" style={{ ...st.button, minWidth: 0 }} disabled={loading || !ownPeek.shared_acknowledged} onClick={() => void runAction("request_deck_peek_return_order", { destination: "bottom" })}>상대 마음대로 상대 덱 밑에</button>
+                  <button type="button" style={{ ...st.button, background: "#164e63", minWidth: 0 }} disabled={loading || !ownPeek.shared_acknowledged} onClick={() => void runAction("request_deck_peek_return_order", { destination: "top" })}>상대 마음대로 상대 덱 위에</button>
+                  <button type="button" style={{ ...st.button, background: "#164e63", minWidth: 0 }} disabled={loading || ownPeekOrder.length !== ownPeekCards.length} onClick={() => void runAction("return_deck_peek", { destination: "bottom", instance_order: ownPeekCards.map((card) => card.instance_id) })}>그대로 상대 덱 밑에</button>
+                  <button type="button" style={{ ...st.button, background: "#164e63", minWidth: 0 }} disabled={loading || !ownPeek.shared_acknowledged} onClick={() => void runAction("request_deck_peek_return_order", { destination: "bottom" })}>상대 마음대로 상대 덱 밑에</button>
                 </div>
               </div>
             )}
