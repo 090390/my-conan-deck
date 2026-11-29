@@ -1714,8 +1714,7 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
           </section>
           <section className="mock-zone-opponent-deck" style={st.panel}>
             <h2 style={st.zoneTitle}>상대 덱</h2>
-            <div style={{ ...st.faceDown, maxWidth: 180, margin: "0 auto" }} />
-            <div style={{ marginTop: 7, fontSize: 11, textAlign: "center", fontWeight: 850 }}>상대 덱 {opponentBoard?.deck_count ?? "-"}장</div>
+            <div style={{ fontSize: 11, textAlign: "center", fontWeight: 850 }}>상대 덱 {opponentBoard?.deck_count ?? "-"}장</div>
             <p style={{ ...st.muted, textAlign: "center", marginTop: 4 }}>상대 덱 위에서 공개하거나 리무브할 카드를 지정합니다.</p>
             {canUseDeckActions && <div style={{ display: "grid", gap: 5, marginTop: 8 }}>
               <button type="button" style={{ ...st.smallButton, width: "100%" }} disabled={loading || n(opponentBoard?.deck_count) < 1 || Boolean(gameState.deck_peek_locked) || Boolean(pending)} onClick={() => void invokeOpponentDeckPeek()}>N장 보기</button>
