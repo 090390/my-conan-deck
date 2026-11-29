@@ -17,6 +17,33 @@ function cardCost(card: any) {
   const bonus = Number(card?.level_bonus ?? card?.levelBonus ?? 0);
   return Math.max(0, value + (Number.isFinite(bonus) ? bonus : 0));
 }
+
+function deckPeekCardLevel(card: any): number {
+  const candidates = [
+    card?.cost, card?.level, card?.level_number, card?.levelNumber,
+    card?.sourceData?.cost, card?.sourceData?.level,
+    card?.source_data?.cost, card?.source_data?.level,
+  ];
+  for (const value of candidates) {
+    if (value == null || String(value).trim() === "") continue;
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  // Events or cards without a printed level are placed after level-bearing cards.
+  return -1;
+}
+
+function chooseDeckPeekReturnOrder(cards: any[]): string[] {
+  return cards
+    .map((card, index) => ({
+      instanceId: String(card?.instance_id || ""),
+      level: deckPeekCardLevel(card),
+      originalIndex: index,
+    }))
+    .filter((entry) => Boolean(entry.instanceId))
+    .sort((left, right) => right.level - left.level || left.originalIndex - right.originalIndex)
+    .map((entry) => entry.instanceId);
+}
 function cardAp(card: any) {
   const value = Number(card?.ap) + Number(card?.ap_bonus || 0);
   return Number.isFinite(value) ? value : 0;
@@ -1782,6 +1809,28 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
     const { data: greeting, error: greetingError } = await service.rpc("prepare_private_ai_greeting_v1", { p_room_id: roomId });
     if (greetingError) throw greetingError;
     if (greeting && greeting.is_complete !== true) return { is_ai: true, actions: [] };
+
+    // When a human asks the AI deck owner to choose the return order, the AI
+    // sorts the revealed cards from highest level to lowest before returning them.
+    const deckPeekOrderRequest = state.opponent_deck_peek_order_request || null;
+    if (deckPeekOrderRequest && Array.isArray(deckPeekOrderRequest.cards)) {
+      const instanceOrder = chooseDeckPeekReturnOrder(deckPeekOrderRequest.cards);
+      if (instanceOrder.length > 0) {
+        const { error: returnOrderError } = await service.rpc("perform_private_ai_turn_action_v1", {
+          p_room_id: roomId,
+          p_action: "complete_deck_peek_return_order",
+          p_payload: { instance_order: instanceOrder },
+        });
+        if (returnOrderError) throw returnOrderError;
+        const destination = String(deckPeekOrderRequest.destination || "top") === "bottom" ? "덱 밑" : "덱 위";
+        return {
+          is_ai: true,
+          actions: ["complete_deck_peek_return_order"],
+          action: "complete_deck_peek_return_order",
+          message: `AI 탐정: 살펴본 카드 ${instanceOrder.length}장을 레벨이 높은 순서대로 정렬해 ${destination}에 되돌렸습니다.`,
+        };
+      }
+    }
 
     const pending = state.pending_action || null;
     if (
