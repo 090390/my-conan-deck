@@ -41,7 +41,7 @@
 - `continuous.recalculate`: 지속 효과를 다시 계산할 때.
 - `opponent.deduction.declared`: 상대가 추리를 선언하고 반응을 받을 수 있는 시점.
 
-조건의 `fact`는 서버 이벤트 문맥에서 읽는 경로입니다. 예: `player.partner.color`, `player.case_phase`, `player.evidence.facedown_count`, `entry.method`, `entry.action_type`, `entry.source.level`, `entry.source.color`, `entry.source.has_trait.<trait>`, `source.has_keyword.<keyword>`, `player.field.count_trait.<trait>`, `player.field.count_distinct_name_level_trait.<level>.<trait>`, `source.is_active`, `source.has_keyword.draw_on_action`, `entry.source.has_trait.소년탐정단`, `entry.source.color`, `player.field.count_trait.소년탐정단`, `player.field.count_distinct_name_level_trait.4.소년탐정단`, `vars.selected_red.count`.
+조건의 `fact`는 서버 이벤트 문맥에서 읽는 경로입니다. 예: `player.partner.color`, `player.case_phase`, `player.evidence.facedown_count`, `entry.method`, `entry.action_type`, `entry.source.level`, `entry.source.color`, `entry.source.has_trait.<trait>`, `entry.source.is_watched_card`, `source.has_keyword.<keyword>`, `player.field.count_trait.<trait>`, `player.field.count_distinct_name_level_trait.<level>.<trait>`, `source.is_active`, `source.has_keyword.draw_on_action`, `entry.source.has_trait.소년탐정단`, `entry.source.color`, `player.field.count_trait.소년탐정단`, `player.field.count_distinct_name_level_trait.4.소년탐정단`, `vars.selected_red.count`.
 
 지원 조건 연산자:
 
