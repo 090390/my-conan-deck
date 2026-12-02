@@ -15916,16 +15916,16 @@
           "value": 2
         },
         {
-          "fact": "contact.target.level",
-          "operator": "greater_than_or_equal",
-          "value": 8
+          "fact": "contact.has_level_ge_8",
+          "operator": "equals",
+          "value": true
         }
       ],
       "steps": [
         {
           "op": "offer_reaction",
           "actor": "controller",
-          "prompt": "조건을 충족했습니다. 컨택 중인 상대 캐릭터를 리무브할까요? 선택하지 않아도 카드를 1장 뽑습니다.",
+          "prompt": "컨택 중인 캐릭터 중 조건에 맞는 캐릭터를 최대 1장 리무브할까요? 리무브하지 않아도 카드를 1장 뽑습니다.",
           "saveAs": "remove_contact",
           "choices": [
             "리무브",
@@ -15934,11 +15934,47 @@
           "reactionId": "card-1176-cutin-remove-or-draw"
         },
         {
-          "op": "remove_contact_target_from_context",
+          "op": "select_cards",
+          "from": "both_fields",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "contact_target",
           "when": {
             "fact": "vars.remove_contact",
             "operator": "equals",
             "value": "리무브"
+          },
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "instance_id",
+                "operator": "in",
+                "value": {
+                  "fact": "contact.character_instance_ids"
+                }
+              },
+              {
+                "field": "level",
+                "operator": "greater_than_or_equal",
+                "value": 8
+              }
+            ]
+          },
+          "prompt": "컨택 중인 레벨 8 이상 캐릭터 중 리무브할 캐릭터를 최대 1장 선택하세요."
+        },
+        {
+          "op": "remove_selected_contact_character",
+          "target": "vars.contact_target",
+          "when": {
+            "fact": "vars.contact_target.count",
+            "operator": "greater_than",
+            "value": 0
           }
         },
         {
@@ -15971,16 +16007,16 @@
           "value": 2
         },
         {
-          "fact": "contact.target.level",
-          "operator": "less_than_or_equal",
-          "value": 7
+          "fact": "contact.has_level_le_7",
+          "operator": "equals",
+          "value": true
         }
       ],
       "steps": [
         {
           "op": "offer_reaction",
           "actor": "controller",
-          "prompt": "조건을 충족했습니다. 컨택 중인 상대 캐릭터를 리무브할까요? 선택하지 않아도 카드를 1장 뽑습니다.",
+          "prompt": "컨택 중인 캐릭터 중 조건에 맞는 캐릭터를 최대 1장 리무브할까요? 리무브하지 않아도 카드를 1장 뽑습니다.",
           "saveAs": "remove_contact",
           "choices": [
             "리무브",
@@ -15989,11 +16025,47 @@
           "reactionId": "card-1177-cutin-remove-or-draw"
         },
         {
-          "op": "remove_contact_target_from_context",
+          "op": "select_cards",
+          "from": "both_fields",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "contact_target",
           "when": {
             "fact": "vars.remove_contact",
             "operator": "equals",
             "value": "리무브"
+          },
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "instance_id",
+                "operator": "in",
+                "value": {
+                  "fact": "contact.character_instance_ids"
+                }
+              },
+              {
+                "field": "level",
+                "operator": "less_than_or_equal",
+                "value": 7
+              }
+            ]
+          },
+          "prompt": "컨택 중인 레벨 7 이하 캐릭터 중 리무브할 캐릭터를 최대 1장 선택하세요."
+        },
+        {
+          "op": "remove_selected_contact_character",
+          "target": "vars.contact_target",
+          "when": {
+            "fact": "vars.contact_target.count",
+            "operator": "greater_than",
+            "value": 0
           }
         },
         {
