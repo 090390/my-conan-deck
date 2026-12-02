@@ -14886,9 +14886,9 @@
         {
           "op": "select_cards",
           "from": "hand",
-          "min": 1,
+          "min": 0,
           "max": 1,
-          "optional": false,
+          "optional": true,
           "saveAs": "hand_cost",
           "filter": {
             "allOf": [
@@ -14904,7 +14904,7 @@
               }
             ]
           },
-          "prompt": "패에서 특징 [소년탐정단] 캐릭터 1장을 선택해 리무브할 수 있습니다.",
+          "prompt": "패에서 특징 [소년탐정단] 캐릭터를 최대 1장 리무브할 수 있습니다.",
           "when": {
             "fact": "player.hand.count_trait.少年探偵団",
             "operator": "greater_than",
@@ -15069,10 +15069,16 @@
           "fact": "entry.source.color",
           "operator": "equals",
           "value": "blue"
+        },
+        {
+          "fact": "entry.source.is_watched_card",
+          "operator": "equals",
+          "value": false
         }
       ],
       "scope": "field_watch",
-      "oncePerTurn": true
+      "oncePerTurn": true,
+      "allowPartnerArea": true
     },
     {
       "effectId": "card-0511-next-hint-blue-event-played",
@@ -15141,10 +15147,16 @@
           "fact": "entry.source.color",
           "operator": "equals",
           "value": "blue"
+        },
+        {
+          "fact": "entry.source.is_watched_card",
+          "operator": "equals",
+          "value": false
         }
       ],
       "scope": "field_watch",
-      "oncePerTurn": true
+      "oncePerTurn": true,
+      "allowPartnerArea": true
     },
     {
       "effectId": "card-0511-activated-force-guard",
@@ -15561,6 +15573,11 @@
         },
         {
           "fact": "entry.source.has_trait.少年探偵団",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "fact": "entry.controller_is_source_controller",
           "operator": "equals",
           "value": true
         }
