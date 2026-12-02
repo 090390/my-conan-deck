@@ -13354,7 +13354,8 @@
           },
           "amount": -1,
           "target": "vars.level_target",
-          "duration": "turn_end"
+          "duration": "turn_end",
+          "stacking": "additive"
         }
       ],
       "cardIds": [
@@ -13899,7 +13900,8 @@
           "op": "move_unselected_to_zone",
           "to": "remove_area",
           "from": "seen",
-          "selectedVariable": "selected"
+          "selectedVariable": "selected",
+          "order": "preserve"
         },
         {
           "op": "refill_deck_from_remove_area",
@@ -14432,7 +14434,8 @@
           "op": "move_unselected_to_zone",
           "to": "remove_area",
           "from": "seen",
-          "selectedVariable": "selected"
+          "selectedVariable": "selected",
+          "order": "preserve"
         },
         {
           "op": "refill_deck_from_remove_area",
