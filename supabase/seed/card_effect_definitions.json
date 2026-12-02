@@ -14489,6 +14489,1377 @@
       "cardNameKo": "미야노 아케미",
       "conditions": [],
       "continuous": true
+    },
+    {
+      "effectId": "card-0632-mislead-one",
+      "cardIds": [
+        "0632"
+      ],
+      "cardNameJa": "灰原哀",
+      "cardNameKo": "하이바라 아이",
+      "trigger": {
+        "event": "character.entered_field",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "set_mislead_value",
+          "target": "source_character",
+          "value": 1,
+          "duration": "while_in_field"
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "effectId": "card-0632-partner-blue-on-enter-choice",
+      "cardIds": [
+        "0632"
+      ],
+      "cardNameJa": "灰原哀",
+      "cardNameKo": "하이바라 아이",
+      "trigger": {
+        "event": "character.entered_field",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "offer_reaction",
+          "actor": "controller",
+          "prompt": "파트너가 청입니다. 등장 효과를 하나 선택하세요.",
+          "saveAs": "mode",
+          "choices": [
+            "돌격 부여",
+            "상대 캐릭터 패로",
+            "2장 드로우"
+          ],
+          "reactionId": "card-0632-on-enter-mode"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "source_character",
+          "keyword": "charge",
+          "duration": "turn_end",
+          "displayNameKo": "돌격",
+          "when": {
+            "fact": "vars.mode",
+            "operator": "equals",
+            "value": "돌격 부여"
+          }
+        },
+        {
+          "op": "select_cards",
+          "from": "opponent_field",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "bounce_target",
+          "when": {
+            "fact": "vars.mode",
+            "operator": "equals",
+            "value": "상대 캐릭터 패로"
+          },
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "level",
+                "operator": "less_than_or_equal",
+                "value": 7
+              }
+            ]
+          },
+          "prompt": "상대 현장에서 레벨 7 이하 캐릭터를 최대 1장 선택해 패로 옮기세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "bounce_target",
+          "to": "hand",
+          "when": {
+            "fact": "vars.bounce_target.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        },
+        {
+          "op": "draw_cards",
+          "count": 2,
+          "destination": "hand",
+          "when": {
+            "fact": "vars.mode",
+            "operator": "equals",
+            "value": "2장 드로우"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "player.partner.color",
+          "operator": "equals",
+          "value": "blue"
+        }
+      ]
+    },
+    {
+      "effectId": "card-0012-on-enter-look-four-blue",
+      "cardIds": [
+        "0012"
+      ],
+      "cardNameJa": "灰原哀",
+      "cardNameKo": "하이바라 아이",
+      "trigger": {
+        "event": "character.entered_field",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "peek_top_cards",
+          "count": 4,
+          "saveAs": "seen",
+          "allowFewer": true
+        },
+        {
+          "op": "select_cards",
+          "from": "seen",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "selected",
+          "displayVariable": "seen",
+          "filter": {
+            "allOf": [
+              {
+                "field": "color",
+                "operator": "equals",
+                "value": "blue"
+              }
+            ]
+          },
+          "prompt": "공개해 패에 추가할 청색 카드를 최대 1장 선택하세요."
+        },
+        {
+          "op": "reveal_cards",
+          "from": "selected",
+          "to": [
+            "opponent"
+          ],
+          "when": {
+            "fact": "vars.selected.count",
+            "operator": "greater_than",
+            "value": 0
+          },
+          "awaitAcknowledgement": true
+        },
+        {
+          "op": "move_cards",
+          "from": "selected",
+          "to": "hand",
+          "when": {
+            "fact": "vars.selected.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        },
+        {
+          "op": "move_unselected_to_zone",
+          "from": "seen",
+          "to": "deck_bottom",
+          "selectedVariable": "vars.selected",
+          "order": "player_choice"
+        },
+        {
+          "op": "select_cards",
+          "from": "hand",
+          "min": 1,
+          "max": 1,
+          "optional": false,
+          "saveAs": "hand_cost",
+          "when": {
+            "fact": "vars.selected.count",
+            "operator": "greater_than",
+            "value": 0
+          },
+          "prompt": "카드를 패에 추가했으므로 리무브할 손패 1장을 선택하세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "hand_cost",
+          "to": "remove_area",
+          "when": {
+            "fact": "vars.selected.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "effectId": "card-0012-hirameki-draw",
+      "cardIds": [
+        "0012"
+      ],
+      "cardNameJa": "灰原哀",
+      "cardNameKo": "하이바라 아이",
+      "trigger": {
+        "event": "evidence.card_removed",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "draw_cards",
+          "count": 1,
+          "destination": "hand"
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "effectId": "card-1175-file-five-entry-charge",
+      "cardIds": [
+        "1175"
+      ],
+      "cardNameJa": "吉田歩美",
+      "cardNameKo": "요시다 아유미",
+      "trigger": {
+        "event": "character.entered_field",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "grant_keyword",
+          "target": "source_character",
+          "keyword": "charge",
+          "duration": "turn_end",
+          "displayNameKo": "돌격"
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "player.file.count",
+          "operator": "greater_than_or_equal",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "effectId": "card-1175-on-disguise-rested-remove-draw",
+      "cardIds": [
+        "1175"
+      ],
+      "cardNameJa": "吉田歩美",
+      "cardNameKo": "요시다 아유미",
+      "trigger": {
+        "event": "character.disguised",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "select_cards",
+          "from": "opponent_field",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "rested_target",
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "status",
+                "operator": "equals",
+                "value": "rested"
+              },
+              {
+                "field": "level",
+                "operator": "less_than_or_equal",
+                "value": 7
+              }
+            ]
+          },
+          "prompt": "상대 현장에서 슬립 상태이며 레벨 7 이하인 캐릭터를 최대 1장 선택해 리무브하세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "rested_target",
+          "to": "remove_area",
+          "when": {
+            "fact": "vars.rested_target.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        },
+        {
+          "op": "draw_cards",
+          "count": 1,
+          "destination": "hand"
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "turn.is_source_controller_turn",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "fact": "player.field.count_distinct_name_level_trait.4.소년탐정단",
+          "operator": "greater_than_or_equal",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "effectId": "card-1176-file-five-entry-charge-character",
+      "cardIds": [
+        "1176"
+      ],
+      "cardNameJa": "小嶋元太",
+      "cardNameKo": "코지마 겐타",
+      "trigger": {
+        "event": "character.entered_field",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "grant_keyword",
+          "target": "source_character",
+          "keyword": "charge_character",
+          "duration": "turn_end",
+          "displayNameKo": "돌격[캐릭터]"
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "player.file.count",
+          "operator": "greater_than_or_equal",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "effectId": "card-1177-file-five-entry-charge-character",
+      "cardIds": [
+        "1177"
+      ],
+      "cardNameJa": "円谷光彦",
+      "cardNameKo": "츠부라야 미츠히코",
+      "trigger": {
+        "event": "character.entered_field",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "grant_keyword",
+          "target": "source_character",
+          "keyword": "charge_character",
+          "duration": "turn_end",
+          "displayNameKo": "돌격[캐릭터]"
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "player.file.count",
+          "operator": "greater_than_or_equal",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "effectId": "card-0489-partner-blue-on-enter-discard-remove",
+      "cardIds": [
+        "0489"
+      ],
+      "cardNameJa": "江戸川コナン",
+      "cardNameKo": "에도가와 코난",
+      "trigger": {
+        "event": "character.entered_field",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "select_cards",
+          "from": "hand",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "hand_cost",
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "trait",
+                "operator": "has_trait",
+                "value": "소년탐정단"
+              }
+            ]
+          },
+          "prompt": "패에서 특징 [소년탐정단] 캐릭터 1장을 선택해 리무브할 수 있습니다."
+        },
+        {
+          "op": "move_cards",
+          "from": "hand_cost",
+          "to": "remove_area",
+          "when": {
+            "fact": "vars.hand_cost.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        },
+        {
+          "op": "select_cards",
+          "from": "opponent_field",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "remove_target",
+          "when": {
+            "fact": "vars.hand_cost.count",
+            "operator": "greater_than",
+            "value": 0
+          },
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "ap_current",
+                "operator": "less_than_or_equal",
+                "value": 8000
+              }
+            ]
+          },
+          "prompt": "상대 현장에서 AP 8000 이하 캐릭터를 최대 1장 선택해 리무브하세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "remove_target",
+          "to": "remove_area",
+          "when": {
+            "fact": "vars.remove_target.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "player.partner.color",
+          "operator": "equals",
+          "value": "blue"
+        }
+      ]
+    },
+    {
+      "effectId": "card-0489-turn-end-draw-three-detective-boys",
+      "cardIds": [
+        "0489"
+      ],
+      "cardNameJa": "江戸川コナン",
+      "cardNameKo": "에도가와 코난",
+      "trigger": {
+        "event": "player.turn_ended",
+        "scope": "field_watch",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "draw_cards",
+          "count": 1,
+          "destination": "hand"
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "player.field.count_trait.소년탐정단",
+          "operator": "greater_than_or_equal",
+          "value": 3
+        }
+      ],
+      "scope": "field_watch",
+      "oncePerTurn": true
+    },
+    {
+      "effectId": "card-0511-next-hint-blue-character-entered_field",
+      "cardIds": [
+        "0511"
+      ],
+      "cardNameJa": "江戸川コナン＆工藤新一",
+      "cardNameKo": "에도가와 코난&쿠도 신이치",
+      "trigger": {
+        "event": "character.entered_field",
+        "scope": "field_watch",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "select_cards",
+          "from": "opponent_field",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "bottom_target",
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "ap_current",
+                "operator": "less_than_or_equal",
+                "value": 8000
+              }
+            ]
+          },
+          "prompt": "상대 현장에서 AP 8000 이하 캐릭터를 최대 1장 선택해 덱 맨 아래로 옮기세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "bottom_target",
+          "to": "deck_bottom",
+          "when": {
+            "fact": "vars.bottom_target.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "player.partner.color",
+          "operator": "equals",
+          "value": "blue"
+        },
+        {
+          "fact": "turn.is_source_controller_turn",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "fact": "entry.method",
+          "operator": "equals",
+          "value": "next_hint"
+        },
+        {
+          "fact": "entry.source.color",
+          "operator": "equals",
+          "value": "blue"
+        }
+      ],
+      "scope": "field_watch",
+      "oncePerTurn": true
+    },
+    {
+      "effectId": "card-0511-next-hint-blue-event-played",
+      "cardIds": [
+        "0511"
+      ],
+      "cardNameJa": "江戸川コナン＆工藤新一",
+      "cardNameKo": "에도가와 코난&쿠도 신이치",
+      "trigger": {
+        "event": "event.played",
+        "scope": "field_watch",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "select_cards",
+          "from": "opponent_field",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "bottom_target",
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "ap_current",
+                "operator": "less_than_or_equal",
+                "value": 8000
+              }
+            ]
+          },
+          "prompt": "상대 현장에서 AP 8000 이하 캐릭터를 최대 1장 선택해 덱 맨 아래로 옮기세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "bottom_target",
+          "to": "deck_bottom",
+          "when": {
+            "fact": "vars.bottom_target.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "player.partner.color",
+          "operator": "equals",
+          "value": "blue"
+        },
+        {
+          "fact": "turn.is_source_controller_turn",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "fact": "entry.method",
+          "operator": "equals",
+          "value": "next_hint"
+        },
+        {
+          "fact": "entry.source.color",
+          "operator": "equals",
+          "value": "blue"
+        }
+      ],
+      "scope": "field_watch",
+      "oncePerTurn": true
+    },
+    {
+      "effectId": "card-0511-activated-force-guard",
+      "cardIds": [
+        "0511"
+      ],
+      "cardNameJa": "江戸川コナン＆工藤新一",
+      "cardNameKo": "에도가와 코난&쿠도 신이치",
+      "trigger": {
+        "event": "character.activated_ability",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "select_cards",
+          "from": "opponent_field",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "forced_guard_target",
+          "filter": {
+            "field": "card_type",
+            "operator": "equals",
+            "value": "character"
+          },
+          "prompt": "상대 현장 캐릭터를 최대 1장 선택하세요. 선택한 캐릭터는 가드할 수 있다면 반드시 가드해야 합니다."
+        },
+        {
+          "op": "grant_keyword",
+          "target": "vars.forced_guard_target",
+          "keyword": "must_guard",
+          "duration": "turn_end",
+          "displayNameKo": "가드 가능 시 반드시 가드"
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "turn.is_source_controller_turn",
+          "operator": "equals",
+          "value": true
+        }
+      ],
+      "allowPartnerArea": true,
+      "allowRestedSource": true,
+      "oncePerTurn": true
+    },
+    {
+      "effectId": "card-0018-event-six-look-deploy-two",
+      "cardIds": [
+        "0018"
+      ],
+      "cardNameJa": "少年探偵団",
+      "cardNameKo": "소년탐정단",
+      "trigger": {
+        "event": "event.played",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "select_cards",
+          "from": "hand",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "hand_cost",
+          "prompt": "리무브할 손패 1장을 선택할 수 있습니다."
+        },
+        {
+          "op": "move_cards",
+          "from": "hand_cost",
+          "to": "remove_area",
+          "when": {
+            "fact": "vars.hand_cost.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        },
+        {
+          "op": "peek_top_cards",
+          "count": 6,
+          "saveAs": "seen",
+          "allowFewer": true
+        },
+        {
+          "op": "select_cards",
+          "from": "seen",
+          "min": 0,
+          "max": 2,
+          "optional": true,
+          "saveAs": "deployment",
+          "displayVariable": "seen",
+          "uniqueBy": "card_name",
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "trait",
+                "operator": "has_trait",
+                "value": "소년탐정단"
+              },
+              {
+                "field": "level",
+                "operator": "less_than_or_equal",
+                "value": 4
+              }
+            ]
+          },
+          "prompt": "공개한 카드 중 레벨 4 이하의 소년탐정단 캐릭터를 서로 다른 카드명으로 최대 2장 선택해 등장시키세요."
+        },
+        {
+          "op": "calculate_switch_count",
+          "deploymentVariable": "vars.deployment",
+          "saveAs": "switch_needed"
+        },
+        {
+          "op": "select_cards",
+          "from": "field",
+          "min": 0,
+          "max": 0,
+          "minFrom": "vars.switch_needed",
+          "maxFrom": "vars.switch_needed",
+          "optional": true,
+          "saveAs": "switch_targets",
+          "when": {
+            "fact": "vars.switch_needed",
+            "operator": "greater_than",
+            "value": 0
+          },
+          "filter": {
+            "field": "card_type",
+            "operator": "equals",
+            "value": "character"
+          },
+          "prompt": "등장 공간을 만들기 위해 자신의 현장 캐릭터를 필요한 수만큼 선택해 리무브하세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "switch_targets",
+          "to": "remove_area",
+          "when": {
+            "fact": "vars.switch_targets.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        },
+        {
+          "op": "move_cards",
+          "from": "deployment",
+          "to": "field",
+          "when": {
+            "fact": "vars.deployment.count",
+            "operator": "greater_than",
+            "value": 0
+          },
+          "entryMethod": "event_effect"
+        },
+        {
+          "op": "move_unselected_to_zone",
+          "from": "seen",
+          "to": "deck_bottom",
+          "selectedVariable": "vars.deployment",
+          "order": "shuffle"
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "player.partner.color",
+          "operator": "equals",
+          "value": "blue"
+        }
+      ]
+    },
+    {
+      "effectId": "card-1185-event-deploy-and-recover-distinct-level4-detective-boys",
+      "cardIds": [
+        "1185"
+      ],
+      "cardNameJa": "五人囃子",
+      "cardNameKo": "다섯 명의 음악대",
+      "trigger": {
+        "event": "event.played",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "select_cards",
+          "from": "remove_area",
+          "min": 0,
+          "max": 3,
+          "optional": true,
+          "saveAs": "selected",
+          "uniqueBy": "card_name",
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "trait",
+                "operator": "has_trait",
+                "value": "소년탐정단"
+              },
+              {
+                "field": "level",
+                "operator": "equals",
+                "value": 4
+              }
+            ]
+          },
+          "prompt": "리무브 에이리어에서 서로 다른 카드명의 레벨 4 소년탐정단 캐릭터를 최대 3장 선택하세요."
+        },
+        {
+          "op": "select_cards",
+          "from": "vars.selected",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "active_deployment",
+          "prompt": "선택한 카드 중 액티브 상태로 등장시킬 캐릭터를 최대 1장 선택하세요."
+        },
+        {
+          "op": "calculate_switch_count",
+          "deploymentVariable": "vars.active_deployment",
+          "saveAs": "active_switch_needed"
+        },
+        {
+          "op": "select_cards",
+          "from": "field",
+          "min": 0,
+          "max": 0,
+          "minFrom": "vars.active_switch_needed",
+          "maxFrom": "vars.active_switch_needed",
+          "optional": true,
+          "saveAs": "active_switch_targets",
+          "when": {
+            "fact": "vars.active_switch_needed",
+            "operator": "greater_than",
+            "value": 0
+          },
+          "filter": {
+            "field": "card_type",
+            "operator": "equals",
+            "value": "character"
+          },
+          "prompt": "액티브 등장 공간을 만들기 위해 자신의 현장 캐릭터를 리무브하세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "active_switch_targets",
+          "to": "remove_area",
+          "when": {
+            "fact": "vars.active_switch_targets.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        },
+        {
+          "op": "move_cards",
+          "from": "active_deployment",
+          "to": "field",
+          "when": {
+            "fact": "vars.active_deployment.count",
+            "operator": "greater_than",
+            "value": 0
+          },
+          "entryMethod": "event_effect"
+        },
+        {
+          "op": "select_cards",
+          "from": "vars.selected",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "rested_deployment",
+          "excludeVariables": [
+            "vars.active_deployment"
+          ],
+          "prompt": "남은 카드 중 슬립 상태로 등장시킬 캐릭터를 최대 1장 선택하세요."
+        },
+        {
+          "op": "calculate_switch_count",
+          "deploymentVariable": "vars.rested_deployment",
+          "saveAs": "rested_switch_needed"
+        },
+        {
+          "op": "select_cards",
+          "from": "field",
+          "min": 0,
+          "max": 0,
+          "minFrom": "vars.rested_switch_needed",
+          "maxFrom": "vars.rested_switch_needed",
+          "optional": true,
+          "saveAs": "rested_switch_targets",
+          "when": {
+            "fact": "vars.rested_switch_needed",
+            "operator": "greater_than",
+            "value": 0
+          },
+          "filter": {
+            "field": "card_type",
+            "operator": "equals",
+            "value": "character"
+          },
+          "prompt": "슬립 등장 공간을 만들기 위해 자신의 현장 캐릭터를 리무브하세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "rested_switch_targets",
+          "to": "remove_area",
+          "when": {
+            "fact": "vars.rested_switch_targets.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        },
+        {
+          "op": "move_cards",
+          "from": "rested_deployment",
+          "to": "field",
+          "when": {
+            "fact": "vars.rested_deployment.count",
+            "operator": "greater_than",
+            "value": 0
+          },
+          "entryMethod": "event_effect",
+          "rested": true
+        },
+        {
+          "op": "move_unselected_to_zone",
+          "from": "vars.selected",
+          "to": "hand",
+          "selectedVariables": [
+            "vars.active_deployment",
+            "vars.rested_deployment"
+          ],
+          "order": "preserve"
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "effectId": "card-1171-partner-blue-level4-entry-remove-ap8000",
+      "cardIds": [
+        "1171"
+      ],
+      "cardNameJa": "灰原哀",
+      "cardNameKo": "하이바라 아이",
+      "trigger": {
+        "event": "character.entered_field",
+        "scope": "field_watch",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "select_cards",
+          "from": "opponent_field",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "remove_target",
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "ap_current",
+                "operator": "less_than_or_equal",
+                "value": 8000
+              }
+            ]
+          },
+          "prompt": "상대 현장에서 AP 8000 이하 캐릭터를 최대 1장 선택해 리무브하세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "remove_target",
+          "to": "remove_area",
+          "when": {
+            "fact": "vars.remove_target.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "player.partner.color",
+          "operator": "equals",
+          "value": "blue"
+        },
+        {
+          "fact": "turn.is_source_controller_turn",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "fact": "entry.source.level",
+          "operator": "equals",
+          "value": 4
+        },
+        {
+          "fact": "entry.source.has_trait.少年探偵団",
+          "operator": "equals",
+          "value": true
+        }
+      ],
+      "scope": "field_watch",
+      "oncePerTurn": true
+    },
+    {
+      "effectId": "card-1171-activated-remove-top-three-level-minus-four",
+      "cardIds": [
+        "1171"
+      ],
+      "cardNameJa": "灰原哀",
+      "cardNameKo": "하이바라 아이",
+      "trigger": {
+        "event": "character.activated_ability",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "peek_top_cards",
+          "count": 3,
+          "saveAs": "deck_cost"
+        },
+        {
+          "op": "move_cards",
+          "from": "deck_cost",
+          "to": "remove_area"
+        },
+        {
+          "op": "modify_stat",
+          "target": "source_character",
+          "stat": "level",
+          "amount": -4,
+          "duration": "turn_end",
+          "stacking": "additive"
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "turn.is_source_controller_turn",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "fact": "player.deck.count",
+          "operator": "greater_than_or_equal",
+          "value": 3
+        }
+      ],
+      "allowRestedSource": true,
+      "oncePerTurn": true,
+      "activationLabelKo": "덱 위 3장 리무브: 레벨 -4"
+    },
+    {
+      "effectId": "card-1171-activated-sleep-level4-detective-boys-ap-plus2000",
+      "cardIds": [
+        "1171"
+      ],
+      "cardNameJa": "灰原哀",
+      "cardNameKo": "하이바라 아이",
+      "trigger": {
+        "event": "character.activated_ability",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "select_cards",
+          "from": "field",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "ap_target",
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "level",
+                "operator": "equals",
+                "value": 4
+              },
+              {
+                "field": "trait",
+                "operator": "has_trait",
+                "value": "소년탐정단"
+              }
+            ]
+          },
+          "prompt": "자신의 현장에서 레벨 4 소년탐정단 캐릭터를 최대 1장 선택하세요."
+        },
+        {
+          "op": "pay_cost",
+          "cost": "sleep_source_character"
+        },
+        {
+          "op": "modify_stat",
+          "target": "vars.ap_target",
+          "stat": "ap",
+          "amount": 2000,
+          "duration": "turn_end",
+          "stacking": "additive",
+          "when": {
+            "fact": "vars.ap_target.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "turn.is_source_controller_turn",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "fact": "source.is_active",
+          "operator": "equals",
+          "value": true
+        }
+      ],
+      "activationLabelKo": "슬립: 레벨 4 소년탐정단 캐릭터 AP +2000"
+    },
+    {
+      "effectId": "card-0186-event-grant-charge-case-and-draw-on-action",
+      "cardIds": [
+        "0186"
+      ],
+      "cardNameJa": "少年探偵団の活躍",
+      "cardNameKo": "소년탐정단의 활약",
+      "trigger": {
+        "event": "event.played",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "select_cards",
+          "from": "field",
+          "min": 0,
+          "max": 5,
+          "optional": true,
+          "saveAs": "targets",
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "character"
+              },
+              {
+                "field": "trait",
+                "operator": "has_trait",
+                "value": "소년탐정단"
+              },
+              {
+                "field": "level",
+                "operator": "less_than_or_equal",
+                "value": 5
+              }
+            ]
+          },
+          "prompt": "자신의 현장에서 레벨 5 이하 소년탐정단 캐릭터를 원하는 수만큼 선택하세요."
+        },
+        {
+          "op": "grant_keyword",
+          "target": "vars.targets",
+          "keyword": "charge_case",
+          "duration": "turn_end",
+          "displayNameKo": "돌격[사건]",
+          "when": {
+            "fact": "vars.targets.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        },
+        {
+          "op": "grant_keyword",
+          "target": "vars.targets",
+          "keyword": "draw_on_action",
+          "duration": "turn_end",
+          "displayNameKo": "액션 시 카드 1장 드로우",
+          "when": {
+            "fact": "vars.targets.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "effectId": "detective-boys-temporary-draw-on-action",
+      "cardIds": [
+        "0004",
+        "0007",
+        "0010",
+        "0011",
+        "0012",
+        "0017",
+        "0092",
+        "0098",
+        "0099",
+        "0100",
+        "0101",
+        "0161",
+        "0179",
+        "0183",
+        "0259",
+        "0262",
+        "0268",
+        "0274",
+        "0279",
+        "0410",
+        "0414",
+        "0491",
+        "0492",
+        "0494",
+        "0495",
+        "0496",
+        "0516",
+        "0519",
+        "0524",
+        "0526",
+        "0620",
+        "0631",
+        "0728",
+        "0742",
+        "0956",
+        "0957",
+        "0959",
+        "0961",
+        "0962",
+        "1175",
+        "1176",
+        "1177"
+      ],
+      "cardNameJa": "少年探偵団メンバー",
+      "cardNameKo": "소년탐정단 캐릭터",
+      "trigger": {
+        "event": "character.acted",
+        "scope": "field_watch",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "draw_cards",
+          "count": 1,
+          "destination": "hand"
+        }
+      ],
+      "conditions": [
+        {
+          "fact": "source.has_keyword.draw_on_action",
+          "operator": "equals",
+          "value": true
+        }
+      ],
+      "scope": "field_watch"
+    },
+    {
+      "effectId": "card-0414-activated-remove-self-recover-blue-event",
+      "cardIds": [
+        "0414"
+      ],
+      "cardNameJa": "灰原哀",
+      "cardNameKo": "하이바라 아이",
+      "trigger": {
+        "event": "character.activated_ability",
+        "timing": "after"
+      },
+      "steps": [
+        {
+          "op": "move_source_to_remove_area"
+        },
+        {
+          "op": "select_cards",
+          "from": "remove_area",
+          "min": 0,
+          "max": 1,
+          "optional": true,
+          "saveAs": "recovered_event",
+          "filter": {
+            "allOf": [
+              {
+                "field": "card_type",
+                "operator": "equals",
+                "value": "event"
+              },
+              {
+                "field": "color",
+                "operator": "equals",
+                "value": "blue"
+              }
+            ]
+          },
+          "prompt": "리무브 에이리어에서 청색 이벤트 카드를 최대 1장 선택해 패에 추가하세요."
+        },
+        {
+          "op": "move_cards",
+          "from": "recovered_event",
+          "to": "hand",
+          "when": {
+            "fact": "vars.recovered_event.count",
+            "operator": "greater_than",
+            "value": 0
+          }
+        }
+      ],
+      "conditions": [],
+      "allowRestedSource": true,
+      "activationLabelKo": "자신을 리무브하고 청색 이벤트 회수"
     }
   ]
 }
