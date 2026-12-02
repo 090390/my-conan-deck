@@ -41,7 +41,7 @@
 - `continuous.recalculate`: 지속 효과를 다시 계산할 때.
 - `opponent.deduction.declared`: 상대가 추리를 선언하고 반응을 받을 수 있는 시점.
 
-조건의 `fact`는 서버 이벤트 문맥에서 읽는 경로입니다. 예: `player.partner.color`, `player.case_phase`, `player.evidence.facedown_count`, `entry.method`, `entry.action_type`, `entry.source.level`, `entry.source.color`, `source.is_active`, `source.has_keyword.draw_on_action`, `entry.source.has_trait.소년탐정단`, `entry.source.color`, `player.field.count_trait.소년탐정단`, `player.field.count_distinct_name_level_trait.4.소년탐정단`, `vars.selected_red.count`.
+조건의 `fact`는 서버 이벤트 문맥에서 읽는 경로입니다. 예: `player.partner.color`, `player.case_phase`, `player.evidence.facedown_count`, `entry.method`, `entry.action_type`, `entry.source.level`, `entry.source.color`, `entry.source.has_trait.<trait>`, `source.has_keyword.<keyword>`, `player.field.count_trait.<trait>`, `player.field.count_distinct_name_level_trait.<level>.<trait>`, `source.is_active`, `source.has_keyword.draw_on_action`, `entry.source.has_trait.소년탐정단`, `entry.source.color`, `player.field.count_trait.소년탐정단`, `player.field.count_distinct_name_level_trait.4.소년탐정단`, `vars.selected_red.count`.
 
 지원 조건 연산자:
 
@@ -71,6 +71,7 @@
 | `modify_stat` | 대상 카드의 수치를 바꿉니다. `stat`, `amount`, `duration`, `stacking`을 사용합니다. 기존 기본 AP를 덮어쓰지 말고 임시 보정으로 저장합니다. |
 | `offer_reaction` | 반응 선택 창을 만들고 플레이어 선택까지 실행을 일시 정지합니다. 선택 결과는 `saveAs`에 저장합니다. |
 | `pay_cost` | 선택된 반응의 비용을 결제합니다. 현재 명령 `sleep_source_character`는 발동한 캐릭터를 슬립 상태로 만듭니다. |
+| `remove_contact_target_from_context` | 컨택 문맥에 저장된 상대 접촉 캐릭터를 리무브하고 컨택을 종료합니다. |
 | `set_mislead_value` | 카드가 현장에 있는 동안 기존 추리 응답 규칙에서 사용할 `mislead_value`를 설정합니다. `value`는 0~3, `duration`은 `while_in_field`입니다. Conan TCG의 LP는 생명력이 아니라 추리로 얻는 증거 장수이므로, 미스리드는 기존 증거 획득량 감소 처리에 연결합니다. |
 
 ### 실행기 계약
