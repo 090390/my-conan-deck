@@ -39,7 +39,7 @@ const allowedOps = new Set([
   "move_unselected_to_zone", "offer_reaction", "pay_cost", "peek_top_cards", "ready_cards",
   "ready_cards_that_used_keyword", "ready_source_character", "refill_deck_from_remove_area",
   "remove_all_contacting_characters", "remove_all_deck_and_refresh", "remove_all_field_characters",
-  "remove_contact_target", "remove_contact_target_from_context", "remove_top_deck_cards_and_refresh_excluding_source_if_empty",
+  "remove_contact_target", "remove_contact_target_from_context", "remove_selected_contact_character", "remove_top_deck_cards_and_refresh_excluding_source_if_empty",
   "remove_top_deck_cards_and_refresh_if_empty", "remove_top_evidence_silently", "rest_cards",
   "return_unselected_to_deck_top", "reveal_all_evidence", "reveal_cards", "reveal_opponent_hand",
   "reveal_until_match", "schedule_move_to_deck_bottom", "select_cards", "select_trait",
