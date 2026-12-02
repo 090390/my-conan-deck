@@ -237,12 +237,28 @@ function isBasicSearchEvent(card: any) {
 function cardStrength(card: any) {
   return cardAp(card) * 2 + Math.max(0, 4 - cardCost(card)) * 250 + Number(card?.lp || 0) * 20;
 }
-function estimateEventEffectScore(definition: any, ownField: any[] = [], enemyField: any[] = []): number {
+function estimateEventEffectScore(
+  definition: any,
+  ownField: any[] = [],
+  enemyField: any[] = [],
+  opponentEvidenceCount = 0,
+): number {
   return estimateEffectUtility(
     definition,
     ownField.map((card: any) => ({ ...card, controller: "self" })),
     enemyField.map((card: any) => ({ ...card, controller: "opponent" })),
+    [],
+    null,
+    Math.max(0, Number(opponentEvidenceCount || 0)),
   );
+}
+function eventHasImmediatePayoff(candidate: any, ownField: any[], opponent: any): boolean {
+  const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
+  if (effectId !== "card-0186-event-grant-charge-case-and-draw-on-action") return true;
+  const hasReadyDetectiveBoy = ownField.some((card: any) =>
+    isCharacter(card) && hasTrait(card, "소년탐정단")
+      && cardCost(card) <= 5 && isActive(card));
+  return hasReadyDetectiveBoy && Number(opponent?.evidence_count || 0) > 0;
 }
 function cardTraits(card: any): string[] {
   const source = card?.sourceData && typeof card.sourceData === "object" ? card.sourceData
@@ -280,6 +296,7 @@ function hasTrait(card: any, expected: unknown): boolean {
   const aliases: Record<string, string[]> = {
     "경찰": ["경찰", "警察", "police"],
     "경시청": ["경시청", "警視庁", "警視廳", "tokyo metropolitan police"],
+    "소년탐정단": ["소년탐정단", "少年探偵団", "detective boys"],
   };
   const values = aliases[token] || [token];
   const haystack = cardTraits(card).join(" ");
@@ -430,6 +447,23 @@ function estimateEffectUtility(
     return Boolean(source?.owner_user_id && card?.owner_user_id != null
       && String(card.owner_user_id) !== String(source.owner_user_id));
   };
+  const whenConditionPasses = (step: any): boolean => {
+    const when = step?.when;
+    if (!when || typeof when !== "object") return true;
+    const match = String(when?.fact || "").match(/^vars\.([A-Za-z0-9_]+)\.count$/u);
+    if (!match) return true;
+    const actual = selectionByVariable.get(match[1])?.targets.length || 0;
+    const expected = Number(when?.value ?? 0);
+    switch (String(when?.operator || "equals")) {
+      case "greater_than": return actual > expected;
+      case "greater_than_or_equal": return actual >= expected;
+      case "less_than": return actual < expected;
+      case "less_than_or_equal": return actual <= expected;
+      case "not_equals": return actual !== expected;
+      case "equals": return actual === expected;
+      default: return true;
+    }
+  };
   const targetValue = (card: any): number => {
     if (!isCharacter(card)) return 24;
     return 22 + Math.max(0, cardAp(card)) / 700
@@ -440,6 +474,7 @@ function estimateEffectUtility(
 
   let score = 0;
   for (const step of steps) {
+    if (!whenConditionPasses(step)) continue;
     const op = String(step?.op || "");
     if (op === "remove_all_field_characters") {
       const enemyCharacters = enemy.filter((card: any) => isCharacter(card) && cardLifePoints(card) > 0);
@@ -457,11 +492,10 @@ function estimateEffectUtility(
         const base = destination === "remove_area" ? 88 : destination === "deck_bottom" ? 76 : 56;
         for (const target of enemyTargets) score += base + targetValue(target) * 0.72;
         for (const target of ownTargets) score -= 28 + targetValue(target) * 0.42;
-        if (!targets.length && String(step?.from || "").startsWith("vars.")) score += 3;
       } else if (destination === "field") {
-        score += Math.max(1, targets.length) * 34;
+        score += targets.length * 34;
       } else if (destination === "evidence_area") {
-        score += Math.max(1, targets.length) * 20;
+        score += targets.length * 20;
       } else if (destination === "hand") {
         score += Math.max(1, targets.length) * 5;
       }
@@ -492,18 +526,29 @@ function estimateEffectUtility(
     if (op === "modify_stat" || op === "modify_contact_ap") {
       const amount = Number(step?.amount ?? step?.value ?? step?.by ?? 0);
       const targets = targetsFor(step);
-      if (amount !== 0) score += targets.length ? targets.length * 16 : 8;
+      if (amount !== 0 && targets.length > 0) score += targets.length * 16;
       continue;
     }
     if (op === "grant_keyword" || op === "set_continuous_keyword") {
       const targets = targetsFor(step);
+      if (!targets.length) continue;
       const keyword = String(step?.keyword || "").toLowerCase();
+      const readyTargets = targets.filter((card: any) => isCharacter(card) && isActive(card));
+      if (!readyTargets.length) continue;
+      const isCaseCharge = /charge[_\s-]*case|돌격\s*[\[［]?\s*사건|突撃\s*[\[［]?\s*事件/u.test(keyword);
+      const isCharacterCharge = /charge[_\s-]*character|돌격\s*[\[［]?\s*캐릭터|突撃\s*[\[［]?\s*キャラ/u.test(keyword);
+      if (isCaseCharge && opponentEvidenceCount <= 0) continue;
+      if (isCharacterCharge && !enemy.some((card: any) => isCharacter(card) && !isActive(card))) continue;
+      if (/draw[_\s-]*on[_\s-]*action/u.test(keyword)
+        && opponentEvidenceCount <= 0
+        && !enemy.some((card: any) => isCharacter(card) && !isActive(card))) continue;
       const bonus = /charge|돌격|突撃|swift|신속|질풍|疾風/u.test(keyword) ? 30 : 14;
-      score += Math.max(1, targets.length) * bonus;
+      score += readyTargets.length * bonus;
       continue;
     }
     if (op === "start_contact") {
-      score += Math.max(1, targetsFor(step).filter(isOpponentTarget).length) * 34;
+      const opponentTargets = targetsFor(step).filter(isOpponentTarget);
+      score += opponentTargets.length * 34;
       continue;
     }
     if (op === "ready_source_character") {
@@ -1304,6 +1349,7 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
   const removeArea = Array.isArray(state?.my_remove_cards) ? state.my_remove_cards : [];
   const partnerColor = normalizedColor(state.ai_partner_color || me.partner_color || "");
   const opponentThreat = getOpponentNextTurnThreat(state, aiId);
+  const opponentEvidenceCount = Math.max(0, Number(opponent?.evidence_count || 0));
   const activeAttackers = field.filter((card: any) => isCharacter(card) && isActive(card)
     && (!card.summoned_this_turn || hasCharge(card)))
     .sort((a: any, b: any) => cardAp(b) - cardAp(a));
@@ -1396,8 +1442,12 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
     for (const candidate of eventCandidates) {
       const instanceId = String(candidate?.source_instance_id || "");
       if (!instanceId) continue;
-      let score = estimateEventEffectScore(candidate?.definition, field, enemyField);
+      let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount);
       const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
+      if (!eventHasImmediatePayoff(candidate, field, opponent)
+        || (effectId === "card-0186-event-grant-charge-case-and-draw-on-action" && nextCard && characterCount < 5)) {
+        score = -1;
+      }
       if (effectId === "card-1044-event-deploy-different-level-culprits") {
         const distinctCulpritLevels = new Set(removeArea
           .filter((card: any) => isCharacter(card) && cardCost(card) <= 8
@@ -1451,8 +1501,12 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
     for (const candidate of eventCandidates) {
       const instanceId = String(candidate?.source_instance_id || "");
       if (!instanceId) continue;
-      let score = estimateEventEffectScore(candidate?.definition, field, enemyField);
+      let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount);
       const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
+      if (!eventHasImmediatePayoff(candidate, field, opponent)
+        || (effectId === "card-0186-event-grant-charge-case-and-draw-on-action" && playableCharacters.length > 0)) {
+        score = -1;
+      }
       if (effectId === "card-1044-event-deploy-different-level-culprits") {
         const distinctCulpritLevels = new Set(removeArea
           .filter((card: any) => isCharacter(card) && cardCost(card) <= 8
