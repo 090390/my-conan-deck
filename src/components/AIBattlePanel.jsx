@@ -22,6 +22,7 @@ const REVIEWED_AI_DECK_IDS = new Set([
   "1f8bd048-f356-4470-b4c6-08cdc9c21e74",
   "93e0a9dc-6422-4dc6-85bf-a993971ffd39", // 적 핸드리스 // 녹 헤카 컨트롤
   "a7c77739-f7cf-4d90-9531-968821dae140", // 경동조
+  "9d538363-5562-42c5-8717-6f42ecd1932e", // 레벨4 소탐
 ]);
 
 function exemptionId(card, fallback = "") {
