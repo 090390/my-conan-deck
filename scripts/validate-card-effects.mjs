@@ -164,6 +164,7 @@ function checkStep(step, location, vars) {
     if (step.minFrom) checkVariableReference(step.minFrom, vars, location, "minFrom");
     if (step.maxFrom) checkVariableReference(step.maxFrom, vars, location, "maxFrom");
     checkVariableReference(step.from, vars, location, "선택 출처");
+    if (Array.isArray(step.excludeVariables)) for (const ref of step.excludeVariables) checkVariableReference(ref, vars, location, "excludeVariables");
     if (step.filter) checkFilter(step.filter, location + ".filter");
     if (step.uniqueBy !== undefined) need(["card_name", "level"].includes(step.uniqueBy), location + ": 지원하지 않는 uniqueBy " + String(step.uniqueBy));
   }
@@ -217,7 +218,7 @@ function checkStep(step, location, vars) {
   }
   if (step.op === "ready_cards_that_used_keyword") need(step.turn === "ending_turn", location + ": turn은 ending_turn이어야 합니다.");
   if (step.op === "move_unselected_to_deck_bottom") need(step.order === "player_choice", location + ": order는 player_choice여야 합니다.");
-  if (step.op === "move_unselected_to_zone") need(["preserve", "player_choice"].includes(step.order), location + ": 지원하지 않는 order입니다.");
+  if (step.op === "move_unselected_to_zone") need(["preserve", "player_choice", "shuffle"].includes(step.order), location + ": 지원하지 않는 order입니다.");
   if (step.op === "pay_cost") need([
     "sleep_source_character", "sleep_selected_character", "sleep_partner",
   ].includes(step.cost), location + ": 지원하지 않는 cost " + String(step.cost));
