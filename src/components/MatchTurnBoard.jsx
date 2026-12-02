@@ -584,6 +584,8 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
           ? await supabase.rpc("complete_private_deck_peek_return_order_v1", { p_room_id: roomId, p_instance_order: payload.instance_order })
           : action === "remove_opponent_top_deck"
             ? await supabase.rpc("remove_private_opponent_top_deck_v1", { p_room_id: roomId, p_count: payload.count })
+          : action === "remove_opponent_top_evidence"
+            ? await supabase.rpc("remove_private_opponent_top_evidence_v1", { p_room_id: roomId })
         : action === "acknowledge_ai_opponent_deck_peek"
           ? await supabase.rpc("acknowledge_ai_opponent_deck_peek_v1", { p_room_id: roomId })
           : action === "request_opponent_hand"
@@ -1120,6 +1122,14 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
       return;
     }
     void runAction("gain_evidence_for_opponent_from_deck", { count: 1 });
+  }
+  function invokeRemoveOpponentTopEvidence() {
+    if (!isAIBattle) return;
+    if (n(opponentBoard?.evidence_count) < 1) {
+      showBlockedReason("제거할 상대 증거가 없습니다.");
+      return;
+    }
+    void runAction("remove_opponent_top_evidence");
   }
   function invokeRemoveTopDeck() {
     const available = n(game?.my_deck_count);
@@ -1768,6 +1778,7 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
           <div style={{ ...st.counts, gridTemplateColumns: "repeat(2,minmax(0,1fr))" }}><div style={st.countCell}><div style={{ fontSize: 10, color: C.muted }}>내 증거</div><div style={{ fontSize: 22, fontWeight: 900 }}>{myBoard?.evidence_count ?? 0}</div></div><div style={st.countCell}><div style={{ fontSize: 10, color: C.muted }}>상대 증거</div><div style={{ fontSize: 22, fontWeight: 900 }}>{opponentBoard?.evidence_count ?? 0}</div></div></div>
           <button type="button" style={{ ...st.smallButton, width: "100%", marginTop: 8 }} disabled={loading || n(game?.my_deck_count) < 1 || Boolean(pending) || Boolean(game?.deck_peek_locked)} onClick={() => void runAction("gain_evidence_from_deck")}>덱에서 증거 획득</button>
           <button type="button" style={{ ...st.smallButton, width: "100%", marginTop: 5 }} disabled={loading || n(opponentBoard?.deck_count) < 1 || Boolean(pending) || Boolean(game?.deck_peek_locked)} title="상대 덱 맨 위 카드 1장을 상대 증거 에이리어에 뒷면으로 추가합니다." onClick={invokeGiveOpponentEvidence}>상대에게 증거 주기</button>
+          {isAIBattle && <button type="button" style={{ ...st.smallButton, width: "100%", marginTop: 5, borderColor: "rgba(248,113,113,.4)" }} disabled={loading || n(opponentBoard?.evidence_count) < 1 || Boolean(pending) || Boolean(game?.deck_peek_locked)} title="상대 증거 에이리어 맨 위(가장 최근에 쌓인) 카드 1장을 AI의 리무브 에이리어로 이동합니다." onClick={invokeRemoveOpponentTopEvidence}>상대 증거 제거</button>}
           {[{ board: opponentBoard, mine: false }, { board: myBoard, mine: true }].map(({ board, mine }) => {
             // The database stores the newest evidence at the end; display the stack newest-first.
             const publicCards = Array.isArray(board?.evidence_public_cards) ? [...board.evidence_public_cards].reverse() : [];
