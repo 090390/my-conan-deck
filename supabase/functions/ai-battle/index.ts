@@ -537,8 +537,11 @@ function estimateEffectUtility(
       if (!readyTargets.length) continue;
       const isCaseCharge = /charge[_\s-]*case|돌격\s*[\[［]?\s*사건|突撃\s*[\[［]?\s*事件/u.test(keyword);
       const isCharacterCharge = /charge[_\s-]*character|돌격\s*[\[［]?\s*캐릭터|突撃\s*[\[［]?\s*キャラ/u.test(keyword);
+      const isGenericCharge = /^(?:charge|돌격|突撃)$/u.test(keyword);
+      const hasRestedOpponentCharacter = enemy.some((card: any) => isCharacter(card) && !isActive(card));
       if (isCaseCharge && opponentEvidenceCount <= 0) continue;
-      if (isCharacterCharge && !enemy.some((card: any) => isCharacter(card) && !isActive(card))) continue;
+      if (isCharacterCharge && !hasRestedOpponentCharacter) continue;
+      if (isGenericCharge && opponentEvidenceCount <= 0 && !hasRestedOpponentCharacter) continue;
       if (/draw[_\s-]*on[_\s-]*action/u.test(keyword)
         && opponentEvidenceCount <= 0
         && !enemy.some((card: any) => isCharacter(card) && !isActive(card))) continue;
@@ -1444,10 +1447,7 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
       if (!instanceId) continue;
       let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount);
       const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
-      if (!eventHasImmediatePayoff(candidate, field, opponent)
-        || (effectId === "card-0186-event-grant-charge-case-and-draw-on-action" && nextCard && characterCount < 5)) {
-        score = -1;
-      }
+      if (!eventHasImmediatePayoff(candidate, field, opponent)) score = -1;
       if (effectId === "card-1044-event-deploy-different-level-culprits") {
         const distinctCulpritLevels = new Set(removeArea
           .filter((card: any) => isCharacter(card) && cardCost(card) <= 8
@@ -1503,10 +1503,7 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
       if (!instanceId) continue;
       let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount);
       const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
-      if (!eventHasImmediatePayoff(candidate, field, opponent)
-        || (effectId === "card-0186-event-grant-charge-case-and-draw-on-action" && playableCharacters.length > 0)) {
-        score = -1;
-      }
+      if (!eventHasImmediatePayoff(candidate, field, opponent)) score = -1;
       if (effectId === "card-1044-event-deploy-different-level-culprits") {
         const distinctCulpritLevels = new Set(removeArea
           .filter((card: any) => isCharacter(card) && cardCost(card) <= 8
