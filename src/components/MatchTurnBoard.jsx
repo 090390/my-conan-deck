@@ -1665,11 +1665,10 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
               {!myBoard?.field_cards?.length && <p style={st.muted}>아직 현장에 등장한 카드가 없습니다.</p>}
             </div>
           </div>
-          {cardEffectActivations.length > 0 && <div style={{ marginTop: 8, padding: 9, border: "1px solid rgba(96,165,250,.2)", borderRadius: 7, background: "#0a1425" }}>
+          {cardEffectActivations.some((ability) => !String(ability.source_instance_id || "").startsWith("case:")) && <div style={{ marginTop: 8, padding: 9, border: "1px solid rgba(96,165,250,.2)", borderRadius: 7, background: "#0a1425" }}>
             <strong style={{ display: "block", marginBottom: 7, fontSize: 10, color: C.blue }}>발동 가능한 카드 능력</strong>
             <div style={{ display: "grid", gap: 6 }}>
-              {cardEffectActivations.map((ability) => {
-                const isCaseAbility = String(ability.source_instance_id || "").startsWith("case:");
+              {cardEffectActivations.filter((ability) => !String(ability.source_instance_id || "").startsWith("case:")).map((ability) => {
                 const canUseAnyTiming = String(ability.activation_timing || "") === "any";
                 const source = (myBoard?.field_cards || []).find((card) => String(card.instance_id) === String(ability.source_instance_id));
                 return <div key={ability.effect_id + ":" + ability.source_instance_id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: 6, borderRadius: 6, background: "#111e32" }}>
@@ -1677,17 +1676,54 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
                     <strong style={{ display: "block", fontSize: 10, overflowWrap: "anywhere" }}>{source ? nameOf(source) : ability.source_name || "카드"}</strong>
                     <span style={{ display: "block", fontSize: 9, color: C.muted }}>{ability.label || "능력 발동"}</span>
                     {Number(ability.required_file_count || 0) > 0 && <span style={{ display: "block", marginTop: 3, fontSize: 8, color: "#93c5fd" }}>파일 조건 충족 · 내 파일 {Number(ability.current_file_count ?? myBoard?.file_count ?? 0)}/{Number(ability.required_file_count)}장 이상</span>}
-                    {ability.required_case_phase && <span style={{ display: "block", marginTop: 3, fontSize: 8, color: "#c4b5fd" }}>진행 단계 · {ability.required_case_phase === "solution" ? "해결편" : "사건편"}</span>}
                   </div>
-                  <button type="button" style={{ ...st.smallButton, flexShrink: 0 }} disabled={loading || (!isMyTurn && !canUseAnyTiming) || Boolean(pending)} onClick={() => void runAction(isCaseAbility ? "activate_case_effect" : "activate_card_effect", isCaseAbility ? { effect_id: ability.effect_id } : { source_instance_id: ability.source_instance_id, effect_id: ability.effect_id })}>발동</button>
+                  <button type="button" style={{ ...st.smallButton, flexShrink: 0 }} disabled={loading || (!isMyTurn && !canUseAnyTiming) || Boolean(pending)} onClick={() => void runAction("activate_card_effect", { source_instance_id: ability.source_instance_id, effect_id: ability.effect_id })}>발동</button>
                 </div>;
               })}
             </div>
           </div>}
-          {cardEffectLockedActivations.length > 0 && <div style={{ marginTop: 7, padding: 8, border: "1px solid rgba(148,163,184,.18)", borderRadius: 7, background: "#0b1220" }}>
+          {cardEffectActivations.some((ability) => String(ability.source_instance_id || "").startsWith("case:")) && <div style={{ marginTop: 8, padding: 9, border: "1px solid rgba(250,204,21,.28)", borderRadius: 7, background: "#171409" }}>
+            <strong style={{ display: "block", marginBottom: 7, fontSize: 10, color: "#facc15" }}>선언 가능한 사건 효과</strong>
+            <div style={{ display: "grid", gap: 6 }}>
+              {cardEffectActivations.filter((ability) => String(ability.source_instance_id || "").startsWith("case:")).map((ability) => {
+                const canUseAnyTiming = String(ability.activation_timing || "") === "any";
+                return <div key={ability.effect_id + ":" + ability.source_instance_id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: 7, borderRadius: 6, background: "#211c10" }}>
+                  <div style={{ minWidth: 0 }}>
+                    <strong style={{ display: "block", fontSize: 10, overflowWrap: "anywhere" }}>{ability.source_name || "사건 카드"}</strong>
+                    <span style={{ display: "block", fontSize: 9, color: "#fde68a" }}>{ability.label || "사건 효과"}</span>
+                    {Number(ability.required_facedown_evidence_count || 0) > 0 && <span style={{ display: "block", marginTop: 3, fontSize: 8, color: "#fcd34d" }}>뒷면 증거 {Number(ability.current_facedown_evidence_count || 0)}/{Number(ability.required_facedown_evidence_count)}장 확보</span>}
+                    {Number(ability.required_file_count || 0) > 0 && <span style={{ display: "block", marginTop: 2, fontSize: 8, color: "#fcd34d" }}>내 파일 {Number(ability.current_file_count || 0)}/{Number(ability.required_file_count)}장 이상</span>}
+                    {ability.required_case_phase && <span style={{ display: "block", marginTop: 2, fontSize: 8, color: "#c4b5fd" }}>진행 단계 · {ability.required_case_phase === "solution" ? "해결편" : "사건편"}</span>}
+                  </div>
+                  <button type="button" style={{ ...st.smallButton, flexShrink: 0, borderColor: "rgba(250,204,21,.45)" }} disabled={loading || (!isMyTurn && !canUseAnyTiming) || Boolean(pending)} onClick={() => void runAction("activate_case_effect", { effect_id: ability.effect_id })}>효과 선언</button>
+                </div>;
+              })}
+            </div>
+          </div>}
+          {cardEffectLockedActivations.some((ability) => String(ability.source_instance_id || "").startsWith("case:")) && <div style={{ marginTop: 7, padding: 8, border: "1px solid rgba(245,158,11,.2)", borderRadius: 7, background: "#110f0a" }}>
+            <strong style={{ display: "block", marginBottom: 6, fontSize: 9, color: "#fbbf24" }}>사건 효과 선언 대기 · 조건 미충족</strong>
+            <div style={{ display: "grid", gap: 5 }}>
+              {cardEffectLockedActivations.filter((ability) => String(ability.source_instance_id || "").startsWith("case:")).map((ability) => {
+                const currentEvidence = Number(ability.current_facedown_evidence_count || 0);
+                const requiredEvidence = Number(ability.required_facedown_evidence_count || 0);
+                const currentFile = Number(ability.current_file_count ?? myBoard?.file_count ?? 0);
+                const requiredFile = Number(ability.required_file_count || 0);
+                return <div key={ability.effect_id + ":" + ability.source_instance_id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: 6, borderRadius: 6, background: "#1b1710" }}>
+                  <div style={{ minWidth: 0 }}>
+                    <strong style={{ display: "block", fontSize: 9, overflowWrap: "anywhere", color: "#e5e7eb" }}>{ability.source_name || "사건 카드"}</strong>
+                    <span style={{ display: "block", fontSize: 8, color: C.muted }}>{ability.label || "사건 효과"}</span>
+                    {requiredEvidence > 0 && <span style={{ display: "block", fontSize: 8, marginTop: 3, color: "#fbbf24" }}>뒷면 증거 {currentEvidence}/{requiredEvidence}장 필요 · {Math.max(0, requiredEvidence - currentEvidence)}장 부족</span>}
+                    {requiredFile > 0 && currentFile < requiredFile && <span style={{ display: "block", fontSize: 8, marginTop: 2, color: "#fbbf24" }}>내 파일 {currentFile}/{requiredFile}장 필요 · {Math.max(0, requiredFile - currentFile)}장 부족</span>}
+                  </div>
+                  <button type="button" style={{ ...st.smallButton, flexShrink: 0, opacity: 0.5, cursor: "not-allowed" }} disabled>조건 미충족</button>
+                </div>;
+              })}
+            </div>
+          </div>}
+          {cardEffectLockedActivations.some((ability) => !String(ability.source_instance_id || "").startsWith("case:")) && <div style={{ marginTop: 7, padding: 8, border: "1px solid rgba(148,163,184,.18)", borderRadius: 7, background: "#0b1220" }}>
             <strong style={{ display: "block", marginBottom: 6, fontSize: 9, color: C.muted }}>파일 조건 미충족 · 발동 대기</strong>
             <div style={{ display: "grid", gap: 5 }}>
-              {cardEffectLockedActivations.map((ability) => {
+              {cardEffectLockedActivations.filter((ability) => !String(ability.source_instance_id || "").startsWith("case:")).map((ability) => {
                 const source = (myBoard?.field_cards || []).find((card) => String(card.instance_id) === String(ability.source_instance_id));
                 return <div key={ability.effect_id + ":" + ability.source_instance_id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: 6, borderRadius: 6, background: "#111827" }}>
                   <div style={{ minWidth: 0 }}>
