@@ -14987,6 +14987,11 @@
           "fact": "player.field.count_trait.소년탐정단",
           "operator": "greater_than_or_equal",
           "value": 3
+        },
+        {
+          "fact": "turn.is_source_controller_turn",
+          "operator": "equals",
+          "value": true
         }
       ],
       "scope": "field_watch",
