@@ -14886,9 +14886,9 @@
         {
           "op": "select_cards",
           "from": "hand",
-          "min": 0,
+          "min": 1,
           "max": 1,
-          "optional": true,
+          "optional": false,
           "saveAs": "hand_cost",
           "filter": {
             "allOf": [
@@ -14904,7 +14904,12 @@
               }
             ]
           },
-          "prompt": "패에서 특징 [소년탐정단] 캐릭터 1장을 선택해 리무브할 수 있습니다."
+          "prompt": "패에서 특징 [소년탐정단] 캐릭터 1장을 선택해 리무브할 수 있습니다.",
+          "when": {
+            "fact": "player.hand.count_trait.少年探偵団",
+            "operator": "greater_than",
+            "value": 0
+          }
         },
         {
           "op": "move_cards",
@@ -15077,7 +15082,7 @@
       "cardNameJa": "江戸川コナン＆工藤新一",
       "cardNameKo": "에도가와 코난&쿠도 신이치",
       "trigger": {
-        "event": "event.played",
+        "event": "event.resolved",
         "scope": "field_watch",
         "timing": "after"
       },
@@ -15201,11 +15206,16 @@
         {
           "op": "select_cards",
           "from": "hand",
-          "min": 0,
+          "min": 1,
           "max": 1,
-          "optional": true,
+          "optional": false,
           "saveAs": "hand_cost",
-          "prompt": "리무브할 손패 1장을 선택할 수 있습니다."
+          "prompt": "리무브할 손패 1장을 선택할 수 있습니다.",
+          "when": {
+            "fact": "player.hand.count",
+            "operator": "greater_than",
+            "value": 0
+          }
         },
         {
           "op": "move_cards",
@@ -15887,6 +15897,11 @@
           "fact": "player.field.count_distinct_name_level_trait.4.소년탐정단",
           "operator": "greater_than_or_equal",
           "value": 2
+        },
+        {
+          "fact": "contact.target.level",
+          "operator": "greater_than_or_equal",
+          "value": 8
         }
       ],
       "steps": [
@@ -15937,6 +15952,11 @@
           "fact": "player.field.count_distinct_name_level_trait.4.소년탐정단",
           "operator": "greater_than_or_equal",
           "value": 2
+        },
+        {
+          "fact": "contact.target.level",
+          "operator": "less_than_or_equal",
+          "value": 7
         }
       ],
       "steps": [
