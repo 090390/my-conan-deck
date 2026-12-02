@@ -41,7 +41,7 @@
 - `continuous.recalculate`: 지속 효과를 다시 계산할 때.
 - `opponent.deduction.declared`: 상대가 추리를 선언하고 반응을 받을 수 있는 시점.
 
-조건의 `fact`는 서버 이벤트 문맥에서 읽는 경로입니다. 예: `player.partner.color`, `player.case_phase`, `player.evidence.facedown_count`, `entry.method`, `entry.action_type`, `entry.source.level`, `entry.source.color`, `source.is_active`, `vars.selected_red.count`.
+조건의 `fact`는 서버 이벤트 문맥에서 읽는 경로입니다. 예: `player.partner.color`, `player.case_phase`, `player.evidence.facedown_count`, `entry.method`, `entry.action_type`, `entry.source.level`, `entry.source.color`, `source.is_active`, `source.has_keyword.draw_on_action`, `entry.source.has_trait.소년탐정단`, `entry.source.color`, `player.field.count_trait.소년탐정단`, `player.field.count_distinct_name_level_trait.4.소년탐정단`, `vars.selected_red.count`.
 
 지원 조건 연산자:
 
@@ -59,11 +59,11 @@
 |---|---|
 | `refill_deck_from_remove_area` | 덱 카드 수가 조건보다 적으면 남은 덱과 리무브 에이리어를 합쳐 덱을 만들고 섞습니다. `includeRemainingDeck`, `includeRemoveArea`, `shuffle` 사용. |
 | `peek_top_cards` | 덱 위에서 최대 `count`장 확인하고 `saveAs`에 카드 인스턴스를 기록합니다. `allowFewer: true`이면 부족한 수만큼 확인합니다. |
-| `select_cards` | `from` 영역/변수에서 `min`~`max`장을 선택합니다. `filter`, `targetController`, `optional`, `saveAs`를 지원합니다. 최대 0장은 선택하지 않는 선택을 허용합니다. |
+| `select_cards` | `from` 영역/변수에서 `min`~`max`장을 선택합니다. `filter`, `targetController`, `optional`, `saveAs`, `excludeVariables`를 지원합니다. `excludeVariables`에 이미 선택한 변수들을 지정하면 중복 선택하지 않습니다. 최대 0장은 선택하지 않는 선택을 허용합니다. |
 | `reveal_cards` | `from` 결과를 `to` 대상에게 공개합니다. `awaitAcknowledgement: true`이면 상대 확인 응답 전에는 다음 단계로 넘어가지 않습니다. |
 | `move_cards` | 카드 인스턴스를 `from`에서 `to` 영역으로 이동합니다. 증거로 이동할 때 `faceUp: false`를 지정하면 뒷면 증거로 놓습니다. |
 | `filter_cards` | 앞 단계 변수 `from`에서 `filter` 조건에 맞는 카드만 선택 UI 없이 골라 `saveAs` 변수에 저장합니다. 카드를 실제로 이동하지 않으며, 적격 카드 수는 `vars.변수명.count`으로 조건 판정에 사용할 수 있습니다. |
-| `move_unselected_to_deck_bottom` | 확인한 카드 중 `selectedVariable`에 포함되지 않은 카드를 덱 아래로 옮깁니다. `order: player_choice`는 사용자가 순서를 정한다는 뜻입니다. |
+| `move_unselected_to_deck_bottom` | 확인한 카드 중 `selectedVariable`에 포함되지 않은 카드를 덱 아래로 옮깁니다. `order: player_choice`는 사용자가 순서를 정한다는 뜻이며, `order: shuffle`은 미선택 카드를 섞어 이동합니다. |
 | `move_unselected_to_zone` | 확인한 카드 중 선택 변수에 포함되지 않은 카드를 지정한 영역으로 이동합니다. `to`, `selectedVariable`, `order`를 사용합니다. |
 | `return_unselected_to_deck_top` | 확인한 카드 중 선택 변수에 포함되지 않은 카드를 원래 덱의 맨 위에 원래 순서대로 복귀시킵니다. `from`, `selectedVariable`을 사용합니다. |
 | `stun_action_character` | `evidence.card_removed` 문맥에 전달된 현재 액션 캐릭터 인스턴스를 스턴시킵니다. 대상 인스턴스가 없으면 아무것도 변경하지 않습니다. |
