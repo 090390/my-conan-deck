@@ -817,7 +817,9 @@ function scoreFieldEntryRemoval(
         available = (Array.isArray(state?.my_remove_cards) ? state.my_remove_cards : [])
           .map((entry: any) => ({ ...entry, controller: "self", owner_user_id: aiId }));
       }
-      const valid = available.filter((entry: any) => matchesDslFilter(entry, step?.filter));
+      const valid = available.filter((entry: any) => matchesDslFilter(entry, step?.filter))
+        .sort((left: any, right: any) => ["opponent_field", "both_fields"].includes(from)
+          ? Number(isMrOrMrp(right)) - Number(isMrOrMrp(left)) : 0);
       const max = step?.max === "all" ? valid.length
         : Math.max(0, Number(step?.max ?? Math.max(1, Number(step?.min ?? 1))));
       const targets = valid.slice(0, max);
@@ -2432,44 +2434,28 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
       p_room_id: roomId, p_action: decision.action, p_payload: decision.payload || {},
     });
 
-    // 안전 장치: 넥스트 힌트 선언/등장이 규칙 검사에 막히면 AI의 턴이 영구 정지하지 않도록
-    // 선언 단계는 턴 종료로, 이미 선언한 단계는 응급 취소로 복구를 시도합니다.
+    // 안전 장치: 넥스트 힌트 선언이 거부되면, 긴급도와 관계없이 다른 제거·공격·파트너 행동을 다시 탐색합니다.
     if (actionError && decision.action === "next_hint_take_file") {
-      const urgentThreat = getOpponentNextTurnThreat(state, battle.ai_user_id).urgent;
-      if (urgentThreat) {
-        // If an emergency Next Hint is rejected by the rules engine, do not
-        // immediately concede. Re-run the normal action planner with Next Hint
-        // suppressed so it can still use partner actions, contacts, attacks,
-        // or any other legal line before deciding that the turn is over.
-        const fallbackDecision = chooseTurnAction(
-          state, battle.ai_user_id, battle.last_next_hint_turn_number, true,
-        );
-        if (fallbackDecision && fallbackDecision.action !== "next_hint_take_file") {
-          const fallbackAttempt = await service.rpc("perform_private_ai_turn_action_v1", {
-            p_room_id: roomId,
-            p_action: fallbackDecision.action,
-            p_payload: fallbackDecision.payload || {},
-          });
-          if (!fallbackAttempt.error) {
-            return {
-              is_ai: true,
-              actions: [fallbackDecision.action],
-              action: fallbackDecision.action,
-              message: fallbackDecision.action === "end_turn"
-                ? "AI 탐정: 긴급 넥스트 힌트가 규칙 검사에서 막혀 다른 방어 수단과 행동을 확인했지만 더 진행할 수 없어 턴을 종료했습니다."
-                : "AI 탐정: 긴급 넥스트 힌트가 규칙 검사에서 막혀, 아직 가능한 다른 행동을 이어서 시도했습니다.",
-            };
-          }
-          actionError = fallbackAttempt.error;
-        }
-      } else {
-        const fallback = await service.rpc("perform_private_ai_turn_action_v1", {
-          p_room_id: roomId, p_action: "end_turn", p_payload: {},
+      const fallbackDecision = chooseTurnAction(
+        state, battle.ai_user_id, battle.last_next_hint_turn_number, true,
+      );
+      if (fallbackDecision && fallbackDecision.action !== "next_hint_take_file") {
+        const fallbackAttempt = await service.rpc("perform_private_ai_turn_action_v1", {
+          p_room_id: roomId,
+          p_action: fallbackDecision.action,
+          p_payload: fallbackDecision.payload || {},
         });
-        if (!fallback.error) {
-          return { is_ai: true, actions: ["end_turn"], message: "AI 탐정: 넥스트 힌트의 후속 전개를 안전하게 진행할 수 없어 파일을 더 소모하지 않고 턴을 종료했습니다." };
+        if (!fallbackAttempt.error) {
+          return {
+            is_ai: true,
+            actions: [fallbackDecision.action],
+            action: fallbackDecision.action,
+            message: fallbackDecision.action === "end_turn"
+              ? "AI 탐정: 넥스트 힌트가 규칙 검사에서 막혀 다른 가능한 행동을 확인한 뒤 턴을 종료했습니다."
+              : "AI 탐정: 넥스트 힌트가 규칙 검사에서 막혀, 가능한 다른 행동을 이어서 처리했습니다.",
+          };
         }
-        actionError = fallback.error;
+        actionError = fallbackAttempt.error;
       }
     } else if (actionError && decision.action === "next_hint") {
       const fallback = await service.rpc("perform_private_ai_turn_action_v1", {
