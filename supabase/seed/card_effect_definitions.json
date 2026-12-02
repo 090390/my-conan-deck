@@ -15860,6 +15860,106 @@
       "conditions": [],
       "allowRestedSource": true,
       "activationLabelKo": "자신을 리무브하고 청색 이벤트 회수"
+    },
+    {
+      "effectId": "card-1176-cutin-remove-contacting-target-and-draw",
+      "cardIds": [
+        "1176"
+      ],
+      "cardNameJa": "小嶋元太",
+      "cardNameKo": "코지마 겐타",
+      "trigger": {
+        "event": "character.contact_cutin_used",
+        "timing": "after"
+      },
+      "conditions": [
+        {
+          "fact": "turn.is_source_controller_turn",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "fact": "player.field.count_distinct_name_level_trait.4.소년탐정단",
+          "operator": "greater_than_or_equal",
+          "value": 2
+        }
+      ],
+      "steps": [
+        {
+          "op": "offer_reaction",
+          "actor": "controller",
+          "prompt": "조건을 충족했습니다. 컨택 중인 상대 캐릭터를 리무브할까요? 선택하지 않아도 카드를 1장 뽑습니다.",
+          "saveAs": "remove_contact",
+          "choices": [
+            "리무브",
+            "드로우만"
+          ],
+          "reactionId": "card-1176-cutin-remove-or-draw"
+        },
+        {
+          "op": "remove_contact_target_from_context",
+          "when": {
+            "fact": "vars.remove_contact",
+            "operator": "equals",
+            "value": "리무브"
+          }
+        },
+        {
+          "op": "draw_cards",
+          "count": 1,
+          "destination": "hand"
+        }
+      ]
+    },
+    {
+      "effectId": "card-1177-cutin-remove-contacting-target-and-draw",
+      "cardIds": [
+        "1177"
+      ],
+      "cardNameJa": "円谷光彦",
+      "cardNameKo": "츠부라야 미츠히코",
+      "trigger": {
+        "event": "character.contact_cutin_used",
+        "timing": "after"
+      },
+      "conditions": [
+        {
+          "fact": "turn.is_source_controller_turn",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "fact": "player.field.count_distinct_name_level_trait.4.소년탐정단",
+          "operator": "greater_than_or_equal",
+          "value": 2
+        }
+      ],
+      "steps": [
+        {
+          "op": "offer_reaction",
+          "actor": "controller",
+          "prompt": "조건을 충족했습니다. 컨택 중인 상대 캐릭터를 리무브할까요? 선택하지 않아도 카드를 1장 뽑습니다.",
+          "saveAs": "remove_contact",
+          "choices": [
+            "리무브",
+            "드로우만"
+          ],
+          "reactionId": "card-1177-cutin-remove-or-draw"
+        },
+        {
+          "op": "remove_contact_target_from_context",
+          "when": {
+            "fact": "vars.remove_contact",
+            "operator": "equals",
+            "value": "리무브"
+          }
+        },
+        {
+          "op": "draw_cards",
+          "count": 1,
+          "destination": "hand"
+        }
+      ]
     }
   ]
 }
