@@ -6871,7 +6871,6 @@
       ],
       "trigger": {
         "event": "evidence.card_removed",
-        "scope": "field_watch",
         "timing": "after"
       },
       "effectId": "card-1134-hirameki-draw-one",
@@ -7684,7 +7683,6 @@
       ],
       "trigger": {
         "event": "evidence.card_removed",
-        "scope": "field_watch",
         "timing": "after"
       },
       "effectId": "card-1173-hirameki-draw-on-opponent-evidence-removed",
@@ -9129,11 +9127,11 @@
               {
                 "field": "card_name",
                 "operator": "name_matches",
-                "value": "服部平次"
+                "value": "遠山和葉"
               }
             ]
           },
-          "prompt": "리무브 에이리어에서 핫토리 헤이지를 최대 1장 선택해 패에 추가하세요."
+          "prompt": "리무브 에이리어에서 토야마 카즈하를 최대 1장 선택해 패에 추가하세요."
         },
         {
           "op": "move_cards",
@@ -9147,7 +9145,8 @@
         }
       ],
       "reviewNotes": {
-        "sourceText": "【ヒラメキ】自分のリムーブエリアにある《服部平次》を1枚まで手札に加える。"
+        "sourceText": "【ヒラメキ】自分のリムーブエリアにある〚カード名［遠山和葉］〛を1枚まで選び、手札に加える。",
+        "rationale": "이 카드가 증거에서 리무브되면 자신의 리무브 에이리어에 있는 카드명 [토야마 카즈하]를 1장까지 선택해 패에 추가합니다."
       }
     },
     {
