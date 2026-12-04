@@ -2562,6 +2562,58 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             return cardAp(rightCard) - cardAp(leftCard);
           });
         }
+
+        // ID:1249: choose only a friendly black sacrifice that can reach at
+        // least one rested opponent, then restrict the follow-up to those
+        // opponent characters. This keeps the optional cost and target aligned.
+        if (String(pending.effect_id || "") === "card-1249-activated-sacrifice-black-remove-rested-at-level"
+          && isFieldTargetSelection) {
+          const prompt = String(pending.prompt || "").replace(/\\s+/gu, "");
+          const optionCard = (option: any) => option?.card || option;
+          const optionOwner = (option: any) => String(option?.owner_user_id || optionCard(option)?.owner_user_id || "");
+          const enemyBoardForEffect = (Array.isArray(state?.boards) ? state.boards : [])
+            .find((board: any) => String(board?.user_id || "") !== String(battle.ai_user_id));
+          const enemyFieldForEffect = Array.isArray(enemyBoardForEffect?.field_cards)
+            ? enemyBoardForEffect.field_cards : [];
+          if (/ベルモット以外の黒キャラ|베르무트이외의흑캐릭터/u.test(prompt)) {
+            const enemyRestedTargets = enemyFieldForEffect.filter((card: any) =>
+              isCharacter(card) && isRestedCharacter(card));
+            const feasibleSacrifices = options.filter((option: any) => {
+              const card = optionCard(option);
+              const owner = optionOwner(option);
+              const zone = String(option?.zone || "field");
+              const instanceId = String(option?.instance_id || card?.instance_id || "");
+              return zone === "field"
+                && (!owner || owner === String(battle.ai_user_id))
+                && instanceId !== activeEffectSourceId
+                && isCharacter(card)
+                && normalizedColor(card?.color || card?.color_key || card?.colorKo || card?.color_ja) === "black"
+                && enemyRestedTargets.some((target: any) => cardCost(target) <= cardCost(card));
+            });
+            targetOptions = [...feasibleSacrifices].sort((left: any, right: any) =>
+              cardStrength(optionCard(left)) - cardStrength(optionCard(right))
+                || cardCost(optionCard(left)) - cardCost(optionCard(right)));
+          } else if (/リムーブした黒キャラのレベル以下.*スリープ状態のキャラ|리무브한흑캐릭터의레벨이하인슬립상태캐릭터/u.test(prompt)) {
+            const enemyInstanceIds = new Set(enemyFieldForEffect.map((card: any) => String(card?.instance_id || "")));
+            targetOptions = options.filter((option: any) => {
+              const card = optionCard(option);
+              const owner = optionOwner(option);
+              const instanceId = String(option?.instance_id || card?.instance_id || "");
+              const isOpponent = owner
+                ? owner !== String(battle.ai_user_id)
+                : enemyInstanceIds.has(instanceId);
+              return String(option?.zone || "field") === "field"
+                && isOpponent && isCharacter(card) && isRestedCharacter(card);
+            }).sort((left: any, right: any) => {
+              const leftCard = optionCard(left);
+              const rightCard = optionCard(right);
+              const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
+              if (mrPriority !== 0) return mrPriority;
+              return cardLifePoints(rightCard) - cardLifePoints(leftCard)
+                || cardAp(rightCard) - cardAp(leftCard);
+            });
+          }
+        }
         const isReviveSlotSacrifice = String(pending.effect_id || "") === "card-0797-on-enter-revive-red-level5"
           && /현장.*캐릭터.*리무브/u.test(String(pending.prompt || ""));
         if (isReviveSlotSacrifice) {
