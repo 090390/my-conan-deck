@@ -2661,8 +2661,11 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
               .sort((left: any, right: any) => {
                 const leftCard = optionCard(left);
                 const rightCard = optionCard(right);
-                // Remove another active opponent first, leaving the just-rested
-                // opponent available for the later optional removal if possible.
+                // Preserve a rested opponent for the later optional removal:
+                // remove non-rested targets first (active or stunned), then use
+                // active status as a tie-breaker.
+                const restedPriority = Number(isRestedCharacter(leftCard)) - Number(isRestedCharacter(rightCard));
+                if (restedPriority !== 0) return restedPriority;
                 const activePriority = Number(isActive(rightCard)) - Number(isActive(leftCard));
                 if (activePriority !== 0) return activePriority;
                 const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
