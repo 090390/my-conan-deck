@@ -1467,7 +1467,7 @@ function chooseResponse(state: any, aiId: string) {
   }
   return null;
 }
-function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: number | null = null, skipNextHint = false) {
+function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
   const response = chooseResponse(state, aiId);
   if (response) return response;
   if (state?.pending_action) return null;
@@ -2500,7 +2500,7 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
     // 안전 장치: 넥스트 힌트 선언이 거부되면, 긴급도와 관계없이 다른 제거·공격·파트너 행동을 다시 탐색합니다.
     if (actionError && decision.action === "next_hint_take_file") {
       const fallbackDecision = chooseTurnAction(
-        state, battle.ai_user_id, null, true,
+        state, battle.ai_user_id, true,
       );
       if (fallbackDecision && fallbackDecision.action !== "next_hint_take_file") {
         const fallbackAttempt = await service.rpc("perform_private_ai_turn_action_v1", {
