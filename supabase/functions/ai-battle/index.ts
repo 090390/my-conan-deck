@@ -1520,6 +1520,8 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
     .filter((entry: any) => entry.result.score > 0)
     .sort((left: any, right: any) =>
       Number(right.result.removesMr) - Number(left.result.removesMr)
+      || Number(right.result.removesHighLp) - Number(left.result.removesHighLp)
+      || right.result.removalCount - left.result.removalCount
       || right.result.score - left.result.score
       || cardStrength(right.card) - cardStrength(left.card));
   const bestNextHintRemoval = nextHintRemovalChoices[0] || null;
@@ -1533,13 +1535,13 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
   const canSpendNextHintFile = fileCount - 1 >= fileReserveAfterNextHint
     || (breakFileReserveForNextHint && fileCount >= 2);
   const canPlanNextHint = Boolean(
-    basePlayed && !me.next_hint_pending
+    basePlayed && !me.next_hint_used && !me.next_hint_pending
       && isSolution && canSpendNextHintFile && characterCount < 5
   );
   // A successful Next Hint deployment resets next_hint_used in the rules engine.
   // Re-evaluate the board and continue while a removal-capable character remains.
   const canConsiderEmergencyNextHint = Boolean(
-    basePlayed && !me.next_hint_pending
+    basePlayed && !me.next_hint_used && !me.next_hint_pending
       && isSolution && breakFileReserveForNextHint && fileCount >= 2
   );
 
@@ -1765,7 +1767,10 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
     .find((card: any) => matchesInternalCardId(card, "0938"));
   const newlyPlayedChargeActiveTarget = enemyField
     .filter((card: any) => isCharacter(card) && isActive(card) && cardCost(card) >= 7)
-    .sort((a: any, b: any) => Number(isMrOrMrp(b)) - Number(isMrOrMrp(a)) || cardAp(a) - cardAp(b))[0];
+    .sort((a: any, b: any) =>
+      Number(isMrOrMrp(b)) - Number(isMrOrMrp(a))
+      || cardLifePoints(b) - cardLifePoints(a)
+      || cardAp(a) - cardAp(b))[0];
   if (newlyPlayedChargeMatsuda && newlyPlayedChargeActiveTarget) {
     const attackerAp = cardAp(newlyPlayedChargeMatsuda);
     const targetAp = cardAp(newlyPlayedChargeActiveTarget);
@@ -1836,7 +1841,10 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
   const specialTargetAttacker = activeAttackers.find((card: any) => matchesInternalCardId(card, "0938"));
   const activeHighLevelTarget = enemyField
     .filter((card: any) => isCharacter(card) && isActive(card) && cardCost(card) >= 7)
-    .sort((a: any, b: any) => Number(isMrOrMrp(b)) - Number(isMrOrMrp(a)) || cardAp(a) - cardAp(b))[0];
+    .sort((a: any, b: any) =>
+      Number(isMrOrMrp(b)) - Number(isMrOrMrp(a))
+      || cardLifePoints(b) - cardLifePoints(a)
+      || cardAp(a) - cardAp(b))[0];
   if (specialTargetAttacker && activeHighLevelTarget) {
     const attackerAp = cardAp(specialTargetAttacker);
     const targetAp = cardAp(activeHighLevelTarget);
@@ -1866,7 +1874,10 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
   const hasBondHiromitsu = field.some((card: any) => matchesCardName(card, "모로후시 히로미츠"));
   const bondActiveTarget = enemyField
     .filter((card: any) => isCharacter(card) && isActive(card))
-    .sort((a: any, b: any) => Number(isMrOrMrp(b)) - Number(isMrOrMrp(a)) || cardAp(a) - cardAp(b))[0];
+    .sort((a: any, b: any) =>
+      Number(isMrOrMrp(b)) - Number(isMrOrMrp(a))
+      || cardLifePoints(b) - cardLifePoints(a)
+      || cardAp(a) - cardAp(b))[0];
   if (bondFuruyaAttacker && hasBondHiromitsu && bondActiveTarget
     && cardAp(bondFuruyaAttacker) >= cardAp(bondActiveTarget)) {
     return {
@@ -2245,7 +2256,14 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
               const activeTargets = options.filter((option: any) => isActive(option?.card || option));
               const activeOpponents = activeTargets.filter((option: any) =>
                 String(option?.owner_user_id || option?.card?.owner_user_id || "") !== String(battle.ai_user_id));
-              return activeOpponents.length > 0 ? activeOpponents : activeTargets;
+              const candidates = activeOpponents.length > 0 ? activeOpponents : activeTargets;
+              return [...candidates].sort((left: any, right: any) => {
+                const leftCard = left?.card || left;
+                const rightCard = right?.card || right;
+                const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
+                return mrPriority || cardLifePoints(rightCard) - cardLifePoints(leftCard)
+                  || cardAp(rightCard) - cardAp(leftCard);
+              });
             })()
           : preferOpponentRestTarget && isFieldTargetSelection
           ? (() => {
