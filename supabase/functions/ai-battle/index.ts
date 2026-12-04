@@ -2229,6 +2229,23 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             ? options.filter((option: any) => String(option?.owner_user_id || "") === String(battle.ai_user_id))
             : options;
 
+        // When the AI is the opponent choosing a card for Black Impact!,
+        // discard a card above level 6 whenever possible to deny the source
+        // player the conditional draw. If every card is level 6 or lower,
+        // shed the least valuable card instead.
+        if (String(pending.effect_id || "") === "card-0722-black-impact-solution-activated-discard-opponent-draw"
+          && /상대는 손패/u.test(String(pending.prompt || ""))) {
+          const getKnownLevel = (option: any): number =>
+            deckPeekCardLevel(option?.card || option);
+          const aboveSix = targetOptions.filter((option: any) => getKnownLevel(option) > 6);
+          if (aboveSix.length > 0) {
+            targetOptions = aboveSix;
+          } else {
+            targetOptions = [...targetOptions].sort((left: any, right: any) =>
+              cardStrength(left?.card || left) - cardStrength(right?.card || right));
+          }
+        }
+
         // For field removal, prefer a card that is still active and represents
         // the largest remaining threat. A rested low-AP character is normally
         // a much less valuable removal than an active high-AP character.
