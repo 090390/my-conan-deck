@@ -1780,9 +1780,9 @@ export default function MatchTurnBoard({ roomId, userId, cards = [], inviteCode 
           <button type="button" style={{ ...st.smallButton, width: "100%", marginTop: 5 }} disabled={loading || n(opponentBoard?.deck_count) < 1 || Boolean(pending) || Boolean(game?.deck_peek_locked)} title="상대 덱 맨 위 카드 1장을 상대 증거 에이리어에 뒷면으로 추가합니다." onClick={invokeGiveOpponentEvidence}>상대에게 증거 주기</button>
           {isAIBattle && <button type="button" style={{ ...st.smallButton, width: "100%", marginTop: 5, borderColor: "rgba(248,113,113,.4)" }} disabled={loading || n(opponentBoard?.evidence_count) < 1 || Boolean(pending) || Boolean(game?.deck_peek_locked)} title="상대 증거 에이리어 맨 위(가장 최근에 쌓인) 카드 1장을 AI의 리무브 에이리어로 이동합니다." onClick={invokeRemoveOpponentTopEvidence}>상대 증거 제거</button>}
           {[{ board: opponentBoard, mine: false }, { board: myBoard, mine: true }].map(({ board, mine }) => {
-            // The database stores the newest evidence at the end; display the stack newest-first.
-            const publicCards = Array.isArray(board?.evidence_public_cards) ? [...board.evidence_public_cards].reverse() : [];
-            const privateEvidenceCards = mine && Array.isArray(board?.evidence_private_cards) ? [...board.evidence_private_cards].reverse() : null;
+            // Evidence arrays are chronological (oldest first); keep that order so the newest card appears at the bottom.
+            const publicCards = Array.isArray(board?.evidence_public_cards) ? [...board.evidence_public_cards] : [];
+            const privateEvidenceCards = mine && Array.isArray(board?.evidence_private_cards) ? [...board.evidence_private_cards] : null;
             const hiddenCount = privateEvidenceCards ? privateEvidenceCards.filter((card) => !Boolean(card.face_up)).length : Math.max(0, n(board?.evidence_count) - publicCards.length);
             return <div key={`evidence-${mine ? "mine" : "opponent"}`} style={{ marginTop: 8, padding: 6, border: "1px solid rgba(255,255,255,.07)", borderRadius: 6, background: "#080d16" }}>
               <div style={{ width: "100%", marginBottom: 7 }}><span style={{ display: "block", width: "100%", fontSize: 9, color: C.muted, fontWeight: 800, textAlign: "center" }}>{mine ? "내 증거" : "상대 증거"} · 뒷면 {hiddenCount}장 / 앞면 {publicCards.length}장</span></div>
