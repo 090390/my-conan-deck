@@ -1203,6 +1203,24 @@ function chooseActivatedAbility(state: any, aiId: string, threatOnly = false) {
       && definition.steps.some((step: any) => step?.op === "ready_source_character");
     if (!isActive(source) && !canUseWhileRested && !canUseWhileStunned && !canReadyRestedSource) continue;
 
+    // ID:1249 (Vermouth) costs the source's sleep status, then optionally
+    // removes another friendly black character and a rested character whose
+    // level is no higher than the sacrificed card. Do not pay the sleep cost
+    // unless both parts of that opponent-facing removal line are available.
+    if (abilityEffectId === "card-1249-activated-sacrifice-black-remove-rested-at-level") {
+      const blackSacrificeCandidates = ownField.filter((card: any) =>
+        String(card?.instance_id || "") !== sourceId
+        && isCharacter(card)
+        && normalizedColor(card?.color || card?.color_key || card?.colorKo || card?.color_ja) === "black");
+      if (blackSacrificeCandidates.length === 0) continue;
+
+      const hasUsefulOpponentTarget = enemyField.some((target: any) =>
+        isCharacter(target)
+        && isRestedCharacter(target)
+        && blackSacrificeCandidates.some((costCard: any) => cardCost(target) <= cardCost(costCard)));
+      if (!hasUsefulOpponentTarget) continue;
+    }
+
     // Preflight follow-up contacts before opening an effect chooser. The SQL
     // effect runner rejects a newly summoned source when start_contact does
     // not explicitly allow it, which otherwise leaves a stale selection modal.
