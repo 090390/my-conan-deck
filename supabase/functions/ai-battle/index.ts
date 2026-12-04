@@ -769,14 +769,14 @@ function scoreFieldEntryRemoval(
   state: any,
   aiId: string,
   entryMethod: "manual" | "next_hint",
-): { score: number; removesMr: boolean; removalCount: number } {
+): { score: number; removesMr: boolean; removesHighLp: boolean; removalCount: number } {
   const instanceId = String(card?.instance_id || "");
-  if (!instanceId) return { score: 0, removesMr: false, removalCount: 0 };
+  if (!instanceId) return { score: 0, removesMr: false, removesHighLp: false, removalCount: 0 };
   const candidates = (Array.isArray(state?.ai_field_entry_effect_candidates)
     ? state.ai_field_entry_effect_candidates : []).filter((entry: any) =>
       String(entry?.source_instance_id || "") === instanceId
       && String(entry?.entry_method || "") === entryMethod);
-  if (!candidates.length) return { score: 0, removesMr: false, removalCount: 0 };
+  if (!candidates.length) return { score: 0, removesMr: false, removesHighLp: false, removalCount: 0 };
 
   const boards = Array.isArray(state?.boards) ? state.boards : [];
   const ownBoard = boards.find((board: any) => String(board?.user_id || "") === String(aiId));
@@ -787,10 +787,11 @@ function scoreFieldEntryRemoval(
     .map((entry: any) => ({ ...entry, controller: "opponent", owner_user_id: enemyBoard?.user_id }));
   const opponentEvidenceCount = Math.max(0, Number(enemyBoard?.evidence_count || 0));
   const ownEvidenceCount = Math.max(0, Number(ownBoard?.evidence_count || 0));
-  const best = { score: 0, removesMr: false, removalCount: 0 };
+  const best = { score: 0, removesMr: false, removesHighLp: false, removalCount: 0 };
 
   for (const candidate of candidates) {
     const definition = candidate?.definition;
+    const effectSource = candidate?.effect_source_card || card;
     const steps = Array.isArray(definition?.steps) ? definition.steps : [];
     if (!steps.length) continue;
     const selections: Array<{ step: any; targets: any[] }> = [];
@@ -818,8 +819,20 @@ function scoreFieldEntryRemoval(
           .map((entry: any) => ({ ...entry, controller: "self", owner_user_id: aiId }));
       }
       const valid = available.filter((entry: any) => matchesDslFilter(entry, step?.filter))
-        .sort((left: any, right: any) => ["opponent_field", "both_fields"].includes(from)
-          ? Number(isMrOrMrp(right)) - Number(isMrOrMrp(left)) : 0);
+        .sort((left: any, right: any) => {
+          if (!["opponent_field", "both_fields"].includes(from)) return 0;
+          const leftOpponent = String(left?.controller || "") === "opponent";
+          const rightOpponent = String(right?.controller || "") === "opponent";
+          const opponentPriority = Number(rightOpponent) - Number(leftOpponent);
+          if (opponentPriority !== 0) return opponentPriority;
+          const mrPriority = Number(isMrOrMrp(right)) - Number(isMrOrMrp(left));
+          if (mrPriority !== 0) return mrPriority;
+          const lpPriority = cardLifePoints(right) - cardLifePoints(left);
+          if (lpPriority !== 0) return lpPriority;
+          const activePriority = Number(isActive(right)) - Number(isActive(left));
+          if (activePriority !== 0) return activePriority;
+          return cardAp(right) - cardAp(left);
+        });
       const max = step?.max === "all" ? valid.length
         : Math.max(0, Number(step?.max ?? Math.max(1, Number(step?.min ?? 1))));
       const targets = valid.slice(0, max);
@@ -851,13 +864,19 @@ function scoreFieldEntryRemoval(
 
     const removed = [...removalTargets.values()];
     const utility = estimateEffectUtility(
-      definition, ownField, enemyField, selections, card, opponentEvidenceCount, ownEvidenceCount,
+      definition, ownField, enemyField, selections, effectSource, opponentEvidenceCount, ownEvidenceCount,
     );
     const removesMr = removed.some((target: any) => isMrOrMrp(target));
-    const score = utility + removed.length * 35 + (removesMr ? 340 : 0);
+    const removesHighLp = removed.some((target: any) => cardLifePoints(target) >= 2);
+    const totalLpRemoved = removed.reduce((sum: number, target: any) => sum + cardLifePoints(target), 0);
+    const remainingOpponentField = Math.max(0, enemyField.length - removed.length);
+    const score = utility + removed.length * 180 + totalLpRemoved * 90
+      + (removesHighLp ? 260 : 0) + (removesMr ? 520 : 0)
+      + (remainingOpponentField === 0 ? 260 : remainingOpponentField <= 1 ? 120 : 0);
     if (score > best.score) {
       best.score = score;
       best.removesMr = removesMr;
+      best.removesHighLp = removesHighLp;
       best.removalCount = removed.length;
     }
   }
@@ -1476,8 +1495,6 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
   // Partner assist/deduction and other non-card actions may set base_action_done;
   // Next Hint is unlocked only after the actual basic character/event card play.
   const basePlayed = Boolean(me.base_card_played_this_turn || me.base_character_played_this_turn || me.character_played_this_turn);
-  const turnNumber = Number(state?.turn_number || 0);
-  const nextHintAlreadyUsedThisTurn = turnNumber > 0 && Number(lastNextHintTurnNumber) === turnNumber;
   const isSolution = String(me.case_phase || "incident").toLocaleLowerCase() === "solution";
   const lowCostDeck = Boolean(state?.ai_deck_cost_profile?.low_cost_deck);
   const fileReserveAfterNextHint = lowCostDeck ? 4 : 6;
@@ -1506,20 +1523,23 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
       || right.result.score - left.result.score
       || cardStrength(right.card) - cardStrength(left.card));
   const bestNextHintRemoval = nextHintRemovalChoices[0] || null;
-  const urgentMrRemovalByNextHint = Boolean(bestNextHintRemoval?.result?.removesMr);
+  const hasEnemyCharacters = enemyField.some((entry: any) => isCharacter(entry) && cardLifePoints(entry) > 0);
+  const urgentFieldRemovalByNextHint = Boolean(
+    bestNextHintRemoval?.result?.removalCount > 0 && hasEnemyCharacters
+  );
   const breakFileReserveForNextHint = Boolean(
-    opponentThreat.urgent || urgentMrRemovalByNextHint || nextHintWinAvailable
+    opponentThreat.urgent || urgentFieldRemovalByNextHint || nextHintWinAvailable
   );
   const canSpendNextHintFile = fileCount - 1 >= fileReserveAfterNextHint
     || (breakFileReserveForNextHint && fileCount >= 2);
   const canPlanNextHint = Boolean(
-    basePlayed && !me.next_hint_used && !nextHintAlreadyUsedThisTurn
+    basePlayed && !me.next_hint_pending
       && isSolution && canSpendNextHintFile && characterCount < 5
   );
-  // Events do not need a free character slot, but spending below the reserve still
-  // requires a genuinely urgent threat, a removable opposing MR/MRP, or a win line.
+  // A successful Next Hint deployment resets next_hint_used in the rules engine.
+  // Re-evaluate the board and continue while a removal-capable character remains.
   const canConsiderEmergencyNextHint = Boolean(
-    basePlayed && !me.next_hint_used && !nextHintAlreadyUsedThisTurn
+    basePlayed && !me.next_hint_pending
       && isSolution && breakFileReserveForNextHint && fileCount >= 2
   );
 
@@ -1589,6 +1609,8 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
       .sort((left: any, right: any) =>
         Number(right.winsNow) - Number(left.winsNow)
         || Number(right.entry.removesMr) - Number(left.entry.removesMr)
+        || Number(right.entry.removesHighLp) - Number(left.entry.removesHighLp)
+        || right.entry.removalCount - left.entry.removalCount
         || right.entry.score - left.entry.score
         || cardStrength(right.card) - cardStrength(left.card))[0]?.card || null;
 
@@ -1772,7 +1794,10 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
 
   const newlyPlayedChargeRestedTarget = enemyField
     .filter((card: any) => isCharacter(card) && !isActive(card))
-    .sort((a: any, b: any) => Number(isMrOrMrp(b)) - Number(isMrOrMrp(a)) || cardAp(a) - cardAp(b))[0];
+    .sort((a: any, b: any) =>
+      Number(isMrOrMrp(b)) - Number(isMrOrMrp(a))
+      || cardLifePoints(b) - cardLifePoints(a)
+      || cardAp(a) - cardAp(b))[0];
   if (newlyPlayedChargeCharacterAttackers.length && newlyPlayedChargeRestedTarget) {
     // Do not waste a same-turn Charge attack on a contact it cannot win,
     // unless a legal cut-in or D11007's discard bonus can bridge the AP gap.
@@ -1857,7 +1882,10 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
   }
 
   const restedTarget = enemyField.filter((card: any) => isCharacter(card) && !isActive(card))
-    .sort((a: any, b: any) => Number(isMrOrMrp(b)) - Number(isMrOrMrp(a)) || cardAp(a) - cardAp(b))[0];
+    .sort((a: any, b: any) =>
+      Number(isMrOrMrp(b)) - Number(isMrOrMrp(a))
+      || cardLifePoints(b) - cardLifePoints(a)
+      || cardAp(a) - cardAp(b))[0];
   if (characterAttackers.length && restedTarget) {
     // Do not throw a lower-AP attacker into a losing contact unless a hand cut-in can
     // raise it above the target's AP during that contact.
@@ -1890,7 +1918,7 @@ function chooseTurnAction(state: any, aiId: string, lastNextHintTurnNumber: numb
   const activatedAbility = chooseActivatedAbility(state, aiId);
   if (activatedAbility) return activatedAbility;
 
-  if (!skipNextHint && canPlanNextHint && bestNextHintRemoval) {
+  if (!skipNextHint && (canPlanNextHint || canConsiderEmergencyNextHint) && bestNextHintRemoval) {
     return { action: "next_hint_take_file" };
   }
 
@@ -2279,10 +2307,10 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             const rightIsOpponentMr = rightOwner !== String(battle.ai_user_id) && isMrOrMrp(rightCard);
             const mrPriority = Number(rightIsOpponentMr) - Number(leftIsOpponentMr);
             if (mrPriority !== 0) return mrPriority;
-            const activePriority = Number(isActive(rightCard)) - Number(isActive(leftCard));
-            if (activePriority !== 0) return activePriority;
             const lpDifference = cardLifePoints(rightCard) - cardLifePoints(leftCard);
             if (lpDifference !== 0) return lpDifference;
+            const activePriority = Number(isActive(rightCard)) - Number(isActive(leftCard));
+            if (activePriority !== 0) return activePriority;
             return cardAp(rightCard) - cardAp(leftCard);
           });
         }
@@ -2442,7 +2470,7 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
     }
     if (!decision) {
       decision = state.current_turn_user_id === battle.ai_user_id || pending
-        ? chooseTurnAction(state, battle.ai_user_id, battle.last_next_hint_turn_number)
+        ? chooseTurnAction(state, battle.ai_user_id)
         : chooseActivatedAbility(state, battle.ai_user_id);
     }
     if (!decision) return { is_ai: true, actions: [] };
@@ -2454,7 +2482,7 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
     // 안전 장치: 넥스트 힌트 선언이 거부되면, 긴급도와 관계없이 다른 제거·공격·파트너 행동을 다시 탐색합니다.
     if (actionError && decision.action === "next_hint_take_file") {
       const fallbackDecision = chooseTurnAction(
-        state, battle.ai_user_id, battle.last_next_hint_turn_number, true,
+        state, battle.ai_user_id, null, true,
       );
       if (fallbackDecision && fallbackDecision.action !== "next_hint_take_file") {
         const fallbackAttempt = await service.rpc("perform_private_ai_turn_action_v1", {
