@@ -2568,7 +2568,7 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
         // opponent characters. This keeps the optional cost and target aligned.
         if (String(pending.effect_id || "") === "card-1249-activated-sacrifice-black-remove-rested-at-level"
           && isFieldTargetSelection) {
-          const prompt = String(pending.prompt || "").replace(/\\s+/gu, "");
+          const prompt = String(pending.prompt || "").replace(/\s+/gu, "");
           const optionCard = (option: any) => option?.card || option;
           const optionOwner = (option: any) => String(option?.owner_user_id || optionCard(option)?.owner_user_id || "");
           const enemyBoardForEffect = (Array.isArray(state?.boards) ? state.boards : [])
