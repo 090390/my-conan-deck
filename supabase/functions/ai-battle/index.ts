@@ -2571,7 +2571,7 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
         }
 
         if (String(pending.effect_id || "") === CARD_1256_EFFECT_ID && isFieldTargetSelection) {
-          const prompt = String(pending.prompt || "").replace(/\\s+/gu, "");
+          const prompt = String(pending.prompt || "").replace(/\s+/gu, "");
           const getOwnerId = (option: any) => String(option?.owner_user_id || option?.card?.owner_user_id || "");
           const optionCard = (option: any) => option?.card || option;
           const isOpponentCharacter = (option: any) => {
