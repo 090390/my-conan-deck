@@ -16287,7 +16287,7 @@
         {
           "op": "draw_cards",
           "when": {
-            "fact": "vars.opponent_discard.0.card.level",
+            "fact": "vars.opponent_discard.0.card.cost",
             "value": 6,
             "operator": "less_than_or_equal"
           },
