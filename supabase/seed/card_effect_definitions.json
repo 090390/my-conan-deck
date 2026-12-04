@@ -6922,22 +6922,8 @@
     {
       "steps": [
         {
-          "op": "select_cards",
-          "max": 3,
-          "min": 3,
-          "from": "evidence_area",
-          "filter": {
-            "field": "face_up",
-            "value": false,
-            "operator": "equals"
-          },
-          "prompt": "앞면으로 뒤집을 뒷면 증거 3장을 선택하세요.",
-          "saveAs": "evidence_to_flip",
-          "optional": false
-        },
-        {
           "op": "flip_evidence",
-          "from": "vars.evidence_to_flip",
+          "from": "top_facedown_evidence",
           "count": 3
         },
         {
@@ -7008,7 +6994,7 @@
           "operator": "equals"
         }
       ],
-      "activationLabelKo": "뒷면 증거 3장 공개 · 마츠다 진페이 1장을 증거로 획득"
+      "activationLabelKo": "최근 뒷면 증거 3장 자동 공개 · 마츠다 진페이 1장 증거 획득"
     },
     {
       "steps": [
