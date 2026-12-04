@@ -247,12 +247,90 @@ function isBasicSearchEvent(card: any) {
 function cardStrength(card: any) {
   return cardAp(card) * 2 + Math.max(0, 4 - cardCost(card)) * 250 + Number(card?.lp || 0) * 20;
 }
+const CARD_1256_EFFECT_ID = "card-1256-event-black-and-black-choose-one-or-both";
+const CARD_1245_WORKER_GRANT_EFFECT_ID = "card-1245-activated-stun-black-level-seven-grant-remove-draw";
+
+function partnerAreaCards(board: any): any[] {
+  const entries = [
+    board?.partner_mr_card,
+    board?.partnerMRCard,
+    board?.partner_card,
+    board?.partnerCard,
+    ...(Array.isArray(board?.partner_non_mr_cards) ? board.partner_non_mr_cards : []),
+    ...(Array.isArray(board?.partnerNonMrCards) ? board.partnerNonMrCards : []),
+    ...(Array.isArray(board?.partner_cards) ? board.partner_cards : []),
+    ...(Array.isArray(board?.partnerCards) ? board.partnerCards : []),
+  ];
+  return entries.map((entry: any) => entry?.card || entry).filter(Boolean);
+}
+
+function hasJinAndVermouthOnBoard(ownField: any[], board: any): boolean {
+  return [...ownField, ...partnerAreaCards(board)]
+    .some((card: any) => matchesInternalCardId(card, "1245"));
+}
+
+function isVodkaWorker(card: any): boolean {
+  return matchesInternalCardId(card, "0365") || matchesInternalCardId(card, "0603");
+}
+
+function isRestedCharacter(card: any): boolean {
+  const status = String(card?.status || (card?.rested ? "rested" : "active")).toLowerCase();
+  return Boolean(card?.rested) || ["rested", "sleep", "slumber", "sleeping", "슬립"].includes(status);
+}
+
+function hasDrawOnFieldRemoval(card: any): boolean {
+  return dslKeywordValues(card).some((keyword: string) =>
+    ["draw_on_field_removed", "draw_on_field_remove", "draw_on_remove_from_field"].includes(keyword));
+}
+
+function getCard1256ComboState(ownField: any[], enemyField: any[], ownBoard: any) {
+  const jinAndVermouthPresent = hasJinAndVermouthOnBoard(ownField, ownBoard);
+  const workers = ownField.filter((card: any) => isCharacter(card)
+    && normalizedColor(card?.color || card?.color_key || card?.colorKo || card?.color_ja) === "black"
+    && isVodkaWorker(card));
+  const workerWithDrawTrigger = workers.find(hasDrawOnFieldRemoval) || null;
+  const workerForGrant = workers.find((card: any) => {
+    const status = String(card?.status || (card?.rested ? "rested" : "active")).toLowerCase();
+    const stunned = Boolean(card?.stunned || card?.stun || card?.is_stunned)
+      || ["stunned", "stun", "스턴"].includes(status);
+    return cardCost(card) <= 7 && !stunned && (isActive(card) || isRestedCharacter(card))
+      && !hasDrawOnFieldRemoval(card);
+  }) || null;
+  const opposingCharacters = enemyField.filter((card: any) => isCharacter(card));
+  const opposingRestedCharacters = opposingCharacters.filter(isRestedCharacter);
+  const hasTwoOpponentRemovalTargets = opposingCharacters.length >= 2
+    && opposingRestedCharacters.length >= 1;
+  return {
+    jinAndVermouthPresent,
+    workers,
+    workerWithDrawTrigger,
+    workerForGrant,
+    opposingCharacters,
+    opposingRestedCharacters,
+    hasTwoOpponentRemovalTargets,
+    ready: jinAndVermouthPresent && Boolean(workerWithDrawTrigger) && hasTwoOpponentRemovalTargets,
+  };
+}
+
 function estimateEventEffectScore(
   definition: any,
   ownField: any[] = [],
   enemyField: any[] = [],
   opponentEvidenceCount = 0,
+  ownBoard: any = null,
 ): number {
+  const effectId = String(definition?.effectId || "");
+  if (effectId === CARD_1256_EFFECT_ID) {
+    // ID:1256 is the Gin & Vermouth / Worker two-character removal combo.
+    // Its generic DSL score must not count mutually exclusive branches as if
+    // every selector had a legal target. Require the complete intended line.
+    const combo = getCard1256ComboState(ownField, enemyField, ownBoard);
+    if (!combo.ready) return 0;
+    return 240
+      + Math.min(3, combo.opposingCharacters.length) * 22
+      + Math.min(2, combo.opposingRestedCharacters.length) * 18
+      + 35;
+  }
   return estimateEffectUtility(
     definition,
     ownField.map((card: any) => ({ ...card, controller: "self" })),
@@ -1263,7 +1341,20 @@ function chooseActivatedAbility(state: any, aiId: string, threatOnly = false) {
     const utilityScore = estimateEffectUtility(
       definition, ownField, enemyField, selections, source, opponentEvidenceCount, ownEvidenceCount,
     );
-    const actionScore = utilityScore + threatScore * 2;
+    const comboState = getCard1256ComboState(ownField, enemyField, me);
+    const hasCard1256InHand = hand.some((card: any) => isEvent(card) && matchesInternalCardId(card, "1256"));
+    const workerGrantTargets = selections.find(({ step }: any) =>
+      String(step?.saveAs || "") === "stun_target")?.targets || [];
+    const canPrepareCard1256Combo = abilityEffectId === CARD_1245_WORKER_GRANT_EFFECT_ID
+      && hasCard1256InHand
+      && comboState.jinAndVermouthPresent
+      && comboState.hasTwoOpponentRemovalTargets
+      && workerGrantTargets.some((card: any) => isVodkaWorker(card)
+        && normalizedColor(card?.color || card?.color_key || card?.colorKo || card?.color_ja) === "black"
+        && cardCost(card) <= 7
+        && !hasDrawOnFieldRemoval(card));
+    const comboPreparationBonus = canPrepareCard1256Combo ? 900 : 0;
+    const actionScore = utilityScore + threatScore * 2 + comboPreparationBonus;
     if (actionScore > bestActionScore) {
       bestDecision = candidate;
       bestActionScore = actionScore;
@@ -1599,6 +1690,20 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
     && !me.next_hint_used && !me.next_hint_pending;
   if (canTransitionSolution) return { action: "declare_solution" };
 
+  const card1256InHand = hand.find((card: any) => isEvent(card) && matchesInternalCardId(card, "1256"));
+  const card1256CanBePlayedNow = Boolean(card1256InHand
+    && (cardCost(card1256InHand) <= level || (me.next_hint_pending && cardCost(card1256InHand) <= level + 1)));
+  if (card1256CanBePlayedNow) {
+    const combo = getCard1256ComboState(field, enemyField, me);
+    if (combo.jinAndVermouthPresent && combo.workerForGrant && combo.hasTwoOpponentRemovalTargets) {
+      const preparation = chooseActivatedAbility(state, aiId);
+      if (preparation?.action === "activate_card_effect"
+        && String(preparation?.payload?.effect_id || "") === CARD_1245_WORKER_GRANT_EFFECT_ID) {
+        return preparation;
+      }
+    }
+  }
+
   if (me.next_hint_pending) {
     const nextCard = hand.filter((card: any) => isCharacter(card)
       && cardCost(card) <= level + 1 && characterCount < 5)
@@ -1625,7 +1730,7 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
     for (const candidate of eventCandidates) {
       const instanceId = String(candidate?.source_instance_id || "");
       if (!instanceId) continue;
-      let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount);
+      let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount, me);
       const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
       if (!eventHasImmediatePayoff(candidate, field, opponent)) score = -1;
       if (effectId === "card-1044-event-deploy-different-level-culprits") {
@@ -1687,7 +1792,7 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
     for (const candidate of eventCandidates) {
       const instanceId = String(candidate?.source_instance_id || "");
       if (!instanceId) continue;
-      let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount);
+      let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount, me);
       const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
       if (!eventHasImmediatePayoff(candidate, field, opponent)) score = -1;
       if (effectId === "card-1044-event-deploy-different-level-culprits") {
@@ -2295,6 +2400,19 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
         // For field removal, prefer a card that is still active and represents
         // the largest remaining threat. A rested low-AP character is normally
         // a much less valuable removal than an active high-AP character.
+        if (String(pending.effect_id || "") === CARD_1245_WORKER_GRANT_EFFECT_ID
+          && isFieldTargetSelection
+          && aiHand.some((card: any) => isEvent(card) && matchesInternalCardId(card, "1256"))) {
+          const workerTargets = targetOptions.filter((option: any) => {
+            const card = option?.card || option;
+            return isVodkaWorker(card)
+              && normalizedColor(card?.color || card?.color_key || card?.colorKo || card?.color_ja) === "black"
+              && cardCost(card) <= 7
+              && !hasDrawOnFieldRemoval(card);
+          });
+          if (workerTargets.length > 0) targetOptions = workerTargets;
+        }
+
         const isReviveSelection = String(pending.effect_id || "") === "card-0797-on-enter-revive-red-level5"
           && options.some((option: any) => String(option?.zone || "") === "remove_area");
         if (isReviveSelection) {
@@ -2391,6 +2509,61 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
           });
         }
 
+        if (String(pending.effect_id || "") === CARD_1256_EFFECT_ID && isFieldTargetSelection) {
+          const prompt = String(pending.prompt || "").replace(/\s+/gu, "");
+          const getOwnerId = (option: any) => String(option?.owner_user_id || option?.card?.owner_user_id || "");
+          const optionCard = (option: any) => option?.card || option;
+          if (/자신의현장에서리무브할흑캐릭터/u.test(prompt)) {
+            const ownBlackTargets = targetOptions.filter((option: any) => {
+              const card = optionCard(option);
+              const ownerId = getOwnerId(option);
+              return (!ownerId || ownerId === String(battle.ai_user_id))
+                && isCharacter(card)
+                && normalizedColor(card?.color || card?.color_key || card?.colorKo || card?.color_ja) === "black";
+            });
+            targetOptions = [...ownBlackTargets].sort((left: any, right: any) => {
+              const leftCard = optionCard(left);
+              const rightCard = optionCard(right);
+              const workerPriority = Number(isVodkaWorker(rightCard)) - Number(isVodkaWorker(leftCard));
+              if (workerPriority !== 0) return workerPriority;
+              const triggerPriority = Number(hasDrawOnFieldRemoval(rightCard)) - Number(hasDrawOnFieldRemoval(leftCard));
+              if (triggerPriority !== 0) return triggerPriority;
+              return cardStrength(leftCard) - cardStrength(rightCard);
+            });
+          } else if (/리무브할슬립상태캐릭터/u.test(prompt)) {
+            targetOptions = targetOptions.filter((option: any) => {
+              const ownerId = getOwnerId(option);
+              return ownerId && ownerId !== String(battle.ai_user_id)
+                && isCharacter(optionCard(option))
+                && isRestedCharacter(optionCard(option));
+            }).sort((left: any, right: any) => {
+              const leftCard = optionCard(left);
+              const rightCard = optionCard(right);
+              const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
+              if (mrPriority !== 0) return mrPriority;
+              return cardLifePoints(rightCard) - cardLifePoints(leftCard)
+                || cardAp(rightCard) - cardAp(leftCard);
+            });
+          } else if (/리무브할캐릭터/u.test(prompt)) {
+            targetOptions = targetOptions.filter((option: any) => {
+              const ownerId = getOwnerId(option);
+              return ownerId && ownerId !== String(battle.ai_user_id)
+                && isCharacter(optionCard(option));
+            }).sort((left: any, right: any) => {
+              const leftCard = optionCard(left);
+              const rightCard = optionCard(right);
+              // Take an active opponent first when possible, leaving a rested
+              // opponent available for ID:1256's follow-up selector.
+              const activePriority = Number(isActive(rightCard)) - Number(isActive(leftCard));
+              if (activePriority !== 0) return activePriority;
+              const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
+              if (mrPriority !== 0) return mrPriority;
+              return cardLifePoints(rightCard) - cardLifePoints(leftCard)
+                || cardAp(rightCard) - cardAp(leftCard);
+            });
+          }
+        }
+
         const ids = targetOptions.map((option: any) => String(option?.instance_id || option?.card?.instance_id || "")).filter(Boolean);
         if (pending.type === "card_effect_order") {
           decision = { action: "card_effect_continue", payload: { selected_instance_ids: ids } };
@@ -2427,6 +2600,25 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
           choice = hasHandCost && hasLegalRemovalTarget && choices.includes("yes")
             ? "yes"
             : choices.includes("no") ? "no" : choice;
+        }
+        if (reactionId === "card-1256-select-event-mode") {
+          const ownBoard = (Array.isArray(state?.boards) ? state.boards : [])
+            .find((board: any) => String(board?.user_id || "") === String(battle.ai_user_id));
+          const enemyBoard = (Array.isArray(state?.boards) ? state.boards : [])
+            .find((board: any) => String(board?.user_id || "") !== String(battle.ai_user_id));
+          const combo = getCard1256ComboState(ownField,
+            Array.isArray(enemyBoard?.field_cards) ? enemyBoard.field_cards : [], ownBoard);
+          const activeTargets = [...ownField, ...(Array.isArray(enemyBoard?.field_cards) ? enemyBoard.field_cards : [])]
+            .filter((card: any) => isCharacter(card) && isActive(card));
+          const removalMode = "흑 캐릭터를 리무브하고 캐릭터 연쇄 리무브";
+          const restDrawMode = "캐릭터 슬립 후 1장 드로우";
+          if (combo.workers.length > 0 && combo.hasTwoOpponentRemovalTargets && choices.includes(removalMode)) {
+            choice = removalMode;
+          } else if (activeTargets.length > 0 && choices.includes(restDrawMode)) {
+            choice = restDrawMode;
+          } else {
+            choice = choices.includes("pass") ? "pass" : undefined;
+          }
         }
         if (reactionId === "card-0797-revive-red-level5") {
           const hasEligibleRevive = removeArea.some((card: any) =>
