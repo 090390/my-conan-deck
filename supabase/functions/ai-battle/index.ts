@@ -1398,7 +1398,7 @@ function chooseActivatedAbility(state: any, aiId: string, threatOnly = false) {
     const utilityScore = estimateEffectUtility(
       definition, ownField, enemyField, selections, source, opponentEvidenceCount, ownEvidenceCount,
     );
-    const comboState = getCard1256ComboState(ownField, enemyField, me);
+    const comboState = getCard1256ComboState(ownField, enemyField, me, hand);
     const hasCard1256InHand = hand.some((card: any) => isEvent(card) && matchesInternalCardId(card, "1256"));
     const workerGrantTargets = selections.find(({ step }: any) =>
       String(step?.saveAs || "") === "stun_target")?.targets || [];
@@ -1863,6 +1863,15 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
       if (!instanceId) continue;
       let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount, me, hand);
       const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
+      const card1256Combo = effectId === CARD_1256_EFFECT_ID
+        ? getCard1256ComboState(field, enemyField, me, hand) : null;
+      // If a Worker is already in hand and can be deployed now or via Next Hint,
+      // use another playable character first to unlock that Worker line. Only
+      // break this priority for an urgent opponent threat.
+      if (card1256Combo?.workerCanEnterSoon && !card1256Combo.workers.length
+        && playableCharacters.length > 0 && !opponentThreat.urgent) {
+        score = -1;
+      }
       if (!eventHasImmediatePayoff(candidate, field, opponent)) score = -1;
       if (effectId === "card-1044-event-deploy-different-level-culprits") {
         const distinctCulpritLevels = new Set(removeArea
