@@ -3546,7 +3546,6 @@
       ],
       "trigger": {
         "event": "evidence.card_removed",
-        "scope": "field_watch",
         "timing": "after"
       },
       "effectId": "card-0704-hirameki-rest-character",
