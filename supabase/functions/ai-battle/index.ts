@@ -283,7 +283,9 @@ function hasDrawOnFieldRemoval(card: any): boolean {
     ["draw_on_field_removed", "draw_on_field_remove", "draw_on_remove_from_field"].includes(keyword));
 }
 
-function getCard1256ComboState(ownField: any[], enemyField: any[], ownBoard: any) {
+function getCard1256ComboState(
+  ownField: any[], enemyField: any[], ownBoard: any, ownHand: any[] = [],
+) {
   const jinAndVermouthPresent = hasJinAndVermouthOnBoard(ownField, ownBoard);
   const ownBlackCharacters = ownField.filter((card: any) => isCharacter(card)
     && normalizedColor(card?.color || card?.color_key || card?.colorKo || card?.color_ja) === "black");
@@ -295,12 +297,19 @@ function getCard1256ComboState(ownField: any[], enemyField: any[], ownBoard: any
   });
   const workers = ownBlackCharacters.filter(isVodkaWorker);
   const workerWithDrawTrigger = workers.find(hasDrawOnFieldRemoval) || null;
-  // Prefer a Worker for its own rested re-entry effect. When no Worker is
-  // present, any eligible black character can receive the temporary keyword.
+  const workerInHand = ownHand.some((card: any) => isCharacter(card) && isVodkaWorker(card));
+  const ownLevel = Math.max(0, Number(ownBoard?.file_count || 0))
+    + (ownBoard?.partner_assist_used ? 1 : 0);
+  const ownCharacterCount = ownField.filter((card: any) => isCharacter(card)).length;
+  const workerCanEnterSoon = workerInHand && ownCharacterCount < 5
+    && ownHand.some((card: any) => isCharacter(card) && isVodkaWorker(card)
+      && cardCost(card) <= ownLevel + 1);
+  // Prefer a Worker already on the field. If one is in hand and can enter
+  // within the current/Next Hint level, hold the substitute line for it.
   const workerForGrant = workerWithDrawTrigger ? null
     : eligibleBlackCharacters.find((card: any) => isVodkaWorker(card) && !hasDrawOnFieldRemoval(card)) || null;
   const grantedBlackCharacters = ownBlackCharacters.filter(hasDrawOnFieldRemoval);
-  const fallbackBlackForGrant = workerWithDrawTrigger || grantedBlackCharacters.length > 0
+  const fallbackBlackForGrant = workerWithDrawTrigger || grantedBlackCharacters.length > 0 || workerCanEnterSoon
     ? null
     : eligibleBlackCharacters.find((card: any) => !hasDrawOnFieldRemoval(card)) || null;
   const bestBlackForGrant = workerForGrant || fallbackBlackForGrant;
@@ -313,6 +322,8 @@ function getCard1256ComboState(ownField: any[], enemyField: any[], ownBoard: any
     eligibleBlackCharacters,
     workers,
     workerWithDrawTrigger,
+    workerInHand,
+    workerCanEnterSoon,
     workerForGrant,
     fallbackBlackForGrant,
     bestBlackForGrant,
@@ -332,12 +343,12 @@ function estimateEventEffectScore(
   enemyField: any[] = [],
   opponentEvidenceCount = 0,
   ownBoard: any = null,
+  ownHand: any[] = [],
 ): number {
   const effectId = String(definition?.effectId || "");
   if (effectId === CARD_1256_EFFECT_ID) {
-    const combo = getCard1256ComboState(ownField, enemyField, ownBoard);
+    const combo = getCard1256ComboState(ownField, enemyField, ownBoard, ownHand);
     const enemyCount = combo.opposingCharacters.length;
-    const activeEnemyCount = combo.opposingActiveCharacters.length;
     const restedEnemyCount = combo.opposingRestedCharacters.length;
     const hasBlackSacrifice = combo.ownBlackCharacters.length > 0;
     const hasRemovalDrawTarget = combo.grantedBlackCharacters.length > 0
@@ -1739,7 +1750,20 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
   const card1256CanBePlayedNow = Boolean(card1256InHand
     && (cardCost(card1256InHand) <= level || (me.next_hint_pending && cardCost(card1256InHand) <= level + 1)));
   if (card1256CanBePlayedNow) {
-    const combo = getCard1256ComboState(field, enemyField, me);
+    const combo = getCard1256ComboState(field, enemyField, me, hand);
+    if (combo.jinAndVermouthPresent && combo.workerCanEnterSoon && !combo.workers.length
+      && characterCount < 5) {
+      const worker = hand.filter((card: any) => isCharacter(card) && isVodkaWorker(card)
+        && cardCost(card) <= level + (me.next_hint_pending || canPlanNextHint ? 1 : 0))
+        .sort((a: any, b: any) => cardCost(a) - cardCost(b))[0];
+      if (worker) {
+        if (me.next_hint_pending) return { action: "next_hint", payload: { instance_id: worker.instance_id } };
+        if (!basePlayed && cardCost(worker) <= level) {
+          return { action: "play_character", payload: { instance_id: worker.instance_id } };
+        }
+        if (canPlanNextHint) return { action: "next_hint_take_file" };
+      }
+    }
     if (combo.jinAndVermouthPresent && combo.bestBlackForGrant) {
       const preparation = chooseActivatedAbility(state, aiId);
       if (preparation?.action === "activate_card_effect"
@@ -1775,7 +1799,7 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
     for (const candidate of eventCandidates) {
       const instanceId = String(candidate?.source_instance_id || "");
       if (!instanceId) continue;
-      let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount, me);
+      let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount, me, hand);
       const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
       if (!eventHasImmediatePayoff(candidate, field, opponent)) score = -1;
       if (effectId === "card-1044-event-deploy-different-level-culprits") {
@@ -1837,7 +1861,7 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
     for (const candidate of eventCandidates) {
       const instanceId = String(candidate?.source_instance_id || "");
       if (!instanceId) continue;
-      let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount, me);
+      let score = estimateEventEffectScore(candidate?.definition, field, enemyField, opponentEvidenceCount, me, hand);
       const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
       if (!eventHasImmediatePayoff(candidate, field, opponent)) score = -1;
       if (effectId === "card-1044-event-deploy-different-level-culprits") {
@@ -2683,10 +2707,8 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
           const enemyBoard = (Array.isArray(state?.boards) ? state.boards : [])
             .find((board: any) => String(board?.user_id || "") !== String(battle.ai_user_id));
           const combo = getCard1256ComboState(ownField,
-            Array.isArray(enemyBoard?.field_cards) ? enemyBoard.field_cards : [], ownBoard);
-          const activeTargets = [...ownField, ...(Array.isArray(enemyBoard?.field_cards) ? enemyBoard.field_cards : [])]
-            .filter((card: any) => isCharacter(card) && isActive(card));
-          const removalMode = "흑 캐릭터를 리무브하고 캐릭터 연쇄 리무브";
+            Array.isArray(enemyBoard?.field_cards) ? enemyBoard.field_cards : [], ownBoard, aiHand);
+            const removalMode = "흑 캐릭터를 리무브하고 캐릭터 연쇄 리무브";
           const restDrawMode = "캐릭터 슬립 후 1장 드로우";
           const hasBlackSacrifice = combo.ownBlackCharacters.length > 0;
           const hasOpponentRemoval = combo.opposingCharacters.length > 0;
