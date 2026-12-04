@@ -16333,7 +16333,12 @@
           "from": "hand",
           "prompt": "블랙 임팩트!가 해결편이 되었습니다. 리무브할 손패 1장을 선택하세요.",
           "saveAs": "hand_cost",
-          "optional": false
+          "optional": false,
+          "when": {
+            "fact": "player.hand.count",
+            "value": 0,
+            "operator": "greater_than"
+          }
         },
         {
           "op": "move_cards",
