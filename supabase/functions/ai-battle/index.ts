@@ -958,7 +958,7 @@ function scoreFieldEntryRemoval(
       const max = step?.max === "all" ? valid.length
         : Math.max(0, Number(step?.max ?? Math.max(1, Number(step?.min ?? 1))));
       const targets = sortRemovalTargetsForFollowUp(
-        valid, state, aiId, max, from, !skipFollowUpPlanning,
+        valid, state, aiId, max, from, !skipFollowUpPlanning, entryMethod !== "next_hint",
       ).slice(0, max);
       selections.push({ step, targets });
 
@@ -1060,7 +1060,7 @@ function buildFieldControlPlan(state: any, aiId: string) {
       && !hasCaseOnlyCharge(card))
     .map((card: any) => ({
       card,
-      source: "field",
+      source: "field" as const,
       allowActive: allowActiveContact(card),
     }));
 
@@ -1172,6 +1172,7 @@ function sortRemovalTargetsForFollowUp(
   maxSelections = 1,
   from = "",
   usePlanning = true,
+  includeNextHintEffectRemovals = true,
 ): any[] {
   if (!Array.isArray(options) || options.length < 2) return Array.isArray(options) ? [...options] : [];
   if (!usePlanning) {
@@ -1209,7 +1210,7 @@ function sortRemovalTargetsForFollowUp(
 
   const futureHandledIds = new Set<string>([
     ...plan.attackableIds,
-    ...plan.nextHintRemovalIds,
+    ...(includeNextHintEffectRemovals ? plan.nextHintRemovalIds : []),
   ]);
   const everyTargetCanBeHandled = enemyCharacters.every((card: any) => {
     const id = String(card?.instance_id || "");
@@ -1980,8 +1981,8 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
       || Number(right.result.removesHighLp) - Number(left.result.removesHighLp)
       || right.result.removalCount - left.result.removalCount
       || right.result.score - left.result.score
-      || Number(String(right.card?.instance_id || "") === String(fieldControlPlan.nextHintAttacker?.card?.instance_id || ""))
-        - Number(String(left.card?.instance_id || "") === String(fieldControlPlan.nextHintAttacker?.card?.instance_id || ""))
+      || Number(String(right.card?.instance_id || "") === String(fieldControlPlan.nextHintCard?.instance_id || ""))
+        - Number(String(left.card?.instance_id || "") === String(fieldControlPlan.nextHintCard?.instance_id || ""))
       || cardStrength(right.card) - cardStrength(left.card));
   const bestNextHintRemoval = nextHintRemovalChoices[0] || null;
   const hasEnemyCharacters = enemyField.some((entry: any) => isCharacter(entry) && cardLifePoints(entry) > 0);
@@ -2100,8 +2101,8 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
         || Number(right.entry.removesHighLp) - Number(left.entry.removesHighLp)
         || right.entry.removalCount - left.entry.removalCount
         || right.entry.score - left.entry.score
-        || Number(String(right.card?.instance_id || "") === String(fieldControlPlan.nextHintAttacker?.card?.instance_id || ""))
-          - Number(String(left.card?.instance_id || "") === String(fieldControlPlan.nextHintAttacker?.card?.instance_id || ""))
+        || Number(String(right.card?.instance_id || "") === String(fieldControlPlan.nextHintCard?.instance_id || ""))
+          - Number(String(left.card?.instance_id || "") === String(fieldControlPlan.nextHintCard?.instance_id || ""))
         || cardStrength(right.card) - cardStrength(left.card))[0]?.card || null;
 
     // Event cards are legal after Next Hint too. The server exposes only event
