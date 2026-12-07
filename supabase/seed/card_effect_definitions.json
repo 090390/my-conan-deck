@@ -11795,6 +11795,11 @@
           "fact": "player.case_phase",
           "operator": "equals",
           "value": "solution"
+        },
+        {
+          "fact": "player.deck.count",
+          "operator": "greater_than_or_equal",
+          "value": 2
         }
       ],
       "steps": [
@@ -11815,7 +11820,7 @@
         {
           "op": "peek_top_cards",
           "count": 2,
-          "allowFewer": true,
+          "allowFewer": false,
           "saveAs": "top_two"
         },
         {
@@ -11856,8 +11861,8 @@
         },
         {
           "op": "select_cards",
-          "from": "both_fields",
-          "targetController": "any",
+          "from": "field",
+          "targetController": "self",
           "min": 0,
           "max": 1,
           "optional": true,
@@ -11872,7 +11877,7 @@
             "operator": "equals",
             "value": "ap"
           },
-          "prompt": "턴 종료 시까지 AP를 +2000할 캐릭터를 최대 1장 선택하세요."
+          "prompt": "자신의 현장에서 턴 종료 시까지 AP를 +2000할 캐릭터를 최대 1장 선택하세요."
         },
         {
           "op": "modify_stat",
@@ -11908,7 +11913,11 @@
         }
       ],
       "oncePerTurn": true,
-      "activationLabelKo": "손패와 덱 위 카드 2장 리무브 후 모드 선택"
+      "activationLabelKo": "손패와 덱 위 카드 2장 리무브 후 모드 선택",
+      "reviewNotes": {
+        "sourceText": "【解決編】【宣言】【ターン1】〚手札を1枚リムーブし、デッキのカードを上から2枚リムーブする〛：以下から1つ選んで行う。・キャラを1枚まで選び、ターン終了時までAP＋2000する。・自分の手札が2枚以下の場合、カードを1枚引く。",
+        "interpretation": "선언 시 자신의 손패 1장과 덱 위 2장을 각각 코스트로 리무브합니다. 덱이 2장 미만이면 선언할 수 없습니다. 코스트 지불 후 손패가 2장 이하이면 AP+2000 또는 1장 드로우 중 선택하고, 손패가 3장 이상이면 AP+2000만 선택할 수 있습니다. AP 상승 대상은 자신의 현장 캐릭터 최대 1장으로 한정하며 상대 현장 캐릭터는 선택할 수 없습니다."
+      }
     },
     {
       "effectId": "card-1121-field-watch-remove-level9-on-police-academy-enter",
