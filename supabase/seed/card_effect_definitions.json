@@ -7334,6 +7334,11 @@
           "fact": "entry.source.card_id",
           "value": "1170",
           "operator": "not_equals"
+        },
+        {
+          "fact": "entry.controller_is_source_controller",
+          "value": true,
+          "operator": "equals"
         }
       ],
       "oncePerTurn": true
