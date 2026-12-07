@@ -2563,6 +2563,28 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
           });
         }
 
+        // ID:0408 and ID:1170 remove/return an AP-capped character.
+        // The highest-AP legal target is the most valuable one to clear; status
+        // and LP are only tie-breakers, especially when every target is rested.
+        const preferHighestApRemovalEffects = new Set([
+          "card-0408-activated-reveal-mouri-ran-return-character",
+          "card-1170-on-enter-level5-blue-white-remove-ap8000",
+        ]);
+        if (preferHighestApRemovalEffects.has(String(pending.effect_id || ""))
+          && isFieldTargetSelection) {
+          targetOptions = [...targetOptions].sort((left: any, right: any) => {
+            const leftCard = left?.card || left;
+            const rightCard = right?.card || right;
+            const apDifference = cardAp(rightCard) - cardAp(leftCard);
+            if (apDifference !== 0) return apDifference;
+            const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
+            if (mrPriority !== 0) return mrPriority;
+            const lpDifference = cardLifePoints(rightCard) - cardLifePoints(leftCard);
+            if (lpDifference !== 0) return lpDifference;
+            return Number(isActive(rightCard)) - Number(isActive(leftCard));
+          });
+        }
+
         // ID:1249: choose only a friendly black sacrifice that can reach at
         // least one rested opponent, then restrict the follow-up to those
         // opponent characters. This keeps the optional cost and target aligned.
