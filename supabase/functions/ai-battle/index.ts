@@ -1074,6 +1074,17 @@ function buildFieldControlPlan(state: any, aiId: string) {
   const lowCostDeck = Boolean(state?.ai_deck_cost_profile?.low_cost_deck);
   const fileReserve = lowCostDeck ? 4 : 6;
   const opponentThreat = getOpponentNextTurnThreat(state, aiId);
+  const ownCaseKey = String(ownBoard?.event_key || ownBoard?.event_rule_code || "")
+    .toUpperCase().replace(/[^A-Z0-9]/gu, "");
+  const isConanVsKid = ["B11098", "B11098P", "1261"].includes(ownCaseKey)
+    || String(ownBoard?.event_rule_code || "") === "conan_vs_kid_1261";
+  const isCulpritsCrime = ["B09107", "B09107P", "1046"].includes(ownCaseKey)
+    || String(ownBoard?.event_rule_code || "") === "culprits_1046";
+  const solveThreshold = isConanVsKid
+    ? (state?.first_player_user_id === aiId ? 8 : 7)
+    : (state?.first_player_user_id === aiId ? 7 : 6);
+  const ownEvidence = Math.max(0, Number(ownBoard?.evidence_count || 0));
+
   const nextHintCandidates = hand.filter((card: any) => isCharacter(card)
     && cardCost(card) <= level + 1 && characterCount < 5)
     .map((card: any) => ({
@@ -1098,17 +1109,6 @@ function buildFieldControlPlan(state: any, aiId: string) {
       || urgentFieldRemovalByNextHint
       || nextHintWinAvailable)
   ));
-
-  const ownCaseKey = String(ownBoard?.event_key || ownBoard?.event_rule_code || "")
-    .toUpperCase().replace(/[^A-Z0-9]/gu, "");
-  const isConanVsKid = ["B11098", "B11098P", "1261"].includes(ownCaseKey)
-    || String(ownBoard?.event_rule_code || "") === "conan_vs_kid_1261";
-  const isCulpritsCrime = ["B09107", "B09107P", "1046"].includes(ownCaseKey)
-    || String(ownBoard?.event_rule_code || "") === "culprits_1046";
-  const solveThreshold = isConanVsKid
-    ? (state?.first_player_user_id === aiId ? 8 : 7)
-    : (state?.first_player_user_id === aiId ? 7 : 6);
-  const ownEvidence = Math.max(0, Number(ownBoard?.evidence_count || 0));
 
   let nextHintCard: any = null;
   let nextHintRemovalIds = new Set<string>();
