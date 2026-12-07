@@ -273,6 +273,53 @@ function isVodkaWorker(card: any): boolean {
   return matchesInternalCardId(card, "0365") || matchesInternalCardId(card, "0603");
 }
 
+function getHidemiShukichiAraideSequence(
+  hand: any[],
+  ownField: any[],
+  removeArea: any[],
+  ownBoard: any,
+  partnerColorValue: unknown,
+) {
+  const partnerColor = normalizedColor(partnerColorValue);
+  const fileCount = Math.max(0, Number(ownBoard?.file_count || 0));
+  const ownCharacterCount = ownField.filter((card: any) => isCharacter(card)).length;
+  const hidemiInHand = hand.find((card: any) => matchesInternalCardId(card, "0798")) || null;
+  const hidemiOnField = ownField.some((card: any) => matchesInternalCardId(card, "0798"));
+  const shukichiInRemove = removeArea.some((card: any) =>
+    matchesInternalCardId(card, "0797")
+    && isCharacter(card)
+    && normalizedColor(card?.color || card?.color_key || card?.colorKo || card?.color_ja) === "red"
+  );
+  const araideInRemove = removeArea.some((card: any) =>
+    matchesInternalCardId(card, "0799")
+    && isCharacter(card)
+    && normalizedColor(card?.color || card?.color_key || card?.colorKo || card?.color_ja) === "red"
+  );
+  const piecesReady = partnerColor === "red"
+    && fileCount >= 8
+    && shukichiInRemove
+    && araideInRemove;
+
+  return {
+    hidemiInHand,
+    hidemiOnField,
+    shukichiInRemove,
+    araideInRemove,
+    piecesReady,
+    // Hidemi is played from hand; its FILE8 effect and Shukichi's entry
+    // effect each need one additional hand card.
+    canStart: piecesReady
+      && Boolean(hidemiInHand)
+      && hand.length >= 3
+      && ownCharacterCount <= 3,
+    // Keep Hidemi's FILE8 revival ahead of Next Hint and same-turn attacks.
+    canContinue: piecesReady
+      && hidemiOnField
+      && hand.length >= 2
+      && ownCharacterCount < 5,
+  };
+}
+
 function isRestedCharacter(card: any): boolean {
   const status = String(card?.status || (card?.rested ? "rested" : "active")).toLowerCase();
   return Boolean(card?.rested) || ["rested", "sleep", "slumber", "sleeping", "슬립"].includes(status);
@@ -1546,7 +1593,7 @@ function findPendingSelectionStep(definition: any, pending: any): any | null {
   return selections.length === 1 ? selections[0] : null;
 }
 
-function chooseActivatedAbility(state: any, aiId: string, threatOnly = false) {
+function chooseActivatedAbility(state: any, aiId: string, threatOnly = false, preferredEffectIds: string[] = []) {
   const activations = Array.isArray(state?.ai_card_effect_activations) ? state.ai_card_effect_activations : [];
   if (!activations.length) return null;
   const boards = Array.isArray(state?.boards) ? state.boards : [];
@@ -1573,6 +1620,9 @@ function chooseActivatedAbility(state: any, aiId: string, threatOnly = false) {
 
   for (const ability of activations) {
     const sourceId = String(ability?.source_instance_id || "");
+    const abilityIdForPriority = String(ability?.effect_id || "");
+    const preferredEffectIndex = preferredEffectIds.indexOf(abilityIdForPriority);
+    if (preferredEffectIds.length > 0 && preferredEffectIndex < 0) continue;
     const definition = ability?.definition;
     if (!definition || !Array.isArray(definition.steps)) continue;
     // Case abilities use synthetic sources, so preflight every mandatory,
@@ -1891,7 +1941,11 @@ function chooseActivatedAbility(state: any, aiId: string, threatOnly = false) {
       && workerGrantTargets.some((card: any) =>
         String(card?.instance_id || "") === String(preferredGrantTarget?.instance_id || ""));
     const comboPreparationBonus = canPrepareCard1256Combo ? 900 : 0;
-    const actionScore = utilityScore + threatScore * 2 + comboPreparationBonus;
+    // Keep narrow card-combo priorities while retaining the normal legality checks.
+    const preferredEffectBonus = preferredEffectIndex >= 0
+      ? (preferredEffectIds.length - preferredEffectIndex) * 10000
+      : 0;
+    const actionScore = utilityScore + threatScore * 2 + comboPreparationBonus + preferredEffectBonus;
     if (actionScore > bestActionScore) {
       bestDecision = candidate;
       bestActionScore = actionScore;
@@ -2110,6 +2164,7 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
   const enemyField = Array.isArray(opponent.field_cards) ? opponent.field_cards : [];
   const removeArea = Array.isArray(state?.my_remove_cards) ? state.my_remove_cards : [];
   const partnerColor = normalizedColor(state.ai_partner_color || me.partner_color || "");
+  const hidemiSequence = getHidemiShukichiAraideSequence(hand, field, removeArea, me, partnerColor);
   const opponentThreat = getOpponentNextTurnThreat(state, aiId);
   const opponentEvidenceCount = Math.max(0, Number(opponent?.evidence_count || 0));
   const activeAttackers = field.filter((card: any) => isCharacter(card) && isActive(card)
@@ -2257,6 +2312,20 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
     }
   }
 
+  if (hidemiSequence.canContinue) {
+    const hidemiSequenceAbility = chooseActivatedAbility(state, aiId, false, [
+      "card-0798-activated-revive-red-from-remove-file8",
+      "card-0798-activated-remove-level8-hand-two",
+    ]);
+    if (hidemiSequenceAbility) return hidemiSequenceAbility;
+  }
+
+  if (me.next_hint_pending && hidemiSequence.canStart
+    && hidemiSequence.hidemiInHand
+    && cardCost(hidemiSequence.hidemiInHand) <= level + 1) {
+    return { action: "next_hint", payload: { instance_id: hidemiSequence.hidemiInHand.instance_id } };
+  }
+
   if (me.next_hint_pending) {
     // Use the exact character instance evaluated by the shared field-control
     // planner so earlier removal choices and the eventual Charge contact remain aligned.
@@ -2321,6 +2390,11 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
     return nextCard
       ? { action: "next_hint", payload: { instance_id: nextCard.instance_id } }
       : { action: "cancel_next_hint" };
+  }
+
+  if (!basePlayed && hidemiSequence.canStart && hidemiSequence.hidemiInHand
+    && cardCost(hidemiSequence.hidemiInHand) <= level) {
+    return { action: "play_character", payload: { instance_id: hidemiSequence.hidemiInHand.instance_id } };
   }
 
   const canAssist = !me.partner_rested && !me.partner_assist_used && Boolean(me.partner_key);
@@ -2951,8 +3025,13 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
         const isReviveSelection = String(pending.effect_id || "") === "card-0797-on-enter-revive-red-level5"
           && options.some((option: any) => String(option?.zone || "") === "remove_area");
         if (isReviveSelection) {
-          targetOptions = [...targetOptions].sort((left: any, right: any) =>
-            cardStrength(right?.card || right) - cardStrength(left?.card || left));
+          targetOptions = [...targetOptions].sort((left: any, right: any) => {
+            const leftCard = left?.card || left;
+            const rightCard = right?.card || right;
+            const araidePriority = Number(matchesInternalCardId(rightCard, "0799"))
+              - Number(matchesInternalCardId(leftCard, "0799"));
+            return araidePriority || cardStrength(rightCard) - cardStrength(leftCard);
+          });
         }
         const currentSelectionVariable = String(pendingSelectionStep?.saveAs || threatSelectionStep?.saveAs || "");
         const removesSelectedFieldCards = Boolean(currentSelectionVariable)
@@ -2974,6 +3053,24 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             getPendingSelectionMax(pending, targetOptions),
             String(pendingSelectionStep?.from || threatSelectionStep?.from || ""),
           );
+        }
+
+        const optionCardForCombo = (option: any) => option?.card || option;
+        const prioritizeComboCard = (optionsToSort: any[], internalId: string) => {
+          return [...optionsToSort].sort((left: any, right: any) =>
+            Number(matchesInternalCardId(optionCardForCombo(right), internalId))
+              - Number(matchesInternalCardId(optionCardForCombo(left), internalId))
+          );
+        };
+        if (String(pending.effect_id || "") === "card-0798-activated-revive-red-from-remove-file8"
+          && String(pendingSelectionStep?.saveAs || "") === "deployment"
+          && options.some((option: any) => String(option?.zone || "") === "remove_area")) {
+          targetOptions = prioritizeComboCard(targetOptions, "0797");
+        }
+        if (String(pending.effect_id || "") === "card-0799-on-enter-hand-two-red-level7-charge"
+          && String(pendingSelectionStep?.saveAs || "") === "target"
+          && isFieldTargetSelection) {
+          targetOptions = prioritizeComboCard(targetOptions, "0797");
         }
 
         // ID:1249: choose only a friendly black sacrifice that can reach at
@@ -3031,9 +3128,13 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             String(option?.owner_user_id || option?.card?.owner_user_id || "") === String(battle.ai_user_id)
             && String(option?.zone || "field") === "field"
             && String(option?.instance_id || option?.card?.instance_id || "") !== String(pending.source_instance_id || "")
-          ).sort((left: any, right: any) =>
-            cardStrength(left?.card || left) - cardStrength(right?.card || right)
-          );
+          ).sort((left: any, right: any) => {
+            const leftCard = left?.card || left;
+            const rightCard = right?.card || right;
+            const protectHidemi = Number(matchesInternalCardId(leftCard, "0798"))
+              - Number(matchesInternalCardId(rightCard, "0798"));
+            return protectHidemi || cardStrength(leftCard) - cardStrength(rightCard);
+          });
         }
         if (opponentThreat.urgent && threatSelectionKind) {
           if (threatSelectionKind === "evidence_remove") {
