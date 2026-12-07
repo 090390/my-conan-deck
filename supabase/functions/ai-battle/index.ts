@@ -2931,16 +2931,23 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             const serialized = JSON.stringify(card || {});
             return /リムーブエリア|リムーブされた時|リムーブエリアにある|リムーブエリアから|リムーブした時|リムーブされた場合|리무브\s*에이리어|리무브된\s*때|리무브되었을\s*때|리무브되면|리무브될\s*때/iu.test(serialized);
           };
-          targetOptions = [...targetOptions].sort((left: any, right: any) => {
+          const plannedOrder = sortRemovalTargetsForFollowUp(
+            targetOptions, state, battle.ai_user_id,
+            Math.max(1, Number(pending.max || 1)), "opponent_field",
+          );
+          const plannedRank = new Map(plannedOrder.map((option: any, index: number) => [
+            String(option?.instance_id || option?.card?.instance_id || ""), index,
+          ]));
+          targetOptions = [...plannedOrder].sort((left: any, right: any) => {
             const leftCard = left?.card || left;
             const rightCard = right?.card || right;
+            const leftRank = plannedRank.get(String(left?.instance_id || leftCard?.instance_id || "")) ?? Number.MAX_SAFE_INTEGER;
+            const rightRank = plannedRank.get(String(right?.instance_id || rightCard?.instance_id || "")) ?? Number.MAX_SAFE_INTEGER;
+            if (leftRank !== rightRank) return leftRank - rightRank;
             const removeAreaPriority = Number(hasRemoveAreaSynergy(rightCard)) - Number(hasRemoveAreaSynergy(leftCard));
             if (removeAreaPriority !== 0) return removeAreaPriority;
-            const activePriority = Number(isActive(rightCard)) - Number(isActive(leftCard));
-            if (activePriority !== 0) return activePriority;
-            const apDifference = cardAp(rightCard) - cardAp(leftCard);
-            if (apDifference !== 0) return apDifference;
-            return cardCost(rightCard) - cardCost(leftCard);
+            return cardAp(rightCard) - cardAp(leftCard)
+              || cardLifePoints(rightCard) - cardLifePoints(leftCard);
           });
         }
 
