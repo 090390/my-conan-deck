@@ -2320,6 +2320,19 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
     if (hidemiSequenceAbility) return hidemiSequenceAbility;
   }
 
+  // After Shukichi and Araide have left the remove area, keep Hidemi's
+  // once-per-turn level-8 removal ahead of ordinary contacts. Its printed
+  // ability remains usable even after FILE8 has rested Hidemi.
+  const canUseHidemiRemoval = field.some((card: any) => matchesInternalCardId(card, "0798"))
+    && hand.length <= 2
+    && enemyField.some((card: any) => isCharacter(card) && cardCost(card) <= 8);
+  if (canUseHidemiRemoval) {
+    const hidemiRemoval = chooseActivatedAbility(state, aiId, false, [
+      "card-0798-activated-remove-level8-hand-two",
+    ]);
+    if (hidemiRemoval) return hidemiRemoval;
+  }
+
   if (me.next_hint_pending && hidemiSequence.canStart
     && hidemiSequence.hidemiInHand
     && cardCost(hidemiSequence.hidemiInHand) <= level + 1) {
