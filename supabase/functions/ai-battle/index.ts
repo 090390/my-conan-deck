@@ -1165,6 +1165,37 @@ function buildFieldControlPlan(state: any, aiId: string) {
   };
 }
 
+function matchPlannedAttackTargets(
+  attackers: AiPlannedAttacker[],
+  targets: any[],
+  context: any,
+): Set<string> {
+  const targetList = (Array.isArray(targets) ? targets : [])
+    .filter((target: any) => isCharacter(target))
+    .sort((left: any, right: any) =>
+      cardLifePoints(right) - cardLifePoints(left)
+      || cardAp(right) - cardAp(left));
+  const matchedByTarget = new Map<string, number>();
+
+  const assign = (attackerIndex: number, visited: Set<string>): boolean => {
+    for (const target of targetList) {
+      const targetId = String(target?.instance_id || "");
+      if (!targetId || visited.has(targetId)
+        || !canAiContactTarget(attackers[attackerIndex], target, context)) continue;
+      visited.add(targetId);
+      const previousAttacker = matchedByTarget.get(targetId);
+      if (previousAttacker === undefined || assign(previousAttacker, visited)) {
+        matchedByTarget.set(targetId, attackerIndex);
+        return true;
+      }
+    }
+    return false;
+  };
+
+  attackers.forEach((_: any, index: number) => assign(index, new Set<string>()));
+  return new Set(matchedByTarget.keys());
+}
+
 function sortRemovalTargetsForFollowUp(
   options: any[],
   state: any,
@@ -1191,8 +1222,7 @@ function sortRemovalTargetsForFollowUp(
     });
   }
   const plan = buildFieldControlPlan(state, aiId);
-  const enemyCharacters = plan.enemyField.filter((card: any) =>
-    isCharacter(card) && cardLifePoints(card) > 0);
+  const enemyCharacters = plan.enemyField.filter((card: any) => isCharacter(card));
   if (!enemyCharacters.length) return [...options];
 
   const enemyIds = new Set(enemyCharacters.map((card: any) => String(card?.instance_id || "")));
@@ -1208,8 +1238,11 @@ function sortRemovalTargetsForFollowUp(
     removalEligibleIds.add(id);
   }
 
+  const assignedAttackIds = matchPlannedAttackTargets(
+    plan.attackers, enemyCharacters, plan.context,
+  );
   const futureHandledIds = new Set<string>([
-    ...plan.attackableIds,
+    ...assignedAttackIds,
     ...(includeNextHintEffectRemovals ? plan.nextHintRemovalIds : []),
   ]);
   const everyTargetCanBeHandled = enemyCharacters.every((card: any) => {
