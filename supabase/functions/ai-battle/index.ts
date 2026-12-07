@@ -1064,6 +1064,7 @@ function previewNextHintEventRemovalIds(
     const removesThisSelection = steps.some((effectStep: any) =>
       effectStep?.op === "move_cards"
       && effectStepReferencesVariable(effectStep, variable)
+      && !JSON.stringify(effectStep?.when || {}).includes("vars.")
       && ["remove_area", "deck_bottom", "hand"].includes(String(effectStep?.to || "")));
     if (!removesThisSelection) continue;
 
@@ -1256,11 +1257,14 @@ function buildFieldControlPlan(state: any, aiId: string) {
         right.score - left.score || cardCost(left.card) - cardCost(right.card))[0];
     const eventThreshold = nextHintCard ? Math.max(5, cardStrength(nextHintCard) / 250) : 1.5;
     if (nextHintEvent && nextHintEvent.score >= eventThreshold) {
-      const selectedEventCandidate = eventCandidates.find((candidate: any) =>
+      const selectedEventCandidates = eventCandidates.filter((candidate: any) =>
         String(candidate?.source_instance_id || "") === String(nextHintEvent.card?.instance_id || ""));
-      nextHintRemovalIds = previewNextHintEventRemovalIds(
-        selectedEventCandidate?.definition, state, aiId,
-      );
+      nextHintRemovalIds = new Set<string>();
+      for (const candidate of selectedEventCandidates) {
+        for (const id of previewNextHintEventRemovalIds(candidate?.definition, state, aiId)) {
+          nextHintRemovalIds.add(id);
+        }
+      }
       nextHintAttacker = null;
     }
   }
