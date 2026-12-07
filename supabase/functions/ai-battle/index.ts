@@ -953,24 +953,11 @@ function scoreFieldEntryRemoval(
         available = (Array.isArray(state?.my_remove_cards) ? state.my_remove_cards : [])
           .map((entry: any) => ({ ...entry, controller: "self", owner_user_id: aiId }));
       }
-      const valid = available.filter((entry: any) => matchesDslFilter(entry, step?.filter))
-        .sort((left: any, right: any) => {
-          if (!["opponent_field", "both_fields"].includes(from)) return 0;
-          const leftOpponent = String(left?.controller || "") === "opponent";
-          const rightOpponent = String(right?.controller || "") === "opponent";
-          const opponentPriority = Number(rightOpponent) - Number(leftOpponent);
-          if (opponentPriority !== 0) return opponentPriority;
-          const mrPriority = Number(isMrOrMrp(right)) - Number(isMrOrMrp(left));
-          if (mrPriority !== 0) return mrPriority;
-          const lpPriority = cardLifePoints(right) - cardLifePoints(left);
-          if (lpPriority !== 0) return lpPriority;
-          const activePriority = Number(isActive(right)) - Number(isActive(left));
-          if (activePriority !== 0) return activePriority;
-          return cardAp(right) - cardAp(left);
-        });
+      const valid = available.filter((entry: any) => matchesDslFilter(entry, step?.filter));
       const max = step?.max === "all" ? valid.length
         : Math.max(0, Number(step?.max ?? Math.max(1, Number(step?.min ?? 1))));
-      const targets = valid.slice(0, max);
+      const targets = sortRemovalTargetsForFollowUp(valid, state, aiId, max, from)
+        .slice(0, max);
       selections.push({ step, targets });
 
       const variable = String(step?.saveAs || "");
@@ -1016,6 +1003,242 @@ function scoreFieldEntryRemoval(
     }
   }
   return best;
+}
+
+
+type AiPlannedAttacker = {
+  card: any;
+  source: "field" | "next_hint";
+  allowActive: boolean;
+};
+
+function canAiContactTarget(attacker: AiPlannedAttacker, target: any, context: any): boolean {
+  const source = attacker?.card || {};
+  if (!isCharacter(target) || (isActive(target) && !attacker.allowActive)) return false;
+
+  const attackerAp = cardAp(source);
+  const targetAp = cardAp(target);
+  if (attackerAp >= targetAp) return true;
+
+  // Matsuda's contact ability can bridge an AP gap with a hand discard.
+  if (matchesInternalCardId(source, "0938")
+    && Array.isArray(context?.hand) && context.hand.length > 0
+    && attackerAp + 3000 >= targetAp) return true;
+
+  const hand = Array.isArray(context?.hand) ? context.hand : [];
+  return hand.some((cutin: any) => {
+    const bonus = cardCutInBonusForSubject(
+      cutin, source, true, context?.partnerColor, context?.ownField,
+      context?.removeArea, context?.eventKey, hand,
+    );
+    return bonus > 0 && attackerAp + bonus >= targetAp;
+  });
+}
+
+function buildFieldControlPlan(state: any, aiId: string) {
+  const boards = Array.isArray(state?.boards) ? state.boards : [];
+  const ownBoard = boards.find((board: any) => String(board?.user_id || "") === String(aiId));
+  const enemyBoard = boards.find((board: any) => String(board?.user_id || "") !== String(aiId));
+  const ownField = Array.isArray(ownBoard?.field_cards) ? ownBoard.field_cards : [];
+  const enemyField = Array.isArray(enemyBoard?.field_cards) ? enemyBoard.field_cards : [];
+  const hand = Array.isArray(state?.my_hand) ? state.my_hand : [];
+  const removeArea = Array.isArray(state?.my_remove_cards) ? state.my_remove_cards : [];
+  const partnerColor = normalizedColor(state?.ai_partner_color || ownBoard?.partner_color || "");
+  const eventKey = String(ownBoard?.event_key || ownBoard?.event_rule_code || "");
+  const context = { ownField, hand, removeArea, partnerColor, eventKey };
+
+  const hasBondHiromitsu = ownField.some((card: any) => matchesCardName(card, "모로후시 히로미츠"));
+  const allowActiveContact = (card: any) =>
+    matchesInternalCardId(card, "0938")
+    || (matchesInternalCardId(card, "1123") && hasBondHiromitsu);
+  const currentAttackers: AiPlannedAttacker[] = ownField
+    .filter((card: any) => isCharacter(card) && isActive(card)
+      && (!Boolean(card?.summoned_this_turn) || hasCharge(card))
+      && !hasCaseOnlyCharge(card))
+    .map((card: any) => ({
+      card,
+      source: "field",
+      allowActive: allowActiveContact(card),
+    }));
+
+  const characterCount = ownField.filter((card: any) => isCharacter(card)).length;
+  const fileCount = Math.max(0, Number(ownBoard?.file_count || 0));
+  const level = fileCount + (ownBoard?.partner_assist_used ? 1 : 0);
+  const basePlayed = Boolean(ownBoard?.base_card_played_this_turn
+    || ownBoard?.base_character_played_this_turn
+    || ownBoard?.character_played_this_turn);
+  const isSolution = String(ownBoard?.case_phase || "").toLowerCase() === "solution";
+  const lowCostDeck = Boolean(state?.ai_deck_cost_profile?.low_cost_deck);
+  const fileReserve = lowCostDeck ? 4 : 6;
+  const opponentThreat = getOpponentNextTurnThreat(state, aiId);
+  const canUseNextHint = Boolean(ownBoard?.next_hint_pending || (
+    basePlayed
+    && !ownBoard?.next_hint_used
+    && isSolution
+    && characterCount < 5
+    && fileCount >= 2
+    && (fileCount - 1 >= fileReserve || opponentThreat.urgent)
+  ));
+
+  let nextHintAttacker: AiPlannedAttacker | null = null;
+  if (canUseNextHint && characterCount < 5) {
+    const candidates = hand.filter((card: any) => isCharacter(card)
+      && hasCharge(card)
+      && !hasCaseOnlyCharge(card)
+      && cardCost(card) <= level + 1);
+    const ranked = candidates.map((card: any) => {
+      const profile: AiPlannedAttacker = {
+        card,
+        source: "next_hint",
+        allowActive: allowActiveContact(card),
+      };
+      const reachable = enemyField.filter((target: any) =>
+        canAiContactTarget(profile, target, context));
+      return {
+        profile,
+        reachableCount: reachable.length,
+        reachableLp: reachable.reduce((sum: number, target: any) => sum + cardLifePoints(target), 0),
+        strongestReachableAp: reachable.reduce((best: number, target: any) => Math.max(best, cardAp(target)), 0),
+      };
+    }).filter((entry: any) => entry.reachableCount > 0)
+      .sort((left: any, right: any) =>
+        right.reachableLp - left.reachableLp
+        || right.reachableCount - left.reachableCount
+        || right.strongestReachableAp - left.strongestReachableAp
+        || cardAp(right.profile.card) - cardAp(left.profile.card)
+        || cardStrength(right.profile.card) - cardStrength(left.profile.card));
+    nextHintAttacker = ranked[0]?.profile || null;
+  }
+
+  const attackers = nextHintAttacker
+    ? [...currentAttackers, nextHintAttacker]
+    : currentAttackers;
+  const attackableIds = new Set(
+    enemyField.filter((target: any) => attackers.some((attacker: AiPlannedAttacker) =>
+      canAiContactTarget(attacker, target, context)))
+      .map((target: any) => String(target?.instance_id || ""))
+      .filter(Boolean),
+  );
+
+  return {
+    ownBoard,
+    enemyBoard,
+    ownField,
+    enemyField,
+    hand,
+    context,
+    attackers,
+    currentAttackers,
+    nextHintAttacker,
+    attackableIds,
+  };
+}
+
+function sortRemovalTargetsForFollowUp(
+  options: any[],
+  state: any,
+  aiId: string,
+  maxSelections = 1,
+  from = "",
+): any[] {
+  if (!Array.isArray(options) || options.length < 2) return Array.isArray(options) ? [...options] : [];
+  const plan = buildFieldControlPlan(state, aiId);
+  const enemyCharacters = plan.enemyField.filter((card: any) =>
+    isCharacter(card) && cardLifePoints(card) > 0);
+  if (!enemyCharacters.length) return [...options];
+
+  const enemyIds = new Set(enemyCharacters.map((card: any) => String(card?.instance_id || "")));
+  const removalEligibleIds = new Set<string>();
+  for (const option of options) {
+    const card = option?.card || option;
+    const id = String(option?.instance_id || card?.instance_id || "");
+    if (!id || !enemyIds.has(id)) continue;
+    const owner = String(option?.owner_user_id || card?.owner_user_id || "");
+    const controller = String(option?.controller || card?.controller || "");
+    if (owner && owner === String(aiId)) continue;
+    if (controller === "self") continue;
+    removalEligibleIds.add(id);
+  }
+
+  const attackSlots = Math.min(plan.attackers.length, plan.attackableIds.size);
+  const everyTargetCanBeHandled = enemyCharacters.every((card: any) => {
+    const id = String(card?.instance_id || "");
+    return plan.attackableIds.has(id) || removalEligibleIds.has(id);
+  });
+  const canClearWholeField = everyTargetCanBeHandled
+    && enemyCharacters.length <= Math.max(0, maxSelections) + attackSlots;
+
+  const isOpponentOption = (option: any) => {
+    const card = option?.card || option;
+    const owner = String(option?.owner_user_id || card?.owner_user_id || "");
+    const controller = String(option?.controller || card?.controller || "");
+    if (owner) return owner !== String(aiId);
+    if (controller) return controller === "opponent";
+    return !["field", "own_field", "self_field"].includes(String(from || ""));
+  };
+
+  return [...options].sort((left: any, right: any) => {
+    const leftCard = left?.card || left;
+    const rightCard = right?.card || right;
+    if (["opponent_field", "both_fields"].includes(String(from || ""))) {
+      const opponentPriority = Number(isOpponentOption(right)) - Number(isOpponentOption(left));
+      if (opponentPriority !== 0) return opponentPriority;
+    }
+
+    const leftId = String(left?.instance_id || leftCard?.instance_id || "");
+    const rightId = String(right?.instance_id || rightCard?.instance_id || "");
+    const leftAttackable = plan.attackableIds.has(leftId);
+    const rightAttackable = plan.attackableIds.has(rightId);
+
+    if (canClearWholeField) {
+      // When the combined removal + available contacts can clear the whole field,
+      // spend removal effects on targets the planned attackers cannot reach.
+      const coveragePriority = Number(leftAttackable) - Number(rightAttackable);
+      if (coveragePriority !== 0) return coveragePriority;
+      const apDifference = cardAp(rightCard) - cardAp(leftCard);
+      if (apDifference !== 0) return apDifference;
+      const lpDifference = cardLifePoints(rightCard) - cardLifePoints(leftCard);
+      if (lpDifference !== 0) return lpDifference;
+    } else {
+      // When a full clear is impossible, remove the highest-LP threats first.
+      const lpDifference = cardLifePoints(rightCard) - cardLifePoints(leftCard);
+      if (lpDifference !== 0) return lpDifference;
+      const apDifference = cardAp(rightCard) - cardAp(leftCard);
+      if (apDifference !== 0) return apDifference;
+      const coveragePriority = Number(leftAttackable) - Number(rightAttackable);
+      if (coveragePriority !== 0) return coveragePriority;
+    }
+
+    const activePriority = Number(isActive(rightCard)) - Number(isActive(leftCard));
+    if (activePriority !== 0) return activePriority;
+    const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
+    if (mrPriority !== 0) return mrPriority;
+    return cardStrength(rightCard) - cardStrength(leftCard);
+  });
+}
+
+function selectBestContactPair(
+  attackers: AiPlannedAttacker[],
+  targets: any[],
+  state: any,
+  aiId: string,
+): { attacker: any; target: any } | null {
+  if (!Array.isArray(attackers) || !attackers.length || !Array.isArray(targets) || !targets.length) return null;
+  const plan = buildFieldControlPlan(state, aiId);
+  const pairs: Array<{ attacker: AiPlannedAttacker; target: any }> = [];
+  for (const target of targets.filter((card: any) => isCharacter(card))) {
+    for (const attacker of attackers) {
+      if (canAiContactTarget(attacker, target, plan.context)) pairs.push({ attacker, target });
+    }
+  }
+  pairs.sort((left: any, right: any) =>
+    cardLifePoints(right.target) - cardLifePoints(left.target)
+    || cardAp(right.target) - cardAp(left.target)
+    || Number(isMrOrMrp(right.target)) - Number(isMrOrMrp(left.target))
+    || cardAp(left.attacker.card) - cardAp(right.attacker.card)
+    || cardStrength(left.attacker.card) - cardStrength(right.attacker.card));
+  if (!pairs.length) return null;
+  return { attacker: pairs[0].attacker.card, target: pairs[0].target };
 }
 
 function scoreThreatMitigation(definition: any, ownField: any[], enemyField: any[], threat: any): number {
