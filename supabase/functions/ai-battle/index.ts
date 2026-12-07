@@ -2077,7 +2077,7 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
     && cardCost(card) <= level + 1 && characterCount < 5)
     .map((card: any) => ({
       card,
-      result: scoreFieldEntryRemoval(card, state, aiId, "next_hint"),
+      result: scoreFieldEntryRemoval(card, state, aiId, "next_hint", true),
     }))
     .filter((entry: any) => entry.result.score > 0)
     .sort((left: any, right: any) =>
@@ -2198,7 +2198,7 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
       && cardCost(card) <= level + 1 && characterCount < 5)
       .map((card: any) => ({
         card,
-        entry: scoreFieldEntryRemoval(card, state, aiId, "next_hint"),
+        entry: scoreFieldEntryRemoval(card, state, aiId, "next_hint", true),
         winsNow: isSolution && !culpritsCrimeCase && hasSwift(card)
           && ownEvidenceNow + cardLifePoints(card) >= ownSolveThreshold,
       }))
