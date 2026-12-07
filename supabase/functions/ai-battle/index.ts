@@ -2168,12 +2168,15 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
   }
 
   if (me.next_hint_pending) {
-    const nextCard = hand.filter((card: any) => isCharacter(card)
+    // Use the exact character instance evaluated by the shared field-control
+    // planner so earlier removal choices and the eventual Charge contact remain aligned.
+    // Fall back only when the planner found no legal character.
+    const nextCard = fieldControlPlan.nextHintCard || hand.filter((card: any) => isCharacter(card)
       && cardCost(card) <= level + 1 && characterCount < 5)
       .map((card: any) => ({
         card,
         entry: scoreFieldEntryRemoval(card, state, aiId, "next_hint"),
-        winsNow: isSolution && !culpritsCrimeWinCase && hasSwift(card)
+        winsNow: isSolution && !culpritsCrimeCase && hasSwift(card)
           && ownEvidenceNow + cardLifePoints(card) >= ownSolveThreshold,
       }))
       .sort((left: any, right: any) =>
@@ -2182,8 +2185,6 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
         || Number(right.entry.removesHighLp) - Number(left.entry.removesHighLp)
         || right.entry.removalCount - left.entry.removalCount
         || right.entry.score - left.entry.score
-        || Number(String(right.card?.instance_id || "") === String(fieldControlPlan.nextHintCard?.instance_id || ""))
-          - Number(String(left.card?.instance_id || "") === String(fieldControlPlan.nextHintCard?.instance_id || ""))
         || cardStrength(right.card) - cardStrength(left.card))[0]?.card || null;
 
     // Event cards are legal after Next Hint too. The server exposes only event
