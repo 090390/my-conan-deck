@@ -1074,13 +1074,29 @@ function buildFieldControlPlan(state: any, aiId: string) {
   const lowCostDeck = Boolean(state?.ai_deck_cost_profile?.low_cost_deck);
   const fileReserve = lowCostDeck ? 4 : 6;
   const opponentThreat = getOpponentNextTurnThreat(state, aiId);
+  const nextHintCandidates = hand.filter((card: any) => isCharacter(card)
+    && cardCost(card) <= level + 1 && characterCount < 5)
+    .map((card: any) => ({
+      card,
+      entry: scoreFieldEntryRemoval(card, state, aiId, "next_hint", true),
+    }));
+  const nextHintWinAvailable = isSolution && !isCulpritsCrime
+    && nextHintCandidates.some(({ card }: any) => hasSwift(card)
+      && ownEvidence + cardLifePoints(card) >= solveThreshold);
+  const hasEnemyCharacter = enemyField.some((card: any) =>
+    isCharacter(card) && cardLifePoints(card) > 0);
+  const urgentFieldRemovalByNextHint = hasEnemyCharacter
+    && nextHintCandidates.some(({ entry }: any) => entry.score > 0);
   const canUseNextHint = Boolean(ownBoard?.next_hint_pending || (
     basePlayed
     && !ownBoard?.next_hint_used
     && isSolution
     && characterCount < 5
     && fileCount >= 2
-    && (fileCount - 1 >= fileReserve || opponentThreat.urgent)
+    && (fileCount - 1 >= fileReserve
+      || opponentThreat.urgent
+      || urgentFieldRemovalByNextHint
+      || nextHintWinAvailable)
   ));
 
   const ownCaseKey = String(ownBoard?.event_key || ownBoard?.event_rule_code || "")
@@ -1098,10 +1114,7 @@ function buildFieldControlPlan(state: any, aiId: string) {
   let nextHintRemovalIds = new Set<string>();
   let nextHintAttacker: AiPlannedAttacker | null = null;
   if (canUseNextHint && characterCount < 5) {
-    const candidates = hand.filter((card: any) => isCharacter(card)
-      && cardCost(card) <= level + 1);
-    const ranked = candidates.map((card: any) => {
-      const entry = scoreFieldEntryRemoval(card, state, aiId, "next_hint", true);
+    const ranked = nextHintCandidates.map(({ card, entry }: any) => {
       const winsNow = isSolution && !isCulpritsCrime && hasSwift(card)
         && ownEvidence + cardLifePoints(card) >= solveThreshold;
       const profile: AiPlannedAttacker | null = hasCharge(card) && !hasCaseOnlyCharge(card)
