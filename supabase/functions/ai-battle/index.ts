@@ -2212,72 +2212,46 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
   // but only use it here when the Matsuda card itself is a newly played Charge attacker.
   const newlyPlayedChargeMatsuda = newlyPlayedChargeCharacterAttackers
     .find((card: any) => matchesInternalCardId(card, "0938"));
-  const newlyPlayedChargeActiveTarget = enemyField
-    .filter((card: any) => isCharacter(card) && isActive(card) && cardCost(card) >= 7)
-    .sort((a: any, b: any) =>
-      Number(isMrOrMrp(b)) - Number(isMrOrMrp(a))
-      || cardLifePoints(b) - cardLifePoints(a)
-      || cardAp(a) - cardAp(b))[0];
-  if (newlyPlayedChargeMatsuda && newlyPlayedChargeActiveTarget) {
-    const attackerAp = cardAp(newlyPlayedChargeMatsuda);
-    const targetAp = cardAp(newlyPlayedChargeActiveTarget);
-    const canWinWithoutCost = attackerAp >= targetAp;
-    const canWinByD11007 = hand.length > 0 && attackerAp < targetAp && attackerAp + 3000 >= targetAp;
-    const canWinByCutin = hand.some((card: any) => {
-      const bonus = cardCutInBonusForSubject(
-        card, newlyPlayedChargeMatsuda, true, partnerColor, field, removeArea,
-        String(me?.event_key || ""), Array.isArray(state?.my_hand) ? state.my_hand : [],
-      );
-      return bonus > 0 && attackerAp + bonus >= targetAp;
-    });
-    if (canWinWithoutCost || canWinByD11007 || canWinByCutin) {
-      return {
-        action: "declare_contact",
-        payload: {
-          attacker_instance_id: newlyPlayedChargeMatsuda.instance_id,
-          target_user_id: opponent.user_id,
-          target_instance_id: newlyPlayedChargeActiveTarget.instance_id,
-          allow_active_target: true,
-          allow_newly_played: true,
-        },
-      };
-    }
+  const newlyPlayedChargeMatsudaPair = newlyPlayedChargeMatsuda
+    ? selectBestContactPair(
+      [{ card: newlyPlayedChargeMatsuda, source: "field", allowActive: true }],
+      enemyField.filter((card: any) => isCharacter(card) && isActive(card) && cardCost(card) >= 7),
+      state, aiId,
+    )
+    : null;
+  if (newlyPlayedChargeMatsudaPair) {
+    return {
+      action: "declare_contact",
+      payload: {
+        attacker_instance_id: newlyPlayedChargeMatsudaPair.attacker.instance_id,
+        target_user_id: opponent.user_id,
+        target_instance_id: newlyPlayedChargeMatsudaPair.target.instance_id,
+        allow_active_target: true,
+        allow_newly_played: true,
+      },
+    };
   }
 
-  const newlyPlayedChargeRestedTarget = enemyField
-    .filter((card: any) => isCharacter(card) && !isActive(card))
-    .sort((a: any, b: any) =>
-      Number(isMrOrMrp(b)) - Number(isMrOrMrp(a))
-      || cardLifePoints(b) - cardLifePoints(a)
-      || cardAp(a) - cardAp(b))[0];
-  if (newlyPlayedChargeCharacterAttackers.length && newlyPlayedChargeRestedTarget) {
-    // Do not waste a same-turn Charge attack on a contact it cannot win,
-    // unless a legal cut-in or D11007's discard bonus can bridge the AP gap.
-    const attacker = newlyPlayedChargeCharacterAttackers.find((candidate: any) => {
-      const attackerAp = cardAp(candidate);
-      const targetAp = cardAp(newlyPlayedChargeRestedTarget);
-      const canUseMatsudaContactEffect = matchesInternalCardId(candidate, "0938")
-        && hand.length > 0 && attackerAp < targetAp && attackerAp + 3000 >= targetAp;
-      return attackerAp >= targetAp || canUseMatsudaContactEffect || hand.some((card: any) => {
-        const bonus = cardCutInBonusForSubject(
-          card, candidate, true, partnerColor, field, removeArea,
-          String(me?.event_key || ""), Array.isArray(state?.my_hand) ? state.my_hand : [],
-        );
-        return bonus > 0 && attackerAp + bonus >= targetAp;
-      });
-    });
-    if (attacker) {
-      return {
-        action: "declare_contact",
-        payload: {
-          attacker_instance_id: attacker.instance_id,
-          target_user_id: opponent.user_id,
-          target_instance_id: newlyPlayedChargeRestedTarget.instance_id,
-          allow_active_target: false,
-          allow_newly_played: true,
-        },
-      };
-    }
+  const newlyPlayedChargeRestedPair = newlyPlayedChargeCharacterAttackers.length
+    ? selectBestContactPair(
+      newlyPlayedChargeCharacterAttackers.map((card: any) => ({
+        card, source: "field" as const, allowActive: false,
+      })),
+      enemyField.filter((card: any) => isCharacter(card) && !isActive(card)),
+      state, aiId,
+    )
+    : null;
+  if (newlyPlayedChargeRestedPair) {
+    return {
+      action: "declare_contact",
+      payload: {
+        attacker_instance_id: newlyPlayedChargeRestedPair.attacker.instance_id,
+        target_user_id: opponent.user_id,
+        target_instance_id: newlyPlayedChargeRestedPair.target.instance_id,
+        allow_active_target: false,
+        allow_newly_played: true,
+      },
+    };
   }
 
   // Existing attackers remain available below when no new Charge attacker has
@@ -2286,89 +2260,68 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
   // D11007 can select an active opposing character of level 7 or higher.
   // Its discard ability can bridge an AP deficit of less than 3000 during that contact.
   const specialTargetAttacker = activeAttackers.find((card: any) => matchesInternalCardId(card, "0938"));
-  const activeHighLevelTarget = enemyField
-    .filter((card: any) => isCharacter(card) && isActive(card) && cardCost(card) >= 7)
-    .sort((a: any, b: any) =>
-      Number(isMrOrMrp(b)) - Number(isMrOrMrp(a))
-      || cardLifePoints(b) - cardLifePoints(a)
-      || cardAp(a) - cardAp(b))[0];
-  if (specialTargetAttacker && activeHighLevelTarget) {
-    const attackerAp = cardAp(specialTargetAttacker);
-    const targetAp = cardAp(activeHighLevelTarget);
-    const canWinWithoutCost = attackerAp >= targetAp;
-    const canWinByD11007 = hand.length > 0 && attackerAp < targetAp && attackerAp + 3000 >= targetAp;
-    const canWinByCutin = hand.some((card: any) => {
-      const bonus = cardCutInBonusForSubject(card, specialTargetAttacker, true, partnerColor, field, removeArea, String(me?.event_key || ""), Array.isArray(state?.my_hand) ? state.my_hand : []);
-      return bonus > 0 && attackerAp + bonus >= targetAp;
-    });
-    if (canWinWithoutCost || canWinByD11007 || canWinByCutin) {
-      return {
-        action: "declare_contact",
-        payload: {
-          attacker_instance_id: specialTargetAttacker.instance_id,
-          target_user_id: opponent.user_id,
-          target_instance_id: activeHighLevelTarget.instance_id,
-          allow_active_target: true,
-          allow_newly_played: hasCharge(specialTargetAttacker),
-        },
-      };
-    }
+  const specialTargetPair = specialTargetAttacker
+    ? selectBestContactPair(
+      [{ card: specialTargetAttacker, source: "field", allowActive: true }],
+      enemyField.filter((card: any) => isCharacter(card) && isActive(card) && cardCost(card) >= 7),
+      state, aiId,
+    )
+    : null;
+  if (specialTargetPair) {
+    return {
+      action: "declare_contact",
+      payload: {
+        attacker_instance_id: specialTargetPair.attacker.instance_id,
+        target_user_id: opponent.user_id,
+        target_instance_id: specialTargetPair.target.instance_id,
+        allow_active_target: true,
+        allow_newly_played: hasCharge(specialTargetPair.attacker),
+      },
+    };
   }
 
   // Bond with Hiromitsu lets Furuya Rei contact an active opposing character.
   // Only take the line when the contact can be won without consuming another resource.
   const bondFuruyaAttacker = activeAttackers.find((card: any) => matchesInternalCardId(card, "1123"));
   const hasBondHiromitsu = field.some((card: any) => matchesCardName(card, "모로후시 히로미츠"));
-  const bondActiveTarget = enemyField
-    .filter((card: any) => isCharacter(card) && isActive(card))
-    .sort((a: any, b: any) =>
-      Number(isMrOrMrp(b)) - Number(isMrOrMrp(a))
-      || cardLifePoints(b) - cardLifePoints(a)
-      || cardAp(a) - cardAp(b))[0];
-  if (bondFuruyaAttacker && hasBondHiromitsu && bondActiveTarget
-    && cardAp(bondFuruyaAttacker) >= cardAp(bondActiveTarget)) {
+  const bondContactPair = bondFuruyaAttacker && hasBondHiromitsu
+    ? selectBestContactPair(
+      [{ card: bondFuruyaAttacker, source: "field", allowActive: true }],
+      enemyField.filter((card: any) => isCharacter(card) && isActive(card)),
+      state, aiId,
+    )
+    : null;
+  if (bondContactPair) {
     return {
       action: "declare_contact",
       payload: {
-        attacker_instance_id: bondFuruyaAttacker.instance_id,
+        attacker_instance_id: bondContactPair.attacker.instance_id,
         target_user_id: opponent.user_id,
-        target_instance_id: bondActiveTarget.instance_id,
+        target_instance_id: bondContactPair.target.instance_id,
         allow_active_target: true,
-        allow_newly_played: hasCharge(bondFuruyaAttacker),
+        allow_newly_played: hasCharge(bondContactPair.attacker),
       },
     };
   }
 
-  const restedTarget = enemyField.filter((card: any) => isCharacter(card) && !isActive(card))
-    .sort((a: any, b: any) =>
-      Number(isMrOrMrp(b)) - Number(isMrOrMrp(a))
-      || cardLifePoints(b) - cardLifePoints(a)
-      || cardAp(a) - cardAp(b))[0];
-  if (characterAttackers.length && restedTarget) {
-    // Do not throw a lower-AP attacker into a losing contact unless a hand cut-in can
-    // raise it above the target's AP during that contact.
-    const attacker = characterAttackers.find((candidate: any) => {
-      const attackerAp = cardAp(candidate);
-      const targetAp = cardAp(restedTarget);
-      const canUseMatsudaContactEffect = matchesInternalCardId(candidate, "0938")
-        && hand.length > 0 && attackerAp < targetAp && attackerAp + 3000 >= targetAp;
-      return attackerAp >= targetAp || canUseMatsudaContactEffect || hand.some((card: any) => {
-        const bonus = cardCutInBonusForSubject(card, candidate, true, partnerColor, field, removeArea, String(me?.event_key || ""), Array.isArray(state?.my_hand) ? state.my_hand : []);
-        return bonus > 0 && attackerAp + bonus >= targetAp;
-      });
-    });
-    if (attacker) {
-      return {
-        action: "declare_contact",
-        payload: {
-          attacker_instance_id: attacker.instance_id,
-          target_user_id: opponent.user_id,
-          target_instance_id: restedTarget.instance_id,
-          allow_active_target: false,
-          allow_newly_played: hasCharge(attacker),
-        },
-      };
-    }
+  const restedContactPair = characterAttackers.length
+    ? selectBestContactPair(
+      fieldControlPlan.currentAttackers,
+      enemyField.filter((card: any) => isCharacter(card) && !isActive(card)),
+      state, aiId,
+    )
+    : null;
+  if (restedContactPair) {
+    return {
+      action: "declare_contact",
+      payload: {
+        attacker_instance_id: restedContactPair.attacker.instance_id,
+        target_user_id: opponent.user_id,
+        target_instance_id: restedContactPair.target.instance_id,
+        allow_active_target: false,
+        allow_newly_played: hasCharge(restedContactPair.attacker),
+      },
+    };
   }
   // Clear or suppress the opponent's remaining field before spending attacks
   // on evidence. Event, character, and case effects share the same field-control
