@@ -1040,6 +1040,65 @@ function canAiContactTarget(attacker: AiPlannedAttacker, target: any, context: a
   });
 }
 
+function previewNextHintEventRemovalIds(
+  definition: any,
+  state: any,
+  aiId: string,
+): Set<string> {
+  const boards = Array.isArray(state?.boards) ? state.boards : [];
+  const ownBoard = boards.find((board: any) => String(board?.user_id || "") === String(aiId));
+  const enemyBoard = boards.find((board: any) => String(board?.user_id || "") !== String(aiId));
+  const ownField = (Array.isArray(ownBoard?.field_cards) ? ownBoard.field_cards : [])
+    .map((card: any) => ({ ...card, controller: "self", owner_user_id: aiId }));
+  const enemyField = (Array.isArray(enemyBoard?.field_cards) ? enemyBoard.field_cards : [])
+    .map((card: any) => ({ ...card, controller: "opponent", owner_user_id: enemyBoard?.user_id }));
+  const targets = new Set<string>();
+  const steps = Array.isArray(definition?.steps) ? definition.steps : [];
+
+  for (const step of steps) {
+    if (step?.op !== "select_cards" || !step?.saveAs) continue;
+    const variable = String(step.saveAs);
+    const whenText = JSON.stringify(step?.when || {});
+    // A choice-dependent branch is not a guaranteed part of the event's line.
+    if (whenText.includes("vars.")) continue;
+    const removesThisSelection = steps.some((effectStep: any) =>
+      effectStep?.op === "move_cards"
+      && effectStepReferencesVariable(effectStep, variable)
+      && ["remove_area", "deck_bottom", "hand"].includes(String(effectStep?.to || "")));
+    if (!removesThisSelection) continue;
+
+    const from = String(step?.from || "");
+    let available: any[] = [];
+    if (from === "opponent_field") available = enemyField;
+    else if (from === "both_fields") available = [...ownField, ...enemyField];
+    else continue;
+
+    const valid = available.filter((card: any) => matchesDslFilter(card, step?.filter));
+    const enemyOptions = valid.filter((card: any) =>
+      String(card?.controller || "") === "opponent");
+    if (!enemyOptions.length) continue;
+    const max = step?.max === "all" ? enemyOptions.length
+      : Math.max(0, Number(step?.max ?? Math.max(1, Number(step?.min ?? 1))));
+    const chosen = sortRemovalTargetsForFollowUp(
+      enemyOptions, state, aiId, max, "opponent_field", false, false,
+    ).slice(0, max);
+    for (const card of chosen) {
+      const id = String(card?.instance_id || "");
+      if (id) targets.add(id);
+    }
+  }
+
+  if (steps.some((step: any) => step?.op === "remove_all_field_characters")) {
+    for (const card of enemyField) {
+      if (isCharacter(card)) {
+        const id = String(card?.instance_id || "");
+        if (id) targets.add(id);
+      }
+    }
+  }
+  return targets;
+}
+
 function buildFieldControlPlan(state: any, aiId: string) {
   const boards = Array.isArray(state?.boards) ? state.boards : [];
   const ownBoard = boards.find((board: any) => String(board?.user_id || "") === String(aiId));
@@ -1197,7 +1256,11 @@ function buildFieldControlPlan(state: any, aiId: string) {
         right.score - left.score || cardCost(left.card) - cardCost(right.card))[0];
     const eventThreshold = nextHintCard ? Math.max(5, cardStrength(nextHintCard) / 250) : 1.5;
     if (nextHintEvent && nextHintEvent.score >= eventThreshold) {
-      nextHintRemovalIds = new Set<string>();
+      const selectedEventCandidate = eventCandidates.find((candidate: any) =>
+        String(candidate?.source_instance_id || "") === String(nextHintEvent.card?.instance_id || ""));
+      nextHintRemovalIds = previewNextHintEventRemovalIds(
+        selectedEventCandidate?.definition, state, aiId,
+      );
       nextHintAttacker = null;
     }
   }
