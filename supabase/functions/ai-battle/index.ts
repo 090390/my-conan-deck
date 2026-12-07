@@ -2845,14 +2845,11 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
                 : enemyInstanceIds.has(instanceId);
               return String(option?.zone || "field") === "field"
                 && isOpponent && isCharacter(card) && isRestedCharacter(card);
-            }).sort((left: any, right: any) => {
-              const leftCard = optionCard(left);
-              const rightCard = optionCard(right);
-              const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
-              if (mrPriority !== 0) return mrPriority;
-              return cardLifePoints(rightCard) - cardLifePoints(leftCard)
-                || cardAp(rightCard) - cardAp(leftCard);
             });
+            targetOptions = sortRemovalTargetsForFollowUp(
+              targetOptions, state, battle.ai_user_id,
+              Math.max(1, Number(pending.max || 1)), "opponent_field",
+            );
           }
         }
         const isReviveSlotSacrifice = String(pending.effect_id || "") === "card-0797-on-enter-revive-red-level5"
@@ -2958,32 +2955,17 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             });
           } else if (/리무브할슬립상태캐릭터/u.test(prompt)) {
             targetOptions = targetOptions.filter((option: any) =>
-              isOpponentCharacter(option) && isRestedCharacter(optionCard(option)))
-              .sort((left: any, right: any) => {
-                const leftCard = optionCard(left);
-                const rightCard = optionCard(right);
-                const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
-                if (mrPriority !== 0) return mrPriority;
-                return cardLifePoints(rightCard) - cardLifePoints(leftCard)
-                  || cardAp(rightCard) - cardAp(leftCard);
-              });
+              isOpponentCharacter(option) && isRestedCharacter(optionCard(option)));
+            targetOptions = sortRemovalTargetsForFollowUp(
+              targetOptions, state, battle.ai_user_id,
+              Math.max(1, Number(pending.max || 1)), "opponent_field",
+            );
           } else if (/리무브할캐릭터/u.test(prompt)) {
-            targetOptions = targetOptions.filter(isOpponentCharacter)
-              .sort((left: any, right: any) => {
-                const leftCard = optionCard(left);
-                const rightCard = optionCard(right);
-                // Preserve a rested opponent for the later optional removal:
-                // remove non-rested targets first (active or stunned), then use
-                // active status as a tie-breaker.
-                const restedPriority = Number(isRestedCharacter(leftCard)) - Number(isRestedCharacter(rightCard));
-                if (restedPriority !== 0) return restedPriority;
-                const activePriority = Number(isActive(rightCard)) - Number(isActive(leftCard));
-                if (activePriority !== 0) return activePriority;
-                const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
-                if (mrPriority !== 0) return mrPriority;
-                return cardLifePoints(rightCard) - cardLifePoints(leftCard)
-                  || cardAp(rightCard) - cardAp(leftCard);
-              });
+            targetOptions = targetOptions.filter(isOpponentCharacter);
+            targetOptions = sortRemovalTargetsForFollowUp(
+              targetOptions, state, battle.ai_user_id,
+              Math.max(1, Number(pending.max || 1)), "opponent_field",
+            );
           }
         }
 
