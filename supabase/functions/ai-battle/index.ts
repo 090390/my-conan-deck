@@ -1018,6 +1018,8 @@ type AiPlannedAttacker = {
 function canAiContactTarget(attacker: AiPlannedAttacker, target: any, context: any): boolean {
   const source = attacker?.card || {};
   if (!isCharacter(target) || (isActive(target) && !attacker.allowActive)) return false;
+  // Matsuda's special active-target contact is restricted to level 7+.
+  if (isActive(target) && matchesInternalCardId(source, "0938") && cardCost(target) < 7) return false;
 
   const attackerAp = cardAp(source);
   const targetAp = cardAp(target);
@@ -1449,6 +1451,14 @@ function findPendingThreatSelectionStep(definition: any, pending: any): any | nu
   }
   const mitigation = selections.filter((step: any) => getThreatMitigationKind(definition, step));
   return mitigation.length === 1 ? mitigation[0] : null;
+}
+
+function getPendingSelectionMax(pending: any, options: any[]): number {
+  if (String(pending?.max || "") === "all") {
+    return Array.isArray(options) ? options.length : 0;
+  }
+  const value = Number(pending?.max ?? 1);
+  return Number.isFinite(value) ? Math.max(1, value) : 1;
 }
 
 function findPendingSelectionStep(definition: any, pending: any): any | null {
@@ -2894,7 +2904,7 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
           if (opponentOptions.length > 0) targetOptions = opponentOptions;
           targetOptions = sortRemovalTargetsForFollowUp(
             targetOptions, state, battle.ai_user_id,
-            Math.max(1, Number(pending.max || 1)),
+            getPendingSelectionMax(pending, targetOptions),
             String(pendingSelectionStep?.from || threatSelectionStep?.from || ""),
           );
         }
@@ -2943,7 +2953,7 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             });
             targetOptions = sortRemovalTargetsForFollowUp(
               targetOptions, state, battle.ai_user_id,
-              Math.max(1, Number(pending.max || 1)), "opponent_field",
+              getPendingSelectionMax(pending, targetOptions), "opponent_field",
             );
           }
         }
@@ -2995,7 +3005,7 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
           };
           const plannedOrder = sortRemovalTargetsForFollowUp(
             targetOptions, state, battle.ai_user_id,
-            Math.max(1, Number(pending.max || 1)), "opponent_field",
+            getPendingSelectionMax(pending, targetOptions), "opponent_field",
           );
           const plannedRank = new Map(plannedOrder.map((option: any, index: number) => [
             String(option?.instance_id || option?.card?.instance_id || ""), index,
@@ -3060,13 +3070,13 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
               isOpponentCharacter(option) && isRestedCharacter(optionCard(option)));
             targetOptions = sortRemovalTargetsForFollowUp(
               targetOptions, state, battle.ai_user_id,
-              Math.max(1, Number(pending.max || 1)), "opponent_field",
+              getPendingSelectionMax(pending, targetOptions), "opponent_field",
             );
           } else if (/리무브할캐릭터/u.test(prompt)) {
             targetOptions = targetOptions.filter(isOpponentCharacter);
             targetOptions = sortRemovalTargetsForFollowUp(
               targetOptions, state, battle.ai_user_id,
-              Math.max(1, Number(pending.max || 1)), "opponent_field",
+              getPendingSelectionMax(pending, targetOptions), "opponent_field",
             );
           }
         }
