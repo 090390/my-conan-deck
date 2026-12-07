@@ -7331,8 +7331,10 @@
           "operator": "in"
         },
         {
-          "fact": "entry.source.card_id",
-          "value": "1170",
+          "fact": "entry.source.instance_id",
+          "value": {
+            "fact": "source.instance_id"
+          },
           "operator": "not_equals"
         },
         {
