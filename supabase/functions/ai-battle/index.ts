@@ -1306,6 +1306,24 @@ function findPendingThreatSelectionStep(definition: any, pending: any): any | nu
   return mitigation.length === 1 ? mitigation[0] : null;
 }
 
+function findPendingSelectionStep(definition: any, pending: any): any | null {
+  const steps = Array.isArray(definition?.steps) ? definition.steps : [];
+  const selections = steps.filter((step: any) => step?.op === "select_cards");
+  const variableHint = String(pending?.save_as || pending?.saveAs || pending?.selection_variable
+    || pending?.selectionVariable || pending?.variable || pending?.target_key || "");
+  if (variableHint) {
+    const byVariable = selections.find((step: any) => String(step?.saveAs || "") === variableHint);
+    if (byVariable) return byVariable;
+  }
+  const prompt = String(pending?.prompt || "").trim().replace(/\s+/gu, "");
+  if (prompt) {
+    const byPrompt = selections.find((step: any) =>
+      String(step?.prompt || "").trim().replace(/\s+/gu, "") === prompt);
+    if (byPrompt) return byPrompt;
+  }
+  return selections.length === 1 ? selections[0] : null;
+}
+
 function chooseActivatedAbility(state: any, aiId: string, threatOnly = false) {
   const activations = Array.isArray(state?.ai_card_effect_activations) ? state.ai_card_effect_activations : [];
   if (!activations.length) return null;
@@ -2646,6 +2664,7 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             || ""
           ).trim().toUpperCase();
         };
+        const pendingSelectionStep = findPendingSelectionStep(activeEffect?.definition, pending);
         const threatSelectionStep = findPendingThreatSelectionStep(activeEffect?.definition, pending);
         const threatSelectionKind = threatSelectionStep
           ? getThreatMitigationKind(activeEffect?.definition, threatSelectionStep) : null;
@@ -2754,7 +2773,7 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
           targetOptions = [...targetOptions].sort((left: any, right: any) =>
             cardStrength(right?.card || right) - cardStrength(left?.card || left));
         }
-        const currentSelectionVariable = String(threatSelectionStep?.saveAs || "");
+        const currentSelectionVariable = String(pendingSelectionStep?.saveAs || threatSelectionStep?.saveAs || "");
         const removesSelectedFieldCards = Boolean(currentSelectionVariable)
           && (Array.isArray(activeEffect?.definition?.steps) ? activeEffect.definition.steps : []).some((step: any) =>
             step?.op === "move_cards"
@@ -2769,43 +2788,11 @@ async function driveAiTurns(service: any, roomId: string, humanId: string) {
             return owner && owner !== String(battle.ai_user_id);
           });
           if (opponentOptions.length > 0) targetOptions = opponentOptions;
-          targetOptions = [...targetOptions].sort((left: any, right: any) => {
-            const leftCard = left?.card || left;
-            const rightCard = right?.card || right;
-            const leftOwner = String(left?.owner_user_id || leftCard?.owner_user_id || "");
-            const rightOwner = String(right?.owner_user_id || rightCard?.owner_user_id || "");
-            const leftIsOpponentMr = leftOwner !== String(battle.ai_user_id) && isMrOrMrp(leftCard);
-            const rightIsOpponentMr = rightOwner !== String(battle.ai_user_id) && isMrOrMrp(rightCard);
-            const mrPriority = Number(rightIsOpponentMr) - Number(leftIsOpponentMr);
-            if (mrPriority !== 0) return mrPriority;
-            const lpDifference = cardLifePoints(rightCard) - cardLifePoints(leftCard);
-            if (lpDifference !== 0) return lpDifference;
-            const activePriority = Number(isActive(rightCard)) - Number(isActive(leftCard));
-            if (activePriority !== 0) return activePriority;
-            return cardAp(rightCard) - cardAp(leftCard);
-          });
-        }
-
-        // ID:0408 and ID:1170 remove/return an AP-capped character.
-        // The highest-AP legal target is the most valuable one to clear; status
-        // and LP are only tie-breakers, especially when every target is rested.
-        const preferHighestApRemovalEffects = new Set([
-          "card-0408-activated-reveal-mouri-ran-return-character",
-          "card-1170-on-enter-level5-blue-white-remove-ap8000",
-        ]);
-        if (preferHighestApRemovalEffects.has(String(pending.effect_id || ""))
-          && isFieldTargetSelection) {
-          targetOptions = [...targetOptions].sort((left: any, right: any) => {
-            const leftCard = left?.card || left;
-            const rightCard = right?.card || right;
-            const apDifference = cardAp(rightCard) - cardAp(leftCard);
-            if (apDifference !== 0) return apDifference;
-            const mrPriority = Number(isMrOrMrp(rightCard)) - Number(isMrOrMrp(leftCard));
-            if (mrPriority !== 0) return mrPriority;
-            const lpDifference = cardLifePoints(rightCard) - cardLifePoints(leftCard);
-            if (lpDifference !== 0) return lpDifference;
-            return Number(isActive(rightCard)) - Number(isActive(leftCard));
-          });
+          targetOptions = sortRemovalTargetsForFollowUp(
+            targetOptions, state, battle.ai_user_id,
+            Math.max(1, Number(pending.max || 1)),
+            String(pendingSelectionStep?.from || threatSelectionStep?.from || ""),
+          );
         }
 
         // ID:1249: choose only a friendly black sacrifice that can reach at
