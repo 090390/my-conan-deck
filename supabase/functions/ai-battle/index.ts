@@ -1137,6 +1137,54 @@ function buildFieldControlPlan(state: any, aiId: string) {
       nextHintAttacker = preferred.profile && preferred.reachableCount > 0
         ? preferred.profile : null;
     }
+
+    // Match the live Next Hint event-vs-character decision. If an event's payoff
+    // crosses the same threshold as chooseTurnAction, do not reserve a target
+    // for a Charge character that will not actually be deployed.
+    const eventCandidates = Array.isArray(state?.ai_event_effect_candidates)
+      ? state.ai_event_effect_candidates : [];
+    const eventScoreByInstance = new Map<string, number>();
+    for (const candidate of eventCandidates) {
+      const instanceId = String(candidate?.source_instance_id || "");
+      if (!instanceId) continue;
+      let score = estimateEventEffectScore(
+        candidate?.definition, ownField, enemyField,
+        Math.max(0, Number(enemyBoard?.evidence_count || 0)), ownBoard, hand,
+      );
+      const effectId = String(candidate?.effect_id || candidate?.definition?.effectId || "");
+      if (!eventHasImmediatePayoff(candidate, ownField, enemyBoard)) score = -1;
+      if (effectId === "card-1044-event-deploy-different-level-culprits") {
+        const distinctCulpritLevels = new Set(removeArea
+          .filter((card: any) => isCharacter(card) && cardCost(card) <= 8
+            && (hasTrait(card, "犯人") || hasTrait(card, "범인")))
+          .map((card: any) => cardCost(card)));
+        score = distinctCulpritLevels.size > 0
+          ? score + Math.min(5, distinctCulpritLevels.size) * 12
+          : -1;
+      } else if (effectId === "card-0721-solution-remove-all-and-deploy-black") {
+        const totalFieldCharacters = [...ownField, ...enemyField]
+          .filter((card: any) => isCharacter(card)).length;
+        score += totalFieldCharacters * 16;
+      }
+      if (opponentThreat.urgent) {
+        score += scoreThreatMitigation(candidate?.definition, ownField, enemyField, opponentThreat);
+      }
+      eventScoreByInstance.set(instanceId, Math.max(eventScoreByInstance.get(instanceId) || 0, score));
+    }
+    const nextHintEvent = hand.filter((card: any) => isEvent(card)
+      && cardCost(card) <= level + 1
+      && eventScoreByInstance.has(String(card?.instance_id || "")))
+      .map((card: any) => ({
+        card,
+        score: eventScoreByInstance.get(String(card.instance_id)) || 0,
+      }))
+      .sort((left: any, right: any) =>
+        right.score - left.score || cardCost(left.card) - cardCost(right.card))[0];
+    const eventThreshold = nextHintCard ? Math.max(5, cardStrength(nextHintCard) / 250) : 1.5;
+    if (nextHintEvent && nextHintEvent.score >= eventThreshold) {
+      nextHintRemovalIds = new Set<string>();
+      nextHintAttacker = null;
+    }
   }
 
   const attackers = nextHintAttacker
