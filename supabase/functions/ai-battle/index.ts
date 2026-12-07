@@ -1893,6 +1893,7 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
   const activeAttackers = field.filter((card: any) => isCharacter(card) && isActive(card)
     && (!card.summoned_this_turn || hasCharge(card)))
     .sort((a: any, b: any) => cardAp(b) - cardAp(a));
+  const fieldControlPlan = buildFieldControlPlan(state, aiId);
   const characterAttackers = activeAttackers.filter((card: any) => !hasCaseOnlyCharge(card));
   const evidenceAttackers = activeAttackers.filter((card: any) => !hasCharacterOnlyCharge(card));
   const characterCount = field.filter((card: any) => isCharacter(card)).length;
@@ -1929,6 +1930,8 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
       || Number(right.result.removesHighLp) - Number(left.result.removesHighLp)
       || right.result.removalCount - left.result.removalCount
       || right.result.score - left.result.score
+      || Number(String(right.card?.instance_id || "") === String(fieldControlPlan.nextHintAttacker?.card?.instance_id || ""))
+        - Number(String(left.card?.instance_id || "") === String(fieldControlPlan.nextHintAttacker?.card?.instance_id || ""))
       || cardStrength(right.card) - cardStrength(left.card));
   const bestNextHintRemoval = nextHintRemovalChoices[0] || null;
   const hasEnemyCharacters = enemyField.some((entry: any) => isCharacter(entry) && cardLifePoints(entry) > 0);
@@ -2047,6 +2050,8 @@ function chooseTurnAction(state: any, aiId: string, skipNextHint = false) {
         || Number(right.entry.removesHighLp) - Number(left.entry.removesHighLp)
         || right.entry.removalCount - left.entry.removalCount
         || right.entry.score - left.entry.score
+        || Number(String(right.card?.instance_id || "") === String(fieldControlPlan.nextHintAttacker?.card?.instance_id || ""))
+          - Number(String(left.card?.instance_id || "") === String(fieldControlPlan.nextHintAttacker?.card?.instance_id || ""))
         || cardStrength(right.card) - cardStrength(left.card))[0]?.card || null;
 
     // Event cards are legal after Next Hint too. The server exposes only event
