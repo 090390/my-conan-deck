@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "TorecaBirth",
-  "updatedAt": "2026-12-01T08:34:13Z",
+  "updatedAt": "2026-12-08T06:08:04Z",
   "items": [
     {
       "cardNumber": "0001",
@@ -97,9 +97,9 @@
       "cardNumber": "0005",
       "rarity": "R",
       "title": "工藤新一【R】《青》[型番 0005] [ 1弾:探偵たちの切札(ジョーカー) ]",
-      "priceYen": 280,
+      "priceYen": 380,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/546",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -109,7 +109,7 @@
       "title": "工藤新一【RP】《青》[型番 0005] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 780,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/563",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -136,7 +136,7 @@
     {
       "cardNumber": "0007",
       "rarity": "C",
-      "title": "江戸川コナン【C】[型番 0007] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "江戸川コナン【C】《青》[型番 0007] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 8,
@@ -146,17 +146,17 @@
     {
       "cardNumber": "0008",
       "rarity": "C",
-      "title": "阿笠博士【C】[型番 0008] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "阿笠博士【C】《青》[型番 0008] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/676",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
     {
       "cardNumber": "0009",
       "rarity": "C",
-      "title": "妃英理【C】[型番 0009] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "妃英理【C】《青》[型番 0009] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 12,
@@ -176,7 +176,7 @@
     {
       "cardNumber": "0010",
       "rarity": "C",
-      "title": "小嶋元太【C】[型番 0010] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "小嶋元太【C】《青》[型番 0010] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 31,
@@ -186,7 +186,7 @@
     {
       "cardNumber": "0011",
       "rarity": "C",
-      "title": "円谷光彦【C】[型番 0011] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "円谷光彦【C】《青》[型番 0011] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 19,
@@ -196,7 +196,7 @@
     {
       "cardNumber": "0012",
       "rarity": "C",
-      "title": "灰原哀【C】[型番 0012] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "灰原哀【C】《青》[型番 0012] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 120,
       "inStock": true,
       "stockCount": 6,
@@ -236,7 +236,7 @@
     {
       "cardNumber": "0013",
       "rarity": "C",
-      "title": "本堂瑛祐【C】[型番 0013] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "本堂瑛祐【C】《青》[型番 0013] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 22,
@@ -246,7 +246,7 @@
     {
       "cardNumber": "0014",
       "rarity": "C",
-      "title": "宮野志保【C】[型番 0014] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "宮野志保【C】《青》[型番 0014] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 120,
       "inStock": true,
       "stockCount": 3,
@@ -256,10 +256,10 @@
     {
       "cardNumber": "0015",
       "rarity": "C",
-      "title": "毛利蘭【C】[型番 0015] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "毛利蘭【C】《青》[型番 0015] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/687",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -269,7 +269,7 @@
       "title": "毛利蘭【CP】《青》[型番 0015] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/637",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -279,7 +279,7 @@
       "title": "毛利蘭【D】《青》[型番0015] [ テーマデッキ05:シャッフルロマンス ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 30,
+      "stockCount": 28,
       "url": "https://www.torecabirth.jp/product/5355",
       "sourceCategory": "https://www.torecabirth.jp/product-list/103"
     },
@@ -296,7 +296,7 @@
     {
       "cardNumber": "0016",
       "rarity": "C",
-      "title": "毛利小五郎【C】[型番 0016] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "毛利小五郎【C】《青》[型番 0016] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 16,
@@ -306,7 +306,7 @@
     {
       "cardNumber": "0017",
       "rarity": "C",
-      "title": "吉田歩美【C】[型番 0017] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "吉田歩美【C】《青》[型番 0017] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 23,
@@ -316,17 +316,17 @@
     {
       "cardNumber": "0018",
       "rarity": "C",
-      "title": "少年探偵団【C】[型番 0018] [ 1弾:探偵たちの切札(ジョーカー) ]",
-      "priceYen": 480,
+      "title": "少年探偵団【C】《青》[型番 0018] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "priceYen": 580,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/692",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
     {
       "cardNumber": "0019",
       "rarity": "C",
-      "title": "シャッフルロマンス【C】[型番 0019] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "シャッフルロマンス【C】《青》[型番 0019] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 15,
@@ -349,7 +349,7 @@
       "title": "シャッフルロマンス【D】《青》[型番0019] [ テーマデッキ05:シャッフルロマンス ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 30,
+      "stockCount": 27,
       "url": "https://www.torecabirth.jp/product/5360",
       "sourceCategory": "https://www.torecabirth.jp/product-list/103"
     },
@@ -446,7 +446,7 @@
     {
       "cardNumber": "0026",
       "rarity": "C",
-      "title": "服部平次【C】[型番 0026] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "服部平次【C】《緑》[型番 0026] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 3,
@@ -466,7 +466,7 @@
     {
       "cardNumber": "0027",
       "rarity": "C",
-      "title": "遠山和葉【C】[型番 0027] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "遠山和葉【C】《緑》[型番 0027] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 180,
       "inStock": true,
       "stockCount": 4,
@@ -489,7 +489,7 @@
       "title": "遠山和葉【D】《緑》[型番 0027] [ テーマデッキ01:服部平次VS怪盗キッド ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/117",
       "sourceCategory": "https://www.torecabirth.jp/product-list/26"
     },
@@ -526,7 +526,7 @@
     {
       "cardNumber": "0028",
       "rarity": "C",
-      "title": "大岡紅葉【C】[型番 0028] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "大岡紅葉【C】《緑》[型番 0028] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 120,
       "inStock": true,
       "stockCount": 6,
@@ -556,7 +556,7 @@
     {
       "cardNumber": "0029",
       "rarity": "C",
-      "title": "大滝悟郎【C】[型番 0029] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "大滝悟郎【C】《緑》[型番 0029] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 3,
@@ -576,7 +576,7 @@
     {
       "cardNumber": "0030",
       "rarity": "C",
-      "title": "遠山銀司郎【C】[型番 0030] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "遠山銀司郎【C】《緑》[型番 0030] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 6,
@@ -586,7 +586,7 @@
     {
       "cardNumber": "0031",
       "rarity": "C",
-      "title": "服部静華【C】[型番 0031] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "服部静華【C】《緑》[型番 0031] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 11,
@@ -596,10 +596,10 @@
     {
       "cardNumber": "0032",
       "rarity": "C",
-      "title": "服部平蔵【C】[型番 0032] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "服部平蔵【C】《緑》[型番 0032] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 11,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/701",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -609,14 +609,14 @@
       "title": "服部平蔵【CP】《緑》[型番 0032] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/647",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
     {
       "cardNumber": "0033",
       "rarity": "C",
-      "title": "「かっ…和葉ァ!!!」【C】[型番 0033] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "「かっ…和葉ァ!!!」【C】《緑》[型番 0033] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 180,
       "inStock": true,
       "stockCount": 6,
@@ -626,7 +626,7 @@
     {
       "cardNumber": "0034",
       "rarity": "C",
-      "title": "「オレの和葉に何さらしとんじゃ!!!」【C】[型番 0034] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "「オレの和葉に何さらしとんじゃ!!!」【C】《緑》[型番 0034] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 7,
@@ -689,7 +689,7 @@
       "title": "中森青子【SR】《白》[型番 0037] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/313",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -746,7 +746,7 @@
     {
       "cardNumber": "0041",
       "rarity": "C",
-      "title": "怪盗キッド【C】[型番 0041] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "怪盗キッド【C】《白》[型番 0041] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 6,
@@ -756,7 +756,7 @@
     {
       "cardNumber": "0042",
       "rarity": "C",
-      "title": "怪盗1412号【C】[型番 0042] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "怪盗1412号【C】《白》[型番 0042] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 25,
@@ -766,7 +766,7 @@
     {
       "cardNumber": "0043",
       "rarity": "C",
-      "title": "京極真【C】[型番 0043] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "京極真【C】《白》[型番 0043] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 15,
@@ -776,7 +776,7 @@
     {
       "cardNumber": "0044",
       "rarity": "C",
-      "title": "工藤優作【C】[型番 0044] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "工藤優作【C】《白》[型番 0044] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 6,
@@ -796,7 +796,7 @@
     {
       "cardNumber": "0045",
       "rarity": "C",
-      "title": "工藤有希子【C】[型番 0045] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "工藤有希子【C】《白》[型番 0045] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 21,
@@ -806,7 +806,7 @@
     {
       "cardNumber": "0046",
       "rarity": "C",
-      "title": "寺井黄之助【C】[型番 0046] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "寺井黄之助【C】《白》[型番 0046] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 30,
@@ -826,7 +826,7 @@
     {
       "cardNumber": "0047",
       "rarity": "C",
-      "title": "鈴木園子【C】[型番 0047] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "鈴木園子【C】《白》[型番 0047] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 120,
       "inStock": true,
       "stockCount": 6,
@@ -856,17 +856,17 @@
     {
       "cardNumber": "0048",
       "rarity": "C",
-      "title": "白馬探【C】[型番 0048] [ 1弾:探偵たちの切札(ジョーカー) ]",
-      "priceYen": 120,
+      "title": "白馬探【C】《白》[型番 0048] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "priceYen": 150,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/715",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
     {
       "cardNumber": "0049",
       "rarity": "C",
-      "title": "「最も出会いたくない…恋人ってトコロかな？」【C】[型番 0049] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "「最も出会いたくない…恋人ってトコロかな？」【C】《白》[型番 0049] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 11,
@@ -886,7 +886,7 @@
     {
       "cardNumber": "0050",
       "rarity": "C",
-      "title": "トッ【C】[型番 0050] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "トッ【C】《白》[型番 0050] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 10,
@@ -909,7 +909,7 @@
       "title": "赤井秀一【SR】《赤》[型番 0052] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/319",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -996,7 +996,7 @@
     {
       "cardNumber": "0058",
       "rarity": "C",
-      "title": "赤井秀一【C】[型番 0058] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "赤井秀一【C】《赤》[型番 0058] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 10,
@@ -1006,7 +1006,7 @@
     {
       "cardNumber": "0059",
       "rarity": "C",
-      "title": "赤井務武【C】[型番 0059] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "赤井務武【C】《赤》[型番 0059] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 6,
@@ -1016,7 +1016,7 @@
     {
       "cardNumber": "0060",
       "rarity": "C",
-      "title": "アンドレ・キャメル【C】[型番 0060] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "アンドレ・キャメル【C】《赤》[型番 0060] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 8,
@@ -1026,7 +1026,7 @@
     {
       "cardNumber": "0061",
       "rarity": "C",
-      "title": "ジェイムズ・ブラック【C】[型番 0061] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "ジェイムズ・ブラック【C】《赤》[型番 0061] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 6,
@@ -1036,7 +1036,7 @@
     {
       "cardNumber": "0062",
       "rarity": "C",
-      "title": "ジョディ・スターリング【C】[型番 0062] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "ジョディ・スターリング【C】《赤》[型番 0062] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 6,
@@ -1066,7 +1066,7 @@
     {
       "cardNumber": "0063",
       "rarity": "C",
-      "title": "世良真純【C】[型番 0063] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "世良真純【C】《赤》[型番 0063] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 80,
       "inStock": true,
       "stockCount": 7,
@@ -1079,7 +1079,7 @@
       "title": "世良真純【CP】《赤》[型番 0063] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/660",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -1116,7 +1116,7 @@
     {
       "cardNumber": "0064",
       "rarity": "C",
-      "title": "羽田秀吉【C】[型番 0064] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "羽田秀吉【C】《赤》[型番 0064] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 9,
@@ -1126,7 +1126,7 @@
     {
       "cardNumber": "0065",
       "rarity": "C",
-      "title": "宮野明美【C】[型番 0065] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "宮野明美【C】《赤》[型番 0065] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 3,
@@ -1136,7 +1136,7 @@
     {
       "cardNumber": "0066",
       "rarity": "C",
-      "title": "「開けるんだキャメル…」【C】[型番 0066] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "「開けるんだキャメル…」【C】《赤》[型番 0066] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 19,
@@ -1156,7 +1156,7 @@
     {
       "cardNumber": "0067",
       "rarity": "C",
-      "title": "「赤井…秀一!?」【C】[型番 0067] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "「赤井…秀一!?」【C】《赤》[型番 0067] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 2,
@@ -1169,7 +1169,7 @@
       "title": "17年前と同じ現場【CP】《赤》[型番 0068] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/576",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -1236,7 +1236,7 @@
     {
       "cardNumber": "0073",
       "rarity": "C",
-      "title": "安室透【C】[型番 0073] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "安室透【C】《黄》[型番 0073] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 3,
@@ -1246,10 +1246,10 @@
     {
       "cardNumber": "0074",
       "rarity": "C",
-      "title": "榎本梓【C】[型番 0074] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "榎本梓【C】《黄》[型番 0074] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 8,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/739",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -1259,14 +1259,14 @@
       "title": "榎本梓【CP】《黄》[型番 0074] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/664",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
     {
       "cardNumber": "0075",
       "rarity": "C",
-      "title": "風見裕也【C】[型番 0075] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "風見裕也【C】《黄》[型番 0075] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 80,
       "inStock": true,
       "stockCount": 5,
@@ -1276,7 +1276,7 @@
     {
       "cardNumber": "0076",
       "rarity": "C",
-      "title": "黒田兵衛【C】[型番 0076] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "黒田兵衛【C】《黄》[型番 0076] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 8,
@@ -1286,7 +1286,7 @@
     {
       "cardNumber": "0077",
       "rarity": "C",
-      "title": "佐藤美和子【C】[型番 0077] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "佐藤美和子【C】《黄》[型番 0077] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 80,
       "inStock": true,
       "stockCount": 6,
@@ -1296,7 +1296,7 @@
     {
       "cardNumber": "0078",
       "rarity": "C",
-      "title": "佐藤美和子【C】[型番 0078] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "佐藤美和子【C】《黄》[型番 0078] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 80,
       "inStock": true,
       "stockCount": 9,
@@ -1319,14 +1319,14 @@
       "title": "佐藤美和子【D】《黄》[型番 0078] [ スタートデッキ05:安室透 ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/99",
       "sourceCategory": "https://www.torecabirth.jp/product-list/13"
     },
     {
       "cardNumber": "0079",
       "rarity": "C",
-      "title": "高木渉【C】[型番 0079] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "高木渉【C】《黄》[型番 0079] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 120,
       "inStock": true,
       "stockCount": 2,
@@ -1336,7 +1336,7 @@
     {
       "cardNumber": "0080",
       "rarity": "C",
-      "title": "松田陣平【C】[型番 0080] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "松田陣平【C】《黄》[型番 0080] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 120,
       "inStock": true,
       "stockCount": 6,
@@ -1356,7 +1356,7 @@
     {
       "cardNumber": "0081",
       "rarity": "C",
-      "title": "目暮十三【C】[型番 0081] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "目暮十三【C】《黄》[型番 0081] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 25,
@@ -1366,7 +1366,7 @@
     {
       "cardNumber": "0082",
       "rarity": "C",
-      "title": "「刑事なら刑事らしく…」【C】[型番 0082] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "「刑事なら刑事らしく…」【C】《黄》[型番 0082] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 5,
@@ -1386,7 +1386,7 @@
     {
       "cardNumber": "0083",
       "rarity": "C",
-      "title": "「僕の日本から…」【C】[型番 0083] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "「僕の日本から…」【C】《黄》[型番 0083] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 10,
@@ -1406,7 +1406,7 @@
     {
       "cardNumber": "0085",
       "rarity": "C",
-      "title": "ウォッカ【C】[型番 0085] [ 1弾:探偵たちの切札(ジョーカー) ]",
+      "title": "ウォッカ【C】《黒》[型番 0085] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 180,
       "inStock": true,
       "stockCount": 1,
@@ -1457,9 +1457,9 @@
       "cardNumber": "0086",
       "rarity": "PR",
       "title": "ジン【PR】《黒》[型番 0086][ゲッサン2024年12月号付録]",
-      "priceYen": 4080,
+      "priceYen": 4980,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/1465",
       "sourceCategory": "https://www.torecabirth.jp/product-list/49"
     },
@@ -1468,8 +1468,8 @@
       "rarity": "R",
       "title": "ジン【R】《黒》[型番 0086] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 120,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/562",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -1498,8 +1498,8 @@
       "rarity": "CP",
       "title": "怪盗キッドの絡繰箱【CP】《青白》[型番 0088] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 580,
-      "inStock": true,
-      "stockCount": 1,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/580",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -1736,10 +1736,10 @@
     {
       "cardNumber": "0100",
       "rarity": "D",
-      "title": "小嶋元太【D】[型番 0100] [ スタートデッキ01:江戸川コナン ]",
+      "title": "小嶋元太【D】《青》[型番 0100] [ スタートデッキ01:江戸川コナン ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 11,
       "url": "https://www.torecabirth.jp/product/13",
       "sourceCategory": "https://www.torecabirth.jp/product-list/9"
     },
@@ -1839,7 +1839,7 @@
       "title": "服部平次【D】《緑》[型番 0106] [ スタートデッキ02:服部平次 ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/22",
       "sourceCategory": "https://www.torecabirth.jp/product-list/10"
     },
@@ -1869,7 +1869,7 @@
       "title": "遠山和葉【D】《緑》[型番 0108] [ スタートデッキ02:服部平次 ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 15,
+      "stockCount": 13,
       "url": "https://www.torecabirth.jp/product/24",
       "sourceCategory": "https://www.torecabirth.jp/product-list/10"
     },
@@ -1929,7 +1929,7 @@
       "title": "沖田総司【D】《緑》[型番 0110] [ スタートデッキ02:服部平次 ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/26",
       "sourceCategory": "https://www.torecabirth.jp/product-list/10"
     },
@@ -1976,7 +1976,7 @@
     {
       "cardNumber": "0114",
       "rarity": "D",
-      "title": "大岡紅葉【D】[型番 0114] [ スタートデッキ02:服部平次 ]",
+      "title": "大岡紅葉【D】《緑》[型番 0114] [ スタートデッキ02:服部平次 ]",
       "priceYen": 150,
       "inStock": true,
       "stockCount": 6,
@@ -2089,7 +2089,7 @@
       "title": "中森青子【D】《白》[型番 0122] [ スタートデッキ03:怪盗キッド ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/42",
       "sourceCategory": "https://www.torecabirth.jp/product-list/11"
     },
@@ -2239,7 +2239,7 @@
       "title": "「Ladies? and… Gentlemen!!」【R】《白》[型番0130] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 580,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/2498",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -2329,7 +2329,7 @@
       "title": "メアリー【D】《赤》[型番 0138] [ スタートデッキ04:赤井秀一 ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/69",
       "sourceCategory": "https://www.torecabirth.jp/product-list/12"
     },
@@ -2378,8 +2378,8 @@
       "rarity": "D",
       "title": "アンドレ・キャメル【D】《赤》[型番 0143] [ スタートデッキ04:赤井秀一 ]",
       "priceYen": 180,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/82",
       "sourceCategory": "https://www.torecabirth.jp/product-list/12"
     },
@@ -2469,7 +2469,7 @@
       "title": "降谷零【PR】《黄》[型番 0148][チャレンジ戦 他] 未開封",
       "priceYen": 15980,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/9399",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -2609,7 +2609,7 @@
       "title": "プライベートアイ【R】《黄》[型番0158] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 780,
       "inStock": true,
-      "stockCount": 8,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/2565",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -2808,8 +2808,8 @@
       "rarity": "D",
       "title": "服部平次【D】《緑》[型番 0167] [ テーマデッキ01:服部平次VS怪盗キッド ]",
       "priceYen": 80,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/108",
       "sourceCategory": "https://www.torecabirth.jp/product-list/26"
     },
@@ -2896,7 +2896,7 @@
     {
       "cardNumber": "0170",
       "rarity": "C",
-      "title": "怪盗キッド【C】[型番 0170] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "怪盗キッド【C】《白》[型番 0170] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 24,
@@ -2926,7 +2926,7 @@
     {
       "cardNumber": "0172",
       "rarity": "C",
-      "title": "レッドヘリング【C】[型番 0172] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "レッドヘリング【C】《白》[型番 0172] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 27,
@@ -3019,7 +3019,7 @@
       "title": "毛利蘭【R】《青》[型番 0176] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/441",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -3076,7 +3076,7 @@
     {
       "cardNumber": "0179",
       "rarity": "C",
-      "title": "江戸川コナン【C】[型番 0179] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "江戸川コナン【C】《青》[型番 0179] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 6,
@@ -3096,7 +3096,7 @@
     {
       "cardNumber": "0180",
       "rarity": "C",
-      "title": "阿笠博士【C】[型番 0180] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "阿笠博士【C】《青》[型番 0180] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 13,
@@ -3106,7 +3106,7 @@
     {
       "cardNumber": "0181",
       "rarity": "C",
-      "title": "小林澄子【C】[型番 0181] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "小林澄子【C】《青》[型番 0181] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 14,
@@ -3116,7 +3116,7 @@
     {
       "cardNumber": "0182",
       "rarity": "C",
-      "title": "灰原哀【C】[型番 0182] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "灰原哀【C】《青》[型番 0182] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 9,
@@ -3126,7 +3126,7 @@
     {
       "cardNumber": "0183",
       "rarity": "C",
-      "title": "灰原哀【C】[型番 0183] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "灰原哀【C】《青》[型番 0183] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 280,
       "inStock": true,
       "stockCount": 7,
@@ -3147,9 +3147,9 @@
       "cardNumber": "0183",
       "rarity": "PR",
       "title": "灰原哀(サッカー)【PR】《青》[型番 0183][ プロモーションパックVol.15]",
-      "priceYen": 1780,
+      "priceYen": 1580,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/8721",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -3158,8 +3158,8 @@
       "rarity": "PR",
       "title": "灰原哀(アリス柄) 【PR】《青》[型番 0183][プロモーションパックVol.9]",
       "priceYen": 2580,
-      "inStock": true,
-      "stockCount": 1,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/4920",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -3197,7 +3197,7 @@
       "cardNumber": "0183",
       "rarity": "PR",
       "title": "灰原哀(アリス柄) 【PR】《青》[型番 0183] [チャレンジ戦 他] 未開封",
-      "priceYen": 37980,
+      "priceYen": 35980,
       "inStock": true,
       "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/3020",
@@ -3206,7 +3206,7 @@
     {
       "cardNumber": "0184",
       "rarity": "C",
-      "title": "毛利小五郎【C】[型番 0184] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "毛利小五郎【C】《青》[型番 0184] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 8,
@@ -3216,7 +3216,7 @@
     {
       "cardNumber": "0185",
       "rarity": "C",
-      "title": "ターボエンジン付きスケートボード【C】[型番 0185] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "ターボエンジン付きスケートボード【C】《青》[型番 0185] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 14,
@@ -3236,10 +3236,10 @@
     {
       "cardNumber": "0186",
       "rarity": "C",
-      "title": "少年探偵団の活躍【C】[型番 0186] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "少年探偵団の活躍【C】《青》[型番 0186] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/478",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -3269,7 +3269,7 @@
       "title": "服部平次【SR】《緑》[型番 0188] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/363",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -3279,7 +3279,7 @@
       "title": "服部平次【SRP】《緑》[型番 0188] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 780,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/332",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -3366,7 +3366,7 @@
     {
       "cardNumber": "0194",
       "rarity": "C",
-      "title": "服部平次【C】[型番 0194] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "服部平次【C】《緑》[型番 0194] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 9,
@@ -3386,7 +3386,7 @@
     {
       "cardNumber": "0195",
       "rarity": "C",
-      "title": "遠山和葉【C】[型番 0195] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "遠山和葉【C】《緑》[型番 0195] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 7,
@@ -3406,7 +3406,7 @@
     {
       "cardNumber": "0196",
       "rarity": "C",
-      "title": "綾小路文麿【C】[型番 0196] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "綾小路文麿【C】《緑》[型番 0196] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 7,
@@ -3416,7 +3416,7 @@
     {
       "cardNumber": "0197",
       "rarity": "C",
-      "title": "伊織無我【C】[型番 0197] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "伊織無我【C】《緑》[型番 0197] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 120,
       "inStock": true,
       "stockCount": 3,
@@ -3429,7 +3429,7 @@
       "title": "伊織無我【PR】《緑》[型番 0197][ プロモーションパックVol.15]",
       "priceYen": 680,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/8722",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -3456,7 +3456,7 @@
     {
       "cardNumber": "0198",
       "rarity": "C",
-      "title": "大岡紅葉【C】[型番 0198] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "大岡紅葉【C】《緑》[型番 0198] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 7,
@@ -3496,7 +3496,7 @@
     {
       "cardNumber": "0199",
       "rarity": "C",
-      "title": "沖田総司【C】[型番 0199] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "沖田総司【C】《緑》[型番 0199] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 12,
@@ -3516,7 +3516,7 @@
     {
       "cardNumber": "0200",
       "rarity": "C",
-      "title": "服部平蔵【C】[型番 0200] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "服部平蔵【C】《緑》[型番 0200] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 23,
@@ -3526,7 +3526,7 @@
     {
       "cardNumber": "0201",
       "rarity": "C",
-      "title": "平次のバイク【C】[型番 0201] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "平次のバイク【C】《緑》[型番 0201] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 25,
@@ -3546,7 +3546,7 @@
     {
       "cardNumber": "0202",
       "rarity": "C",
-      "title": "「立てや坂田ァ!!」【C】[型番 0202] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "「立てや坂田ァ!!」【C】《緑》[型番 0202] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 9,
@@ -3556,7 +3556,7 @@
     {
       "cardNumber": "0203",
       "rarity": "C",
-      "title": "死力を尽くして【C】[型番 0203] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "死力を尽くして【C】《緑》[型番 0203] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 9,
@@ -3589,7 +3589,7 @@
       "title": "怪盗キッド【SR】《白》[型番 0205] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 1080,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/366",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -3597,9 +3597,9 @@
       "cardNumber": "0205",
       "rarity": "SRP",
       "title": "怪盗キッド【SRP】《白》[型番 0205] [ 2弾:西と東の大決戦(コンタクト) ]",
-      "priceYen": 1980,
+      "priceYen": 2080,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/337",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -3609,7 +3609,7 @@
       "title": "工藤優作【SR】《白》[型番 0206] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/367",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -3619,7 +3619,7 @@
       "title": "黒羽盗一【SR】《白》[型番 0207] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/368",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -3676,7 +3676,7 @@
     {
       "cardNumber": "0210",
       "rarity": "C",
-      "title": "怪盗キッド【C】[型番 0210] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "怪盗キッド【C】《白》[型番 0210] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 17,
@@ -3688,15 +3688,15 @@
       "rarity": "CP",
       "title": "怪盗キッド【CP】《白》[型番 0210] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 220,
-      "inStock": true,
-      "stockCount": 3,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/393",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
     {
       "cardNumber": "0211",
       "rarity": "C",
-      "title": "怪盗キッド【C】[型番 0211] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "怪盗キッド【C】《白》[型番 0211] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 80,
       "inStock": true,
       "stockCount": 3,
@@ -3706,7 +3706,7 @@
     {
       "cardNumber": "0212",
       "rarity": "C",
-      "title": "黒羽盗一【C】[型番 0212] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "黒羽盗一【C】《白》[型番 0212] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 9,
@@ -3736,17 +3736,17 @@
     {
       "cardNumber": "0213",
       "rarity": "C",
-      "title": "工藤有希子【C】[型番 0213] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "工藤有希子【C】《白》[型番 0213] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 120,
-      "inStock": true,
-      "stockCount": 1,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/494",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
     {
       "cardNumber": "0214",
       "rarity": "C",
-      "title": "鈴木園子【C】[型番 0214] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "鈴木園子【C】《白》[型番 0214] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 220,
       "inStock": true,
       "stockCount": 3,
@@ -3796,7 +3796,7 @@
     {
       "cardNumber": "0215",
       "rarity": "C",
-      "title": "中森青子【C】[型番 0215] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "中森青子【C】《白》[型番 0215] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 13,
@@ -3816,7 +3816,7 @@
     {
       "cardNumber": "0216",
       "rarity": "C",
-      "title": "中森銀三【C】[型番 0216] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "中森銀三【C】《白》[型番 0216] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 25,
@@ -3826,7 +3826,7 @@
     {
       "cardNumber": "0217",
       "rarity": "C",
-      "title": "トランプ銃【C】[型番 0217] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "トランプ銃【C】《白》[型番 0217] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 23,
@@ -3846,7 +3846,7 @@
     {
       "cardNumber": "0218",
       "rarity": "C",
-      "title": "「か、怪盗キッド!!!」【C】[型番 0218] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "「か、怪盗キッド!!!」【C】《白》[型番 0218] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 14,
@@ -3867,9 +3867,9 @@
       "cardNumber": "0220",
       "rarity": "SR",
       "title": "沖矢昴【SR】《赤》[型番 0220] [ 2弾:西と東の大決戦(コンタクト) ]",
-      "priceYen": 220,
+      "priceYen": 280,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/369",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -3906,7 +3906,7 @@
     {
       "cardNumber": "0222",
       "rarity": "C",
-      "title": "沖矢昴【C】[型番 0222 ] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "沖矢昴【C】《赤》[型番 0222] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 22,
@@ -3926,7 +3926,7 @@
     {
       "cardNumber": "0223",
       "rarity": "C",
-      "title": "ジョディ・スターリング【C】[型番 0223] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "ジョディ・スターリング【C】《赤》[型番 0223] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 8,
@@ -3936,7 +3936,7 @@
     {
       "cardNumber": "0224",
       "rarity": "C",
-      "title": "世良真純【C】[型番 0224 ] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "世良真純【C】《赤》[型番 0224] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 120,
       "inStock": true,
       "stockCount": 4,
@@ -3956,7 +3956,7 @@
     {
       "cardNumber": "0225",
       "rarity": "C",
-      "title": "世良真純【C】[型番 0225] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "世良真純【C】《赤》[型番 0225] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 6,
@@ -3966,7 +3966,7 @@
     {
       "cardNumber": "0226",
       "rarity": "C",
-      "title": "羽田秀吉【C】[型番 0226] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "羽田秀吉【C】《赤》[型番 0226] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 4,
@@ -3976,7 +3976,7 @@
     {
       "cardNumber": "0227",
       "rarity": "C",
-      "title": "羽田秀吉【C】[型番 0227] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "羽田秀吉【C】《赤》[型番 0227] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 6,
@@ -4026,7 +4026,7 @@
     {
       "cardNumber": "0228",
       "rarity": "C",
-      "title": "メアリー【C】[型番 0228] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "メアリー【C】《赤》[型番 0228] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 3,
@@ -4036,7 +4036,7 @@
     {
       "cardNumber": "0229",
       "rarity": "C",
-      "title": "メアリー【C】[型番 0229] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "メアリー【C】《赤》[型番 0229] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 6,
@@ -4056,7 +4056,7 @@
     {
       "cardNumber": "0230",
       "rarity": "C",
-      "title": "チョーカー型変声機【C】[型番 0230] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "チョーカー型変声機【C】《赤》[型番 0230] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 12,
@@ -4076,7 +4076,7 @@
     {
       "cardNumber": "0231",
       "rarity": "C",
-      "title": "行け秀一！その熱病でお前の命が尽きるまで…」【C】[型番 0231] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "「行け秀一！その熱病でお前の命が尽きるまで…」【C】《赤》[型番 0231] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 4,
@@ -4129,7 +4129,7 @@
       "title": "上原由衣【SP】《黄》[型番 0234] [ エグゼクティブコレクション01:Flashback of 2025 ]",
       "priceYen": 780,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/6220",
       "sourceCategory": "https://www.torecabirth.jp/product-list/141"
     },
@@ -4169,7 +4169,7 @@
       "title": "諸伏高明【RP】《黄》[型番 0236] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 150,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/382",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -4226,7 +4226,7 @@
     {
       "cardNumber": "0238",
       "rarity": "C",
-      "title": "安室透【C】[型番 0238] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "安室透【C】《黄》[型番 0238] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 50,
       "inStock": true,
       "stockCount": 6,
@@ -4256,7 +4256,7 @@
     {
       "cardNumber": "0239",
       "rarity": "C",
-      "title": "降谷零【C】[型番 0239] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "降谷零【C】《黄》[型番 0239] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 120,
       "inStock": true,
       "stockCount": 10,
@@ -4276,7 +4276,7 @@
     {
       "cardNumber": "0240",
       "rarity": "C",
-      "title": "千葉和伸【C】[型番 0240] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "千葉和伸【C】《黄》[型番 0240] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 14,
@@ -4286,7 +4286,7 @@
     {
       "cardNumber": "0241",
       "rarity": "C",
-      "title": "三池苗子【C】[型番 0241] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "三池苗子【C】《黄》[型番 0241] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 80,
       "inStock": true,
       "stockCount": 3,
@@ -4296,7 +4296,7 @@
     {
       "cardNumber": "0242",
       "rarity": "C",
-      "title": "宮本由美【C】[型番 0242] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "宮本由美【C】《黄》[型番 0242] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 6,
@@ -4306,7 +4306,7 @@
     {
       "cardNumber": "0243",
       "rarity": "C",
-      "title": "山村ミサオ【C】[型番 0243] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "山村ミサオ【C】《黄》[型番 0243] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 6,
@@ -4316,7 +4316,7 @@
     {
       "cardNumber": "0243",
       "rarity": "SP",
-      "title": "山村ミサオ【SP】[型番 0243] [ エグゼクティブコレクション01:Flashback of 2025 ]",
+      "title": "山村ミサオ【SP】《黄》[型番 0243] [ エグゼクティブコレクション01:Flashback of 2025 ]",
       "priceYen": 280,
       "inStock": true,
       "stockCount": 4,
@@ -4326,7 +4326,7 @@
     {
       "cardNumber": "0244",
       "rarity": "C",
-      "title": "「いや、もうオトリはなしだ…」【C】[型番 0244] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "「いや、もうオトリはなしだ…」【C】《黄》[型番 0244] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 10,
@@ -4336,7 +4336,7 @@
     {
       "cardNumber": "0245",
       "rarity": "C",
-      "title": "安室の愛車【C】[型番 0245] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "安室の愛車【C】《黄》[型番 0245] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 30,
       "inStock": true,
       "stockCount": 30,
@@ -4367,9 +4367,9 @@
       "cardNumber": "0247",
       "rarity": "SR",
       "title": "ベルモット【SR】《黒》[型番 0247] [ 2弾:西と東の大決戦(コンタクト) ]",
-      "priceYen": 220,
+      "priceYen": 280,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/371",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -4378,8 +4378,8 @@
       "rarity": "SRP",
       "title": "ベルモット【SRP】《黒》[型番 0247] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 1580,
-      "inStock": true,
-      "stockCount": 3,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/347",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -4406,7 +4406,7 @@
     {
       "cardNumber": "0249",
       "rarity": "C",
-      "title": "犯人【C】[型番 0249] [ 2弾:西と東の大決戦(コンタクト) ]",
+      "title": "犯人【C】《黒》[型番 0249] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 80,
       "inStock": true,
       "stockCount": 3,
@@ -4639,7 +4639,7 @@
       "title": "工藤新一【D】《青》[型番0263] [ テーマデッキ05:シャッフルロマンス ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 30,
+      "stockCount": 27,
       "url": "https://www.torecabirth.jp/product/5357",
       "sourceCategory": "https://www.torecabirth.jp/product-list/103"
     },
@@ -4679,7 +4679,7 @@
       "title": "結成 少年探偵団【D】《青》[型番0264] [ テーマデッキ03:青の古城探索事件 ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/3059",
       "sourceCategory": "https://www.torecabirth.jp/product-list/73"
     },
@@ -4697,9 +4697,9 @@
       "cardNumber": "0264",
       "rarity": "RP",
       "title": "結成 少年探偵団【RP】《青》[型番 0264] [ 3弾:黒影の襲来（カットイン） ]",
-      "priceYen": 380,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 480,
+      "inStock": true,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/1478",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -4799,7 +4799,7 @@
       "title": "津川秀治【C】《青》[型番 0273] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/1320",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -4848,8 +4848,8 @@
       "rarity": "C",
       "title": "比護隆佑【C】《青》[型番 0276] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 50,
-      "inStock": true,
-      "stockCount": 3,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/1323",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -4989,7 +4989,7 @@
       "title": "遠山和葉【SR】《緑》[型番 0286] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/1334",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -5217,7 +5217,7 @@
       "cardNumber": "0301",
       "rarity": "SRP",
       "title": "怪盗キッド【SRP】《白》[型番 0301] [ 3弾:黒影の襲来（カットイン） ]",
-      "priceYen": 3280,
+      "priceYen": 3080,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/1494",
@@ -5307,7 +5307,7 @@
       "cardNumber": "0307",
       "rarity": "C",
       "title": "シャロン・ヴィンヤード【C】《白》[型番 0307] [ 3弾:黒影の襲来（カットイン） ]",
-      "priceYen": 30,
+      "priceYen": 80,
       "inStock": true,
       "stockCount": 7,
       "url": "https://www.torecabirth.jp/product/1357",
@@ -5318,8 +5318,8 @@
       "rarity": "CP",
       "title": "シャロン・ヴィンヤード【CP】《白》[型番 0307] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 180,
-      "inStock": true,
-      "stockCount": 3,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/1498",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -5329,7 +5329,7 @@
       "title": "鈴木綾子【C】《白》[型番 0308] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/1358",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -5338,8 +5338,8 @@
       "rarity": "C",
       "title": "鈴木園子【C】《白》[型番 0309] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 50,
-      "inStock": true,
-      "stockCount": 9,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/1359",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -5347,7 +5347,7 @@
       "cardNumber": "0309",
       "rarity": "CP",
       "title": "鈴木園子【CP】《白》[型番 0309] [ 3弾:黒影の襲来（カットイン） ]",
-      "priceYen": 120,
+      "priceYen": 180,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/1499",
@@ -5889,7 +5889,7 @@
       "title": "佐藤美和子【C】《黄》[型番 0343] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/1395",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -6059,7 +6059,7 @@
       "title": "大和敢助【SP】《黄》[型番 0352] [ エグゼクティブコレクション01:Flashback of 2025 ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/6222",
       "sourceCategory": "https://www.torecabirth.jp/product-list/141"
     },
@@ -6159,7 +6159,7 @@
       "title": "バーボン【SR】《黒》[型番 0360] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/1416",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -6209,7 +6209,7 @@
       "title": "シェリー【RP】《黒》[型番 0362] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/1530",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -6467,9 +6467,9 @@
       "cardNumber": "0378",
       "rarity": "C",
       "title": "ベルモット【C】《黒》[型番 0378] [ 3弾:黒影の襲来（カットイン） ]",
-      "priceYen": 80,
+      "priceYen": 150,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/1434",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -6477,9 +6477,9 @@
       "cardNumber": "0378",
       "rarity": "CP",
       "title": "ベルモット【CP】《黒》[型番 0378] [ 3弾:黒影の襲来（カットイン） ]",
-      "priceYen": 280,
+      "priceYen": 580,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/1535",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -6488,8 +6488,8 @@
       "rarity": "PR",
       "title": "ベルモット 【PR】《黒》[型番 0378] [ サンデーGX 2025年1月号付録]",
       "priceYen": 3780,
-      "inStock": true,
-      "stockCount": 1,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/1761",
       "sourceCategory": "https://www.torecabirth.jp/product-list/49"
     },
@@ -6629,7 +6629,7 @@
       "title": "シェリー【D】《黒》[型番 0388] キラ加工 [ テーマデッキ02:黒ずくめの組織 ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/1008",
       "sourceCategory": "https://www.torecabirth.jp/product-list/42"
     },
@@ -6669,7 +6669,7 @@
       "title": "バーボン【D】《黒》[型番 0390] [ テーマデッキ02:黒ずくめの組織 ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/1013",
       "sourceCategory": "https://www.torecabirth.jp/product-list/42"
     },
@@ -6689,7 +6689,7 @@
       "title": "ベルモット【D】《黒》[型番 0391] [ テーマデッキ02:黒ずくめの組織 ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/1015",
       "sourceCategory": "https://www.torecabirth.jp/product-list/42"
     },
@@ -6699,7 +6699,7 @@
       "title": "ベルモット【D】《黒》[型番 0391] キラ加工 [ テーマデッキ02:黒ずくめの組織 ]",
       "priceYen": 680,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/1014",
       "sourceCategory": "https://www.torecabirth.jp/product-list/42"
     },
@@ -6726,21 +6726,21 @@
     {
       "cardNumber": "0393",
       "rarity": "D",
-      "title": "ウォッカ【D】《黒》[型番 0393] キラ加工 [ テーマデッキ02:黒ずくめの組織 ]",
-      "priceYen": 780,
+      "title": "ウォッカ【D】《黒》[型番 0393] [ テーマデッキ02:黒ずくめの組織 ]",
+      "priceYen": 580,
       "inStock": true,
-      "stockCount": 3,
-      "url": "https://www.torecabirth.jp/product/1019",
+      "stockCount": 9,
+      "url": "https://www.torecabirth.jp/product/1021",
       "sourceCategory": "https://www.torecabirth.jp/product-list/42"
     },
     {
       "cardNumber": "0393",
       "rarity": "D",
-      "title": "ウォッカ【D】《黒》[型番 0393] [ テーマデッキ02:黒ずくめの組織 ]",
+      "title": "ウォッカ【D】《黒》[型番 0393] キラ加工 [ テーマデッキ02:黒ずくめの組織 ]",
       "priceYen": 780,
       "inStock": true,
-      "stockCount": 4,
-      "url": "https://www.torecabirth.jp/product/1021",
+      "stockCount": 6,
+      "url": "https://www.torecabirth.jp/product/1019",
       "sourceCategory": "https://www.torecabirth.jp/product-list/42"
     },
     {
@@ -6779,7 +6779,7 @@
       "title": "キール【D】《黒》[型番 0395] キラ加工 [ テーマデッキ02:黒ずくめの組織 ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 14,
+      "stockCount": 12,
       "url": "https://www.torecabirth.jp/product/1025",
       "sourceCategory": "https://www.torecabirth.jp/product-list/42"
     },
@@ -6839,7 +6839,7 @@
       "title": "鈴木園子【PR】《白》[型番 0400][プロモーションパックVol.3]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/229",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -6927,7 +6927,7 @@
       "cardNumber": "0402",
       "rarity": "PR",
       "title": "諸伏高明 【PR】《黄》[型番 0402] [チャレンジ戦 他] 未開封",
-      "priceYen": 29980,
+      "priceYen": 25980,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4915",
@@ -6977,9 +6977,9 @@
       "cardNumber": "0404",
       "rarity": "PR",
       "title": "服部平次【PR】《緑》[型番 0404][プロモーションパックVol.4 ]",
-      "priceYen": 1980,
+      "priceYen": 1580,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/1543",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -6999,7 +6999,7 @@
       "title": "服部平次【PR】《緑》[型番 0404][プロモーションパックVol.4 キラバージョン]",
       "priceYen": 3280,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/1547",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -7109,7 +7109,7 @@
       "title": "江戸川コナン【R】《青》[型番0410] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 480,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/2450",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7119,7 +7119,7 @@
       "title": "江戸川コナン【RP】《青》[型番0410] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 780,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/2451",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7129,7 +7129,7 @@
       "title": "工藤新一【C】《青》[型番0411] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 220,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/2452",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7149,7 +7149,7 @@
       "title": "工藤新一【D】《青》[型番0411] [ テーマデッキ05:シャッフルロマンス ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/5353",
       "sourceCategory": "https://www.torecabirth.jp/product-list/103"
     },
@@ -7219,7 +7219,7 @@
       "title": "灰原哀【C】《青》[型番0414] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 220,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/2456",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7249,7 +7249,7 @@
       "title": "最後の切り札【C】《青》[型番0417] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/2461",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7257,9 +7257,9 @@
       "cardNumber": "0417",
       "rarity": "CP",
       "title": "最後の切り札【CP】《青》[型番0417] [ 4弾:信義の絆（パートナー） ]",
-      "priceYen": 780,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 1080,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/2462",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7299,7 +7299,7 @@
       "title": "遠山和葉【RP】《緑》[型番0419] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 1480,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/2469",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7579,7 +7579,7 @@
       "title": "「よォ名探偵…」【C】《白》[型番0437] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/2500",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7619,7 +7619,7 @@
       "title": "世良真純【SR】《赤》[型番0439] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 220,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/2510",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7639,7 +7639,7 @@
       "title": "羽田秀吉【SR】《赤》[型番0440] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 580,
       "inStock": true,
-      "stockCount": 8,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/2512",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7698,8 +7698,8 @@
       "rarity": "RP",
       "title": "宮野明美【RP】《赤》[型番0443] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 980,
-      "inStock": true,
-      "stockCount": 1,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/2518",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7719,7 +7719,7 @@
       "title": "諸星大【RP】《赤》[型番0444] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 480,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/2520",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -7907,7 +7907,7 @@
       "cardNumber": "0455",
       "rarity": "SRP",
       "title": "佐藤美和子【SRP】《黄》[型番0455] [ 4弾:信義の絆（パートナー） ]",
-      "priceYen": 4580,
+      "priceYen": 3980,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/2545",
@@ -8009,7 +8009,7 @@
       "title": "萩原千速【CP】《黄》[型番0461] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 880,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/2556",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -8109,7 +8109,7 @@
       "title": "横溝重悟【CP】《黄》[型番0466] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/2563",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -8139,7 +8139,7 @@
       "title": "バカな作戦【C】《黄》[型番0468] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 150,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/2566",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -8177,7 +8177,7 @@
       "cardNumber": "0470",
       "rarity": "SRP",
       "title": "スコッチ【SRP】《黒》[型番0470] [ 4弾:信義の絆（パートナー） ]",
-      "priceYen": 12980,
+      "priceYen": 9980,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/2573",
@@ -8278,8 +8278,8 @@
       "rarity": "C",
       "title": "バーボン【C】《黒》[型番0477] [ 4弾:信義の絆（パートナー） ]",
       "priceYen": 220,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 12,
       "url": "https://www.torecabirth.jp/product/2583",
       "sourceCategory": "https://www.torecabirth.jp/product-list/68"
     },
@@ -8317,9 +8317,9 @@
       "cardNumber": "0480",
       "rarity": "PR",
       "title": "妃英理【PR】《青》[型番 0480][プロモーションパックVol.5]",
-      "priceYen": 220,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 280,
+      "inStock": true,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/1991",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -8397,7 +8397,7 @@
       "cardNumber": "0484",
       "rarity": "PR",
       "title": "安室透【PR】《黄》[型番 0484][週刊少年サンデー2025年13号付録]",
-      "priceYen": 3580,
+      "priceYen": 3280,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/2597",
@@ -8559,7 +8559,7 @@
       "title": "吉田歩美【D】《青》[型番0491] キラ加工 [ テーマデッキ03:青の古城探索事件 ]",
       "priceYen": 680,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/3045",
       "sourceCategory": "https://www.torecabirth.jp/product-list/73"
     },
@@ -8649,7 +8649,7 @@
       "title": "円谷光彦【D】《青》[型番0496] [ テーマデッキ03:青の古城探索事件 ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/3056",
       "sourceCategory": "https://www.torecabirth.jp/product-list/73"
     },
@@ -8659,7 +8659,7 @@
       "title": "円谷光彦【D】《青》[型番0496] キラ加工 [ テーマデッキ03:青の古城探索事件 ]",
       "priceYen": 480,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/3055",
       "sourceCategory": "https://www.torecabirth.jp/product-list/73"
     },
@@ -8749,7 +8749,7 @@
       "title": "諸伏高明【D】《黄》[型番0501] [ テーマデッキ04:死亡の館、赤い壁 ]",
       "priceYen": 680,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/3071",
       "sourceCategory": "https://www.torecabirth.jp/product-list/74"
     },
@@ -8869,7 +8869,7 @@
       "title": "大和敢助【D】《黄》[型番0505] [ テーマデッキ04:死亡の館、赤い壁 ]",
       "priceYen": 150,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/3079",
       "sourceCategory": "https://www.torecabirth.jp/product-list/74"
     },
@@ -8888,8 +8888,8 @@
       "rarity": "D",
       "title": "諸伏高明【D】《黄》[型番0506] [ テーマデッキ04:死亡の館、赤い壁 ]",
       "priceYen": 120,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/3081",
       "sourceCategory": "https://www.torecabirth.jp/product-list/74"
     },
@@ -8899,7 +8899,7 @@
       "title": "諸伏高明【D】《黄》[型番0506] キラ加工 [ テーマデッキ04:死亡の館、赤い壁 ]",
       "priceYen": 220,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/3080",
       "sourceCategory": "https://www.torecabirth.jp/product-list/74"
     },
@@ -8937,9 +8937,9 @@
       "cardNumber": "0507",
       "rarity": "PR",
       "title": "上原由衣 【PR】《黄》[型番 0507][[プロモーションパックVol.9キラバージョン]",
-      "priceYen": 5980,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 7980,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4927",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -9007,9 +9007,9 @@
       "cardNumber": "0511",
       "rarity": "MR",
       "title": "江戸川コナン＆工藤新一【MR】《青》[型番0511] [ 5弾:新たなる謎 ]",
-      "priceYen": 2780,
+      "priceYen": 2580,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/3975",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -9017,7 +9017,7 @@
       "cardNumber": "0511",
       "rarity": "MRCP",
       "title": "江戸川コナン＆工藤新一【MRCP】《青》[型番0511] [ 5弾:新たなる謎 ]",
-      "priceYen": 16980,
+      "priceYen": 14980,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/3977",
@@ -9069,7 +9069,7 @@
       "title": "妃英理【R】《青》[型番0513] [ 5弾:新たなる謎 ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/3981",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -9079,7 +9079,7 @@
       "title": "★1周年記念 妃英理【RP】《青》[型番0513] [ 5弾:新たなる謎 ]",
       "priceYen": 680,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/3982",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -9109,7 +9109,7 @@
       "title": "毛利蘭【D】《青》[型番0515] [ テーマデッキ05:シャッフルロマンス ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 30,
+      "stockCount": 27,
       "url": "https://www.torecabirth.jp/product/5358",
       "sourceCategory": "https://www.torecabirth.jp/product-list/103"
     },
@@ -9349,7 +9349,7 @@
       "title": "妃弁護士SOS【C】《青》[型番0530] [ 5弾:新たなる謎 ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4005",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -9387,7 +9387,7 @@
       "cardNumber": "0532",
       "rarity": "SR",
       "title": "服部平蔵【SR】《緑》[型番0532] [ 5弾:新たなる謎 ]",
-      "priceYen": 580,
+      "priceYen": 480,
       "inStock": true,
       "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/4013",
@@ -9447,7 +9447,7 @@
       "cardNumber": "0535",
       "rarity": "CP",
       "title": "★1周年記念 伊織無我【CP】《緑》[型番0535] [ 5弾:新たなる謎 ]",
-      "priceYen": 380,
+      "priceYen": 480,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4019",
@@ -9719,7 +9719,7 @@
       "title": "工藤優作【C】《白》[型番0554] [ 5弾:新たなる謎 ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/4047",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -9729,7 +9729,7 @@
       "title": "工藤有希子【C】《白》[型番0555] [ 5弾:新たなる謎 ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 7,
       "url": "https://www.torecabirth.jp/product/4048",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -9737,9 +9737,9 @@
       "cardNumber": "0555",
       "rarity": "PR",
       "title": "工藤有希子【PR】《白》[型番 0555][チャレンジ戦 他] 未開封",
-      "priceYen": 99999,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 8280,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/12775",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -9849,7 +9849,7 @@
       "title": "鈴木家と京極真【C】《白》[型番0564] [ 5弾:新たなる謎 ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4059",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -9899,7 +9899,7 @@
       "title": "メアリー【SR】《赤》[型番0567] [ 5弾:新たなる謎 ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/4068",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -9919,7 +9919,7 @@
       "title": "赤井務武【R】《赤》[型番0568] [ 5弾:新たなる謎 ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/4070",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -9939,7 +9939,7 @@
       "title": "赤井秀一【C】《赤》[型番0570] [ 5弾:新たなる謎 ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 12,
       "url": "https://www.torecabirth.jp/product/4072",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -10229,7 +10229,7 @@
       "title": "安室透【R】《黄》[型番0588] [ 5弾:新たなる謎 ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4109",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -10437,7 +10437,7 @@
       "cardNumber": "0603",
       "rarity": "SR",
       "title": "ウォッカ【SR】《黒》[型番0603] [ 5弾:新たなる謎 ]",
-      "priceYen": 480,
+      "priceYen": 580,
       "inStock": true,
       "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/4134",
@@ -10459,7 +10459,7 @@
       "title": "バーボン【R】《黒》[型番0604] [ 5弾:新たなる謎 ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 12,
       "url": "https://www.torecabirth.jp/product/4136",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -10499,7 +10499,7 @@
       "title": "ゾンビ【C】《黒》[型番0607] [ 5弾:新たなる謎 ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4140",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -10529,7 +10529,7 @@
       "title": "★1周年記念 ベルモット【CP】《黒》[型番0609] [ 5弾:新たなる謎 ]",
       "priceYen": 1280,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4143",
       "sourceCategory": "https://www.torecabirth.jp/product-list/75"
     },
@@ -10557,9 +10557,9 @@
       "cardNumber": "0609",
       "rarity": "PR",
       "title": "ベルモット 【PR】《黒》[型番 0609] [チャレンジ戦 他] 未開封",
-      "priceYen": 10980,
+      "priceYen": 11980,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/4191",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -10707,7 +10707,7 @@
       "cardNumber": "0619",
       "rarity": "PR",
       "title": "諸伏景光【PR】《黄》[型番0619] [少年サンデーS定期購読 ホログラム仕様]",
-      "priceYen": 3980,
+      "priceYen": 3580,
       "inStock": true,
       "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/7969",
@@ -10749,7 +10749,7 @@
       "title": "灰原哀【PR】《青》[型番 0620][プロモーションパックVol.7]",
       "priceYen": 580,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/4173",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -10786,16 +10786,6 @@
     {
       "cardNumber": "0622",
       "rarity": "PR",
-      "title": "工藤優作【PR】《白》[型番 0622][プロモーションパックVol.7キラバージョン]",
-      "priceYen": 1580,
-      "inStock": false,
-      "stockCount": 0,
-      "url": "https://www.torecabirth.jp/product/4181",
-      "sourceCategory": "https://www.torecabirth.jp/product-list/48"
-    },
-    {
-      "cardNumber": "0622",
-      "rarity": "PR",
       "title": "工藤優作【PR】《白》[型番 0622][プロモーションパックVol.7]",
       "priceYen": 1580,
       "inStock": true,
@@ -10804,12 +10794,22 @@
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
     {
+      "cardNumber": "0622",
+      "rarity": "PR",
+      "title": "工藤優作【PR】《白》[型番 0622][プロモーションパックVol.7キラバージョン]",
+      "priceYen": 1580,
+      "inStock": false,
+      "stockCount": 0,
+      "url": "https://www.torecabirth.jp/product/4181",
+      "sourceCategory": "https://www.torecabirth.jp/product-list/48"
+    },
+    {
       "cardNumber": "0623",
       "rarity": "PR",
       "title": "ラム【PR】《黒》[型番 0623][プロモーションパックVol.7]",
       "priceYen": 1180,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4176",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -10829,7 +10829,7 @@
       "title": "阿笠博士【PR】《青》[型番 0624][プロモーションパックVol.8]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/4688",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -10838,8 +10838,8 @@
       "rarity": "PR",
       "title": "阿笠博士【PR】《青》[型番 0624][プロモーションパックVol.8キラバージョン]",
       "priceYen": 580,
-      "inStock": true,
-      "stockCount": 1,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/4694",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -10887,9 +10887,9 @@
       "cardNumber": "0627",
       "rarity": "PR",
       "title": "犯人【PR】《黒》[型番 0627][プロモーションパックVol.8]",
-      "priceYen": 1880,
+      "priceYen": 1580,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/4691",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -10917,7 +10917,7 @@
       "cardNumber": "0628",
       "rarity": "MRCP",
       "title": "毛利蘭＆江戸川コナン【MRCP】《青》[型番0628] [ 6弾:交錯する刃 ]",
-      "priceYen": 22980,
+      "priceYen": 20980,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4729",
@@ -10958,8 +10958,8 @@
       "rarity": "RP",
       "title": "阿笠博士【RP】《青》[型番0630] [ 6弾:交錯する刃 ]",
       "priceYen": 1480,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4733",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -10979,7 +10979,7 @@
       "title": "灰原哀【R】《青》[型番0632] [ 6弾:交錯する刃 ]",
       "priceYen": 1080,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4735",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11289,7 +11289,7 @@
       "title": "ヘビ男【C】《緑》[型番0652] [ 6弾:交錯する刃 ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/4769",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11397,9 +11397,9 @@
       "cardNumber": "0658",
       "rarity": "C",
       "title": "風神剣【C】《緑》[型番0658] [ 6弾:交錯する刃 ]",
-      "priceYen": 30,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 50,
+      "inStock": true,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4780",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11438,8 +11438,8 @@
       "rarity": "MRP",
       "title": "服部平次＆沖田総司【MRP】《緑》[型番0660] [ 6弾:交錯する刃 ]",
       "priceYen": 3980,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4784",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11518,8 +11518,8 @@
       "rarity": "C",
       "title": "ここで会うたが百年目【C】《緑》[型番0665] [ 6弾:交錯する刃 ]",
       "priceYen": 280,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4792",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11527,9 +11527,9 @@
       "cardNumber": "0665",
       "rarity": "CP",
       "title": "ここで会うたが百年目【CP】《緑》[型番0665] [ 6弾:交錯する刃 ]",
-      "priceYen": 380,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 480,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4793",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11539,7 +11539,7 @@
       "title": "恋と推理の剣道大会【C】《緑》[型番0666] [ 6弾:交錯する刃 ]",
       "priceYen": 150,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/4794",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11749,7 +11749,7 @@
       "title": "龍神【C】《白》[型番0681] [ 6弾:交錯する刃 ]",
       "priceYen": 100,
       "inStock": true,
-      "stockCount": 10,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/4821",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11869,7 +11869,7 @@
       "title": "中森銀三【SR】《白》[型番0688] [ 6弾:交錯する刃 ]",
       "priceYen": 980,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/4833",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11898,8 +11898,8 @@
       "rarity": "RP",
       "title": "京極真【RP】《白》[型番0689] [ 6弾:交錯する刃 ]",
       "priceYen": 1380,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4836",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11929,7 +11929,7 @@
       "title": "工藤有希子【C】《白》[型番0691] [ 6弾:交錯する刃 ]",
       "priceYen": 480,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4839",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11939,7 +11939,7 @@
       "title": "「閃光弾!?」【C】《白》[型番0692] [ 6弾:交錯する刃 ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/4840",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11948,8 +11948,8 @@
       "rarity": "CP",
       "title": "「閃光弾!?」【CP】《白》[型番0692] [ 6弾:交錯する刃 ]",
       "priceYen": 1980,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4841",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -11988,8 +11988,8 @@
       "rarity": "MRP",
       "title": "沖矢昴＆世良真純【MRP】《赤》[型番0694] [ 6弾:交錯する刃 ]",
       "priceYen": 6980,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4847",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -12007,7 +12007,7 @@
       "cardNumber": "0695",
       "rarity": "SRP",
       "title": "宮野明美【SRP】《赤》[型番0695] [ 6弾:交錯する刃 ]",
-      "priceYen": 4980,
+      "priceYen": 3980,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4849",
@@ -12059,7 +12059,7 @@
       "title": "羽田秀吉【RP】《赤》[型番0698] [ 6弾:交錯する刃 ]",
       "priceYen": 1080,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4854",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -12239,7 +12239,7 @@
       "title": "安室透【C】《黄》[型番0708] [ 6弾:交錯する刃 ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/4871",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -12439,7 +12439,7 @@
       "title": "ジン【C】《黒》[型番0720] [ 6弾:交錯する刃 ]",
       "priceYen": 480,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4894",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -12459,7 +12459,7 @@
       "title": "カッ【C】《黒》[型番0721] [ 6弾:交錯する刃 ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4896",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -12479,7 +12479,7 @@
       "title": "ブラックインパクト！【R】《黒》[型番0722] [ 6弾:交錯する刃 ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/4898",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -12567,7 +12567,7 @@
       "cardNumber": "0726",
       "rarity": "CP",
       "title": "紅の修学旅行【CP】《青緑白赤黄》[型番0726] [ 6弾:交錯する刃 ]",
-      "priceYen": 380,
+      "priceYen": 580,
       "inStock": false,
       "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/4907",
@@ -12589,7 +12589,7 @@
       "title": "灰原哀【PR】《青》[型番 0728][週刊少年サンデー 2025年52号 付録]",
       "priceYen": 4080,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/5546",
       "sourceCategory": "https://www.torecabirth.jp/product-list/49"
     },
@@ -12729,7 +12729,7 @@
       "title": "工藤新一【R】《青》[型番0735] [ 7弾:魅惑のマジック ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/5372",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -12819,7 +12819,7 @@
       "title": "小嶋元太【C】《青》[型番0740] [ 7弾:魅惑のマジック ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/5381",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -12919,7 +12919,7 @@
       "title": "遠山和葉＆大岡紅葉【MR】《緑》[型番0747] [ 7弾:魅惑のマジック ]",
       "priceYen": 1980,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/5391",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -12927,7 +12927,7 @@
       "cardNumber": "0747",
       "rarity": "MRP",
       "title": "遠山和葉＆大岡紅葉【MRP】《緑》[型番0747] [ 7弾:魅惑のマジック ]",
-      "priceYen": 7980,
+      "priceYen": 7280,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/5392",
@@ -12937,7 +12937,7 @@
       "cardNumber": "0748",
       "rarity": "SR",
       "title": "服部平次【SR】《緑》[型番0748] [ 7弾:魅惑のマジック ]",
-      "priceYen": 480,
+      "priceYen": 580,
       "inStock": true,
       "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/5393",
@@ -12948,8 +12948,8 @@
       "rarity": "SRCP",
       "title": "服部平次【SRCP】《緑》[型番0748] [ 7弾:魅惑のマジック ]",
       "priceYen": 4280,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/5395",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -12977,9 +12977,9 @@
       "cardNumber": "0749",
       "rarity": "RP",
       "title": "伊織無我【RP】《緑》[型番0749] [ 7弾:魅惑のマジック ]",
-      "priceYen": 280,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 480,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/5397",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -13147,9 +13147,9 @@
       "cardNumber": "0760",
       "rarity": "SR",
       "title": "小泉紅子【SR】《白》[型番0760] [ 7弾:魅惑のマジック ]",
-      "priceYen": 180,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 280,
+      "inStock": true,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/5424",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -13157,9 +13157,9 @@
       "cardNumber": "0760",
       "rarity": "SRP",
       "title": "小泉紅子【SRP】《白》[型番0760] [ 7弾:魅惑のマジック ]",
-      "priceYen": 1980,
+      "priceYen": 2480,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/5425",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -13229,7 +13229,7 @@
       "title": "小泉紅子【R】《白》[型番0763] [ 7弾:魅惑のマジック ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/5431",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -13419,7 +13419,7 @@
       "title": "中森銀三【CP】《白》[型番0776] [ 7弾:魅惑のマジック ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/5450",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -13429,7 +13429,7 @@
       "title": "白馬探【C】《白》[型番0777] [ 7弾:魅惑のマジック ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/5451",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -13729,7 +13729,7 @@
       "title": "赤井秀一【SRP】《赤》[型番0795] [ 7弾:魅惑のマジック ]",
       "priceYen": 3280,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/5481",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -13939,7 +13939,7 @@
       "title": "安室透【R】《黄》[型番0809] [ 7弾:魅惑のマジック ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/5504",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -13947,9 +13947,9 @@
       "cardNumber": "0810",
       "rarity": "R",
       "title": "高木渉【R】《黄》[型番0810] [ 7弾:魅惑のマジック ]",
-      "priceYen": 80,
+      "priceYen": 120,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/5505",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -14079,7 +14079,7 @@
       "title": "「えええええ!?」【CP】《黄》[型番0818] [ 7弾:魅惑のマジック ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/5518",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -14138,8 +14138,8 @@
       "rarity": "SRP",
       "title": "ジン【SRP】《黒》[型番0821] [ 7弾:魅惑のマジック ]",
       "priceYen": 4980,
-      "inStock": true,
-      "stockCount": 1,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/5526",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -14279,7 +14279,7 @@
       "title": "ミステリーコースター【C】《黒》[型番0831] [ 7弾:魅惑のマジック ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/5540",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -14289,7 +14289,7 @@
       "title": "ミステリーコースター【CP】《黒》[型番0831] [ 7弾:魅惑のマジック ]",
       "priceYen": 480,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/5541",
       "sourceCategory": "https://www.torecabirth.jp/product-list/84"
     },
@@ -14329,7 +14329,7 @@
       "title": "江戸川コナン【PR】《青》[型番 0833][ プロモーションパックVol.10キラバージョン]",
       "priceYen": 580,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/5555",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -14377,9 +14377,9 @@
       "cardNumber": "0836",
       "rarity": "PR",
       "title": "キール【PR】《黒》[型番 0836][ プロモーションパックVol.10]",
-      "priceYen": 280,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 480,
+      "inStock": true,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/5552",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -14388,8 +14388,8 @@
       "rarity": "PR",
       "title": "キール【PR】《黒》[型番 0836][ プロモーションパックVol.10キラバージョン]",
       "priceYen": 880,
-      "inStock": true,
-      "stockCount": 3,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/5558",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -14519,7 +14519,7 @@
       "title": "阿笠博士【SRP】《青》[型番0844] [ 8弾:哀色の宿命 ]",
       "priceYen": 1280,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/6734",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -14549,7 +14549,7 @@
       "title": "灰原哀【R】《青》[型番0846] [ 8弾:哀色の宿命 ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/6737",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -14899,7 +14899,7 @@
       "title": "執事になった理由【CP】《緑》[型番0870] [ 8弾:哀色の宿命 ]",
       "priceYen": 150,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/6774",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -14949,7 +14949,7 @@
       "title": "工藤優作【R】《白》[型番0873] [ 8弾:哀色の宿命 ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/6781",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -14957,9 +14957,9 @@
       "cardNumber": "0873",
       "rarity": "RP",
       "title": "工藤優作【RP】《白》[型番0873] [ 8弾:哀色の宿命 ]",
-      "priceYen": 780,
+      "priceYen": 980,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/6782",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -14969,7 +14969,7 @@
       "title": "怪盗キッド【R】《白》[型番0874] [ 8弾:哀色の宿命 ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 8,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/6783",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15179,7 +15179,7 @@
       "title": "宮野明美【R】《赤》[型番0888] [ 8弾:哀色の宿命 ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/6806",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15269,7 +15269,7 @@
       "title": "宮野厚司【C】《赤》[型番0894] [ 8弾:哀色の宿命 ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/6815",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15299,7 +15299,7 @@
       "title": "宮野志保【CP】《赤》[型番0896] [ 8弾:哀色の宿命 ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/6818",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15339,7 +15339,7 @@
       "title": "託されたカセットテープ【CP】《赤》[型番0898] [ 8弾:哀色の宿命 ]",
       "priceYen": 150,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/6822",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15367,7 +15367,7 @@
       "cardNumber": "0900",
       "rarity": "SR",
       "title": "黒田兵衛【SR】《黄》[型番0900] [ 8弾:哀色の宿命 ]",
-      "priceYen": 120,
+      "priceYen": 80,
       "inStock": true,
       "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/6827",
@@ -15509,7 +15509,7 @@
       "title": "佐藤美和子【C】《黄》[型番0909] [ 8弾:哀色の宿命 ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 10,
+      "stockCount": 7,
       "url": "https://www.torecabirth.jp/product/6841",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15519,7 +15519,7 @@
       "title": "高木渉【C】《黄》[型番0910] [ 8弾:哀色の宿命 ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/6842",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15549,7 +15549,7 @@
       "title": "ブライダルは女が主役【CP】《黄》[型番0912] [ 8弾:哀色の宿命 ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/6845",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15597,9 +15597,9 @@
       "cardNumber": "0915",
       "rarity": "SR",
       "title": "ピンガ【SR】《黒》[型番0915] [ 8弾:哀色の宿命 ]",
-      "priceYen": 380,
+      "priceYen": 280,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/6852",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15679,7 +15679,7 @@
       "title": "ウォッカ【C】《黒》[型番0920] [ 8弾:哀色の宿命 ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/6860",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15728,8 +15728,8 @@
       "rarity": "C",
       "title": "ヘルエンジェル【C】《黒》[型番0925] [ 8弾:哀色の宿命 ]",
       "priceYen": 120,
-      "inStock": true,
-      "stockCount": 3,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/6865",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15737,9 +15737,9 @@
       "cardNumber": "0926",
       "rarity": "C",
       "title": "ベルモット【C】《黒》[型番0926] [ 8弾:哀色の宿命 ]",
-      "priceYen": 50,
+      "priceYen": 80,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/6866",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15787,7 +15787,7 @@
       "cardNumber": "0929",
       "rarity": "MRP",
       "title": "灰原哀＆シェリー【MRP】《青》, 《黒》[型番0929] [ 8弾:哀色の宿命 ]",
-      "priceYen": 21980,
+      "priceYen": 19980,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/6871",
@@ -15799,7 +15799,7 @@
       "title": "裏切りの街角【R】《青》, 《黒》[型番0930] [ 8弾:哀色の宿命 ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/6872",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15809,7 +15809,7 @@
       "title": "裏切りの街角【RP】《青》, 《黒》[型番0930] [ 8弾:哀色の宿命 ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/6873",
       "sourceCategory": "https://www.torecabirth.jp/product-list/111"
     },
@@ -15837,7 +15837,7 @@
       "cardNumber": "0932",
       "rarity": "PR",
       "title": "毛利蘭【PR】《青》[型番 0932][ プロモーションパックVol.11キラバージョン]",
-      "priceYen": 1080,
+      "priceYen": 780,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/6235",
@@ -15929,7 +15929,7 @@
       "title": "萩原千速【PR】《黄》[型番 0936][ サンデーS増刊 2027年1月号付録]",
       "priceYen": 1280,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/12774",
       "sourceCategory": "https://www.torecabirth.jp/product-list/49"
     },
@@ -16099,7 +16099,7 @@
       "title": "横溝重悟【PR】《黄》[型番 0941][ サンデーS 2026年12月号付録]",
       "priceYen": 980,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/9396",
       "sourceCategory": "https://www.torecabirth.jp/product-list/49"
     },
@@ -16119,7 +16119,7 @@
       "title": "高木渉【D】《黄》[型番0943] [ テーマデッキ06:千速と重悟の婚活パーティー ]",
       "priceYen": 150,
       "inStock": true,
-      "stockCount": 27,
+      "stockCount": 24,
       "url": "https://www.torecabirth.jp/product/7243",
       "sourceCategory": "https://www.torecabirth.jp/product-list/123"
     },
@@ -16329,7 +16329,7 @@
       "title": "江戸川コナン【C】《青》[型番0957] [ 9弾:疾風の煌めき ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 11,
+      "stockCount": 7,
       "url": "https://www.torecabirth.jp/product/7267",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -16339,7 +16339,7 @@
       "title": "江戸川コナン【CP】《青》[型番0957] [ 9弾:疾風の煌めき ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/7268",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -16349,7 +16349,7 @@
       "title": "妃英理【C】《青》[型番0958] [ 9弾:疾風の煌めき ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 8,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/7269",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -16569,7 +16569,7 @@
       "title": "服部平次【C】《緑》[型番0974] [ 9弾:疾風の煌めき ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/7293",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -16677,9 +16677,9 @@
       "cardNumber": "0980",
       "rarity": "R",
       "title": "工藤優作【R】《白》[型番0980] [ 9弾:疾風の煌めき ]",
-      "priceYen": 30,
+      "priceYen": 50,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/7305",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -16687,7 +16687,7 @@
       "cardNumber": "0980",
       "rarity": "RP",
       "title": "★2周年記念 工藤優作【RP】《白》[型番0980] [ 9弾:疾風の煌めき ]",
-      "priceYen": 280,
+      "priceYen": 380,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/7306",
@@ -16697,9 +16697,9 @@
       "cardNumber": "0981",
       "rarity": "R",
       "title": "黒羽盗一【R】《白》[型番0981] [ 9弾:疾風の煌めき ]",
-      "priceYen": 30,
+      "priceYen": 50,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/7307",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -16707,7 +16707,7 @@
       "cardNumber": "0981",
       "rarity": "RP",
       "title": "★2周年記念 黒羽盗一【RP】《白》[型番0981] [ 9弾:疾風の煌めき ]",
-      "priceYen": 280,
+      "priceYen": 380,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/7308",
@@ -16749,7 +16749,7 @@
       "title": "京極真【C】《白》[型番0984] [ 9弾:疾風の煌めき ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/7312",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -16759,7 +16759,7 @@
       "title": "★2周年記念 京極真【CP】《白》[型番0984] [ 9弾:疾風の煌めき ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 8,
+      "stockCount": 7,
       "url": "https://www.torecabirth.jp/product/7313",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -17187,7 +17187,7 @@
       "cardNumber": "1012",
       "rarity": "SR",
       "title": "横溝重悟【SR】《黄》[型番1012] [ 9弾:疾風の煌めき ]",
-      "priceYen": 220,
+      "priceYen": 180,
       "inStock": true,
       "stockCount": 11,
       "url": "https://www.torecabirth.jp/product/7365",
@@ -17197,7 +17197,7 @@
       "cardNumber": "1012",
       "rarity": "SRP",
       "title": "横溝重悟【SRP】《黄》[型番1012] [ 9弾:疾風の煌めき ]",
-      "priceYen": 780,
+      "priceYen": 680,
       "inStock": true,
       "stockCount": 11,
       "url": "https://www.torecabirth.jp/product/7367",
@@ -17207,7 +17207,7 @@
       "cardNumber": "1012",
       "rarity": "SRP",
       "title": "★2周年記念 横溝重悟【SRP】《黄》[型番1012] [ 9弾:疾風の煌めき ]",
-      "priceYen": 880,
+      "priceYen": 780,
       "inStock": true,
       "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/7366",
@@ -17219,7 +17219,7 @@
       "title": "萩原研二【R】《黄》[型番1013] [ 9弾:疾風の煌めき ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 13,
+      "stockCount": 10,
       "url": "https://www.torecabirth.jp/product/7368",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -17287,7 +17287,7 @@
       "cardNumber": "1015",
       "rarity": "PR",
       "title": "宮本由美【PR】《黄》[型番 1015][ サンデーS 2026年10月号付録]",
-      "priceYen": 1280,
+      "priceYen": 1080,
       "inStock": true,
       "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/8715",
@@ -17309,7 +17309,7 @@
       "title": "★2周年記念 宮本由美【RP】《黄》[型番1015] [ 9弾:疾風の煌めき ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/7374",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -17337,7 +17337,7 @@
       "cardNumber": "1016",
       "rarity": "PR",
       "title": "三池苗子【PR】《黄》[型番 1016][ サンデーS 2026年11月号付録]",
-      "priceYen": 1280,
+      "priceYen": 1080,
       "inStock": true,
       "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/8729",
@@ -17389,7 +17389,7 @@
       "title": "高木渉【C】《黄》[型番1020] [ 9弾:疾風の煌めき ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/7381",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -17659,7 +17659,7 @@
       "title": "ジン【C】《黒》[型番1037] [ 9弾:疾風の煌めき ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 12,
       "url": "https://www.torecabirth.jp/product/7410",
       "sourceCategory": "https://www.torecabirth.jp/product-list/122"
     },
@@ -17687,9 +17687,9 @@
       "cardNumber": "1037",
       "rarity": "PR",
       "title": "ジン 【PR】《黒》[型番 1037] [チャレンジ戦 他] 未開封",
-      "priceYen": 16980,
+      "priceYen": 15980,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/7986",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -17969,7 +17969,7 @@
       "title": "怪盗キッド【PR】《白》[型番 1054][プロモーションパックVol.12]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/7213",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -17977,7 +17977,7 @@
       "cardNumber": "1054",
       "rarity": "PR",
       "title": "怪盗キッド【PR】《白》[型番 1054][ プロモーションパックVol.12 キラバージョン]",
-      "priceYen": 980,
+      "priceYen": 680,
       "inStock": true,
       "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/7219",
@@ -18079,7 +18079,7 @@
       "title": "円谷光彦【PR】《青》[型番 1060][ プロモーションパックVol.13 キラバージョン]",
       "priceYen": 1080,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/7981",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -18209,7 +18209,7 @@
       "title": "灰原哀【RP】《青》[型番1067] [ 10弾:追憶の盟友 ]",
       "priceYen": 680,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/8502",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -18269,7 +18269,7 @@
       "title": "工藤新一【C】《青》[型番1072] [ 10弾:追憶の盟友 ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/8508",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -18279,7 +18279,7 @@
       "title": "毛利蘭【C】《青》[型番1073] [ 10弾:追憶の盟友 ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 11,
       "url": "https://www.torecabirth.jp/product/8509",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -18569,7 +18569,7 @@
       "title": "国末照明【C】《緑》[型番1090] [ 10弾:追憶の盟友 ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/8540",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -18889,7 +18889,7 @@
       "title": "宮野エレーナ【R】《赤》[型番1112] [ 10弾:追憶の盟友 ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/8576",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -18959,7 +18959,7 @@
       "title": "世良真純【PR】《赤》[型番 1117][チャレンジ戦 他] 未開封",
       "priceYen": 16980,
       "inStock": true,
-      "stockCount": 1,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/8679",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -18969,7 +18969,7 @@
       "title": "宮野明美【C】《赤》[型番1118] [ 10弾:追憶の盟友 ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 8,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/8583",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -19149,7 +19149,7 @@
       "title": "高木渉【R】《黄》[型番1125] [ 10弾:追憶の盟友 ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/8609",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -19229,7 +19229,7 @@
       "title": "佐藤美和子【C】《黄》[型番1131] [ 10弾:追憶の盟友 ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 16,
+      "stockCount": 13,
       "url": "https://www.torecabirth.jp/product/8617",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -19339,7 +19339,7 @@
       "title": "帰らざる刑事【CP】《黄》[型番1139] [ 10弾:追憶の盟友 ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/8628",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -19389,7 +19389,7 @@
       "title": "ジン【R】《黒》[型番1142] [ 10弾:追憶の盟友 ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/8635",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -19399,7 +19399,7 @@
       "title": "バーボン【R】《黒》[型番1143] [ 10弾:追憶の盟友 ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 11,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/8636",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -19419,7 +19419,7 @@
       "title": "ヘルエンジェル【R】《黒》[型番1144] [ 10弾:追憶の盟友 ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/8638",
       "sourceCategory": "https://www.torecabirth.jp/product-list/134"
     },
@@ -19627,7 +19627,7 @@
       "cardNumber": "1158",
       "rarity": "PR",
       "title": "萩原研二【PR】《黄》[型番 1158][ 週刊少年サンデー 2026年34号付録]",
-      "priceYen": 1280,
+      "priceYen": 1080,
       "inStock": true,
       "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/8682",
@@ -19649,7 +19649,7 @@
       "title": "灰原哀【PR】《青》[型番 1160][ プロモーションパックVol.14]",
       "priceYen": 580,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/8669",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -19659,7 +19659,7 @@
       "title": "灰原哀【PR】《青》[型番 1160][ プロモーションパックVol.14 キラバージョン]",
       "priceYen": 980,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/8675",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -19727,7 +19727,7 @@
       "cardNumber": "1164",
       "rarity": "PR",
       "title": "警察学校の風呂掃除【PR】《黄》[型番 1164][ 探偵サミット2026 他] 未開封",
-      "priceYen": 4980,
+      "priceYen": 3980,
       "inStock": true,
       "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/8684",
@@ -19739,7 +19739,7 @@
       "title": "遠山和葉【PR】《緑》[型番 1165][ プロモーションパックVol.15]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/8717",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -19779,7 +19779,7 @@
       "title": "ジェイムズ・ブラック【PR】《赤》[型番 1167][ プロモーションパックVol.15]",
       "priceYen": 480,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/8719",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -19788,8 +19788,8 @@
       "rarity": "PR",
       "title": "ジェイムズ・ブラック【PR】《赤》[型番 1167][ プロモーションパックVol.15 キラバージョン]",
       "priceYen": 1080,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/8725",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -19799,7 +19799,7 @@
       "title": "「やっとお逢いできましたね…月下の手品師…」【PR】《黄》[型番 1168][ プロモーションパックVol.15]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/8720",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -19807,9 +19807,9 @@
       "cardNumber": "1168",
       "rarity": "PR",
       "title": "「やっとお逢いできましたね…月下の手品師…」【PR】《黄》[型番 1168][ プロモーションパックVol.15 キラバージョン]",
-      "priceYen": 9999,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 1080,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/8726",
       "sourceCategory": "https://www.torecabirth.jp/product-list/48"
     },
@@ -19829,7 +19829,7 @@
       "title": "江戸川コナン【SR】《青》[型番1170] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 11,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/9233",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -19839,7 +19839,7 @@
       "title": "江戸川コナン【SRCP】《青》[型番1170] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 2980,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/9235",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -19859,7 +19859,7 @@
       "title": "灰原哀【SR】《青》[型番1171] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 10,
       "url": "https://www.torecabirth.jp/product/9236",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -19869,7 +19869,7 @@
       "title": "灰原哀【SRP】《青》[型番1171] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 2780,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/9237",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -19879,7 +19879,7 @@
       "title": "工藤新一【R】《青》[型番1172] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 13,
+      "stockCount": 12,
       "url": "https://www.torecabirth.jp/product/9238",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -19889,7 +19889,7 @@
       "title": "毛利蘭【R】《青》[型番1173] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 16,
+      "stockCount": 14,
       "url": "https://www.torecabirth.jp/product/9239",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -19899,7 +19899,7 @@
       "title": "毛利蘭【RP】《青》[型番1173] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 480,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/9240",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -19939,7 +19939,7 @@
       "title": "吉田歩美【CP】《青》[型番1175] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 10,
+      "stockCount": 7,
       "url": "https://www.torecabirth.jp/product/9244",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -19959,7 +19959,7 @@
       "title": "小嶋元太【CP】《青》[型番1176] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 14,
+      "stockCount": 11,
       "url": "https://www.torecabirth.jp/product/9246",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -19979,7 +19979,7 @@
       "title": "円谷光彦【CP】《青》[型番1177] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 16,
+      "stockCount": 13,
       "url": "https://www.torecabirth.jp/product/9248",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20059,7 +20059,7 @@
       "title": "「お前を巨匠にしてやるよ怪盗キッド…監獄という墓場に入れてな…」【C】《青》[型番1184] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 16,
+      "stockCount": 14,
       "url": "https://www.torecabirth.jp/product/9256",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20089,7 +20089,7 @@
       "title": "五人囃子【C】《青》[型番1185] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 13,
+      "stockCount": 10,
       "url": "https://www.torecabirth.jp/product/9259",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20099,7 +20099,7 @@
       "title": "五人囃子【CP】《青》[型番1185] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 11,
       "url": "https://www.torecabirth.jp/product/9260",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20109,7 +20109,7 @@
       "title": "大岡紅葉【SR】《緑》[型番1186] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 320,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/9263",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20149,7 +20149,7 @@
       "title": "服部平次【R】《緑》[型番1188] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/9267",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20169,7 +20169,7 @@
       "title": "遠山和葉【R】《緑》[型番1189] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/9269",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20209,7 +20209,7 @@
       "title": "服部静華【C】《緑》[型番1192] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 18,
+      "stockCount": 15,
       "url": "https://www.torecabirth.jp/product/9273",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20259,7 +20259,7 @@
       "title": "私のとてもとても大好きなお酒【CP】《緑》[型番1195] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 15,
+      "stockCount": 14,
       "url": "https://www.torecabirth.jp/product/9278",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20269,7 +20269,7 @@
       "title": "工藤優作＆黒羽盗一【MR】《白》[型番1196] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 780,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 10,
       "url": "https://www.torecabirth.jp/product/9281",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20279,7 +20279,7 @@
       "title": "工藤優作＆黒羽盗一【MRP】《白》[型番1196] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 1180,
       "inStock": true,
-      "stockCount": 15,
+      "stockCount": 13,
       "url": "https://www.torecabirth.jp/product/9282",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20289,7 +20289,7 @@
       "title": "怪盗キッド【SR】《白》[型番1197] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 220,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/9283",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20309,7 +20309,7 @@
       "title": "怪盗キッド【SRP】《白》[型番1197] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 1380,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/9284",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20319,7 +20319,7 @@
       "title": "中森銀三【SR】《白》[型番1198] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 16,
+      "stockCount": 12,
       "url": "https://www.torecabirth.jp/product/9286",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20329,7 +20329,7 @@
       "title": "中森銀三【SRP】《白》[型番1198] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 680,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/9287",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20349,7 +20349,7 @@
       "title": "黒羽快斗【RP】《白》[型番1199] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 14,
+      "stockCount": 13,
       "url": "https://www.torecabirth.jp/product/9289",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20369,7 +20369,7 @@
       "title": "中森青子【RP】《白》[型番1200] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 16,
+      "stockCount": 15,
       "url": "https://www.torecabirth.jp/product/9291",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20379,7 +20379,7 @@
       "title": "白馬探【R】《白》[型番1201] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/9292",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20409,7 +20409,7 @@
       "title": "工藤優作【C】《白》[型番1203] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 17,
+      "stockCount": 14,
       "url": "https://www.torecabirth.jp/product/9295",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20549,7 +20549,7 @@
       "title": "「探偵はその跡を見てなんくせつける……ただの批評家に過ぎねーんだぜ？」【CP】《白》[型番1215] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 11,
+      "stockCount": 10,
       "url": "https://www.torecabirth.jp/product/9309",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20579,7 +20579,7 @@
       "title": "漆黒の星【CP】《白》[型番1216] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 17,
+      "stockCount": 16,
       "url": "https://www.torecabirth.jp/product/9312",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20589,7 +20589,7 @@
       "title": "宮野志保＆宮野明美【MR】《赤》[型番1217] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 480,
       "inStock": true,
-      "stockCount": 15,
+      "stockCount": 13,
       "url": "https://www.torecabirth.jp/product/9315",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20599,7 +20599,7 @@
       "title": "宮野志保＆宮野明美【MRP】《赤》[型番1217] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 4080,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/9316",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20609,7 +20609,7 @@
       "title": "沖矢昴【SR】《赤》[型番1218] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 8,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/9317",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20629,7 +20629,7 @@
       "title": "ジョディ・スターリング【R】《赤》[型番1219] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 16,
+      "stockCount": 13,
       "url": "https://www.torecabirth.jp/product/9319",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20659,7 +20659,7 @@
       "title": "羽田秀𠮷【R】《赤》[型番1221] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 14,
+      "stockCount": 11,
       "url": "https://www.torecabirth.jp/product/9322",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20669,7 +20669,7 @@
       "title": "羽田秀𠮷【RP】《赤》[型番1221] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/9323",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20689,7 +20689,7 @@
       "title": "新出智明【C】《赤》[型番1223] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 20,
+      "stockCount": 17,
       "url": "https://www.torecabirth.jp/product/9325",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20699,7 +20699,7 @@
       "title": "アンドレ・キャメル【C】《赤》[型番1224] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 17,
+      "stockCount": 15,
       "url": "https://www.torecabirth.jp/product/9326",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20719,7 +20719,7 @@
       "title": "ジェイムズ・ブラック【C】《赤》[型番1226] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 10,
+      "stockCount": 7,
       "url": "https://www.torecabirth.jp/product/9328",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20749,7 +20749,7 @@
       "title": "レイチェル・浅香【C】《赤》[型番1229] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 19,
+      "stockCount": 18,
       "url": "https://www.torecabirth.jp/product/9331",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20769,7 +20769,7 @@
       "title": "消毒と絆創膏【CP】《赤》[型番1230] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 11,
       "url": "https://www.torecabirth.jp/product/9333",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20779,7 +20779,7 @@
       "title": "高木渉【SR】《黄》[型番1231] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 11,
+      "stockCount": 10,
       "url": "https://www.torecabirth.jp/product/9336",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20789,7 +20789,7 @@
       "title": "高木渉【SRP】《黄》[型番1231] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 880,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/9337",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20799,7 +20799,7 @@
       "title": "佐藤美和子【R】《黄》[型番1232] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 16,
+      "stockCount": 13,
       "url": "https://www.torecabirth.jp/product/9338",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20839,7 +20839,7 @@
       "title": "三池苗子【R】《黄》[型番1234] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 8,
+      "stockCount": 7,
       "url": "https://www.torecabirth.jp/product/9342",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20849,7 +20849,7 @@
       "title": "三池苗子【RP】《黄》[型番1234] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 10,
       "url": "https://www.torecabirth.jp/product/9343",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20909,7 +20909,7 @@
       "title": "榎本梓【CP】《黄》[型番1237] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 17,
+      "stockCount": 16,
       "url": "https://www.torecabirth.jp/product/9349",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -20989,7 +20989,7 @@
       "title": "「うるさい!!これは警察の仕事だ!!」【CP】《黄》[型番1243] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 11,
+      "stockCount": 10,
       "url": "https://www.torecabirth.jp/product/9357",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21009,7 +21009,7 @@
       "title": "「まだ配属先は決まってないけどね…」【CP】《黄》[型番1244] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 19,
+      "stockCount": 18,
       "url": "https://www.torecabirth.jp/product/9359",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21019,7 +21019,7 @@
       "title": "ジン＆ベルモット【MR】《黒》[型番1245] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 880,
       "inStock": true,
-      "stockCount": 7,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/9362",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21029,7 +21029,7 @@
       "title": "ジン＆ベルモット【MRP】《黒》[型番1245] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 4980,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 10,
       "url": "https://www.torecabirth.jp/product/9363",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21039,7 +21039,7 @@
       "title": "バーボン【SR】《黒》[型番1246] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 480,
       "inStock": true,
-      "stockCount": 10,
+      "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/9364",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21059,7 +21059,7 @@
       "title": "スコッチ【R】《黒》[型番1247] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 13,
+      "stockCount": 11,
       "url": "https://www.torecabirth.jp/product/9366",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21069,7 +21069,7 @@
       "title": "ウォッカ【R】《黒》[型番1248] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/9367",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21089,7 +21089,7 @@
       "title": "ベルモット【R】《黒》[型番1249] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 80,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/9369",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21099,7 +21099,7 @@
       "title": "ベルモット【RP】《黒》[型番1249] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 680,
       "inStock": true,
-      "stockCount": 16,
+      "stockCount": 13,
       "url": "https://www.torecabirth.jp/product/9370",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21169,7 +21169,7 @@
       "title": "「黒と黒が混ざっても…黒にしかならねぇよ…」【C】《黒》[型番1256] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 4,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/9377",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21179,7 +21179,7 @@
       "title": "「黒と黒が混ざっても…黒にしかならねぇよ…」【CP】《黒》[型番1256] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 8,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/9378",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21199,7 +21199,7 @@
       "title": "ドライマティーニ【CP】《黒》[型番1257] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 22,
+      "stockCount": 21,
       "url": "https://www.torecabirth.jp/product/9380",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21209,7 +21209,7 @@
       "title": "江戸川コナン＆怪盗キッド【MR】《青,白》[型番1258] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 1780,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/9381",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21259,7 +21259,7 @@
       "title": "服部平次＆ジョディ・スターリング【MR】《緑,赤》[型番1259] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 580,
       "inStock": true,
-      "stockCount": 23,
+      "stockCount": 19,
       "url": "https://www.torecabirth.jp/product/9386",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21279,7 +21279,7 @@
       "title": "諸伏景光＆スコッチ【MR】《黄,黒》[型番1260] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 1280,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/9388",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21287,7 +21287,7 @@
       "cardNumber": "1260",
       "rarity": "MRP",
       "title": "諸伏景光＆スコッチ【MRP】《黄,黒》[型番1260] [ 11弾:月下のSHOW TIME! ]",
-      "priceYen": 2980,
+      "priceYen": 2480,
       "inStock": true,
       "stockCount": 9,
       "url": "https://www.torecabirth.jp/product/9389",
@@ -21309,7 +21309,7 @@
       "title": "コナンVS怪盗キッド【RP】《青,白》[型番1261] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 9,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/9391",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21319,7 +21319,7 @@
       "title": "あんた何者や【C】《緑,赤》[型番1262] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 20,
+      "stockCount": 19,
       "url": "https://www.torecabirth.jp/product/9392",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21329,7 +21329,7 @@
       "title": "あんた何者や【CP】《緑,赤》[型番1262] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 120,
       "inStock": true,
-      "stockCount": 25,
+      "stockCount": 24,
       "url": "https://www.torecabirth.jp/product/9393",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -21749,7 +21749,7 @@
       "title": "服部平次【CP】《緑》[型番 P003] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 5,
       "url": "https://www.torecabirth.jp/product/407",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -21759,7 +21759,7 @@
       "title": "服部平次【D】《緑》[型番 P003] [ スタートデッキ02:服部平次 ]",
       "priceYen": 50,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/20",
       "sourceCategory": "https://www.torecabirth.jp/product-list/10"
     },
@@ -21817,7 +21817,7 @@
       "cardNumber": "P003",
       "rarity": "SEC",
       "title": "服部平次【SEC】《緑》[型番 P003] レンガ [ 2弾:西と東の大決戦(コンタクト) ]",
-      "priceYen": 11980,
+      "priceYen": 10980,
       "inStock": true,
       "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/902",
@@ -21899,7 +21899,7 @@
       "title": "怪盗キッド【CP】《白》[型番 P004] [ 1弾:探偵たちの切札(ジョーカー) ]",
       "priceYen": 380,
       "inStock": true,
-      "stockCount": 2,
+      "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/606",
       "sourceCategory": "https://www.torecabirth.jp/product-list/2"
     },
@@ -21958,8 +21958,8 @@
       "rarity": "PR",
       "title": "怪盗キッド【PR】《白》[型番 P004][サプライズパートナーパック]",
       "priceYen": 1480,
-      "inStock": true,
-      "stockCount": 1,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/6214",
       "sourceCategory": "https://www.torecabirth.jp/product-list/49"
     },
@@ -21977,7 +21977,7 @@
       "cardNumber": "P004",
       "rarity": "SEC",
       "title": "怪盗キッド【SEC】《白》[型番 P004] レンガ [ 2弾:西と東の大決戦(コンタクト) ]",
-      "priceYen": 21980,
+      "priceYen": 17980,
       "inStock": true,
       "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/903",
@@ -22057,7 +22057,7 @@
       "cardNumber": "P005",
       "rarity": "SEC",
       "title": "赤井秀一【SEC】《赤》[型番 P005] レンガ [ 3弾:黒影の襲来（カットイン） ]",
-      "priceYen": 18980,
+      "priceYen": 17980,
       "inStock": true,
       "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/1472",
@@ -22257,7 +22257,7 @@
       "cardNumber": "P008",
       "rarity": "SEC",
       "title": "灰原哀【SEC】《青》[型番P008] レンガ [ 8弾:哀色の宿命 ]",
-      "priceYen": 29980,
+      "priceYen": 27980,
       "inStock": true,
       "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/6729",
@@ -22459,7 +22459,7 @@
       "title": "佐藤美和子【CP】《黄》[型番 P021 ] [ 2弾:西と東の大決戦(コンタクト) ]",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/415",
       "sourceCategory": "https://www.torecabirth.jp/product-list/7"
     },
@@ -22519,7 +22519,7 @@
       "title": "ジョディ・スターリング【C】《赤》[型番 P025] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 12,
+      "stockCount": 11,
       "url": "https://www.torecabirth.jp/product/1370",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -22529,7 +22529,7 @@
       "title": "ジョディ・スターリング【CP】《赤》[型番 P025] [ 3弾:黒影の襲来（カットイン） ]",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 3,
+      "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/1504",
       "sourceCategory": "https://www.torecabirth.jp/product-list/25"
     },
@@ -22647,7 +22647,7 @@
       "cardNumber": "P028",
       "rarity": "SEC",
       "title": "ジン【SEC】《黒》[型番P028] レンガ [ 8弾:哀色の宿命 ]",
-      "priceYen": 12980,
+      "priceYen": 10980,
       "inStock": true,
       "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/6848",
@@ -22687,7 +22687,7 @@
       "cardNumber": "P029",
       "rarity": "PR",
       "title": "ベルモット【PR】《黒》[型番 P029][【CT-P09】BOX特典プロモーションパック]",
-      "priceYen": 880,
+      "priceYen": 680,
       "inStock": true,
       "stockCount": 3,
       "url": "https://www.torecabirth.jp/product/7473",
@@ -22977,7 +22977,7 @@
       "cardNumber": "P038",
       "rarity": "PR",
       "title": "松田陣平【PR】《黄》[型番 P038][【CT-P09】BOX特典プロモーションパック]",
-      "priceYen": 480,
+      "priceYen": 380,
       "inStock": true,
       "stockCount": 8,
       "url": "https://www.torecabirth.jp/product/7470",
@@ -23157,7 +23157,7 @@
       "cardNumber": "P043",
       "rarity": "SEC",
       "title": "諸伏高明【SEC】《黄》[型番P043] レンガ [ 5弾:新たなる謎 ]",
-      "priceYen": 44980,
+      "priceYen": 42980,
       "inStock": true,
       "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4096",
@@ -23207,7 +23207,7 @@
       "cardNumber": "P046",
       "rarity": "PR",
       "title": "大和敢助＆諸伏高明＆上原由衣【PR】《黄》[型番 P046][ 名探偵コナンスタンプラリー]キラ加工",
-      "priceYen": 3280,
+      "priceYen": 2980,
       "inStock": true,
       "stockCount": 2,
       "url": "https://www.torecabirth.jp/product/3037",
@@ -23577,9 +23577,9 @@
       "cardNumber": "P061",
       "rarity": "SEC",
       "title": "鉄刃【SEC】《白》[型番P061] レンガ [ 6弾:交錯する刃 ]",
-      "priceYen": 19980,
-      "inStock": true,
-      "stockCount": 1,
+      "priceYen": 17980,
+      "inStock": false,
+      "stockCount": 0,
       "url": "https://www.torecabirth.jp/product/4798",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -23618,8 +23618,8 @@
       "rarity": "C",
       "title": "赤井務武【C】《赤》[型番P063] [ 6弾:交錯する刃 ]",
       "priceYen": 30,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4844",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -23658,8 +23658,8 @@
       "rarity": "C",
       "title": "キャンティ【C】《黒》[型番P065] [ 6弾:交錯する刃 ]",
       "priceYen": 30,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4882",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -23667,9 +23667,9 @@
       "cardNumber": "P065",
       "rarity": "CP",
       "title": "キャンティ【CP】《黒》[型番P065] [ 6弾:交錯する刃 ]",
-      "priceYen": 580,
-      "inStock": false,
-      "stockCount": 0,
+      "priceYen": 680,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4883",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -23678,8 +23678,8 @@
       "rarity": "C",
       "title": "コルン【C】《黒》[型番P066] [ 6弾:交錯する刃 ]",
       "priceYen": 30,
-      "inStock": false,
-      "stockCount": 0,
+      "inStock": true,
+      "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/4884",
       "sourceCategory": "https://www.torecabirth.jp/product-list/83"
     },
@@ -23997,7 +23997,7 @@
       "cardNumber": "P077",
       "rarity": "SEC",
       "title": "横溝重悟【SEC】《黄》[型番P077] 青山剛昌先生サイン入り [ 9弾:疾風の煌めき ]",
-      "priceYen": 22980,
+      "priceYen": 21980,
       "inStock": true,
       "stockCount": 1,
       "url": "https://www.torecabirth.jp/product/7359",
@@ -24037,7 +24037,7 @@
       "cardNumber": "P079",
       "rarity": "PR",
       "title": "萩原研二【PR】《黄》[型番 P079][【CT-P09】BOX特典プロモーションパック]",
-      "priceYen": 480,
+      "priceYen": 380,
       "inStock": true,
       "stockCount": 6,
       "url": "https://www.torecabirth.jp/product/7471",
@@ -24239,7 +24239,7 @@
       "title": "遠山銀司郎【CP】《緑》[型番P089] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 26,
+      "stockCount": 25,
       "url": "https://www.torecabirth.jp/product/9262",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -24259,7 +24259,7 @@
       "title": "イーサン・本堂【CP】《赤》[型番P090] [ 11弾:月下のSHOW TIME! ]",
       "priceYen": 30,
       "inStock": true,
-      "stockCount": 27,
+      "stockCount": 26,
       "url": "https://www.torecabirth.jp/product/9314",
       "sourceCategory": "https://www.torecabirth.jp/product-list/145"
     },
@@ -24309,7 +24309,7 @@
       "title": "工藤新一・灰原哀・小さくなった新一【PR】《青》[型番 P093][ CT-P11 Case-Booster 11 月下のSHOW TIME! BOX封入特典] 未開封",
       "priceYen": 280,
       "inStock": true,
-      "stockCount": 6,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/9397",
       "sourceCategory": "https://www.torecabirth.jp/product-list/49"
     },
@@ -24319,7 +24319,7 @@
       "title": "白馬探・中森青子・怪盗キッド【PR】《白》[型番 P094][ CT-P11 Case-Booster 11 月下のSHOW TIME! BOX封入特典] 未開封",
       "priceYen": 180,
       "inStock": true,
-      "stockCount": 5,
+      "stockCount": 4,
       "url": "https://www.torecabirth.jp/product/9398",
       "sourceCategory": "https://www.torecabirth.jp/product-list/49"
     }
